@@ -5,6 +5,12 @@ import { PromoBanner } from "@/components/layout/PromoBanner";
 import { KanpurPinChecker } from "@/components/public/KanpurPinChecker";
 import { ServicesCatalogClient } from "@/components/public/ServicesCatalogClient";
 import { Button } from "@/components/ui/button";
+import {
+  getLiveServiceAreas,
+  getLiveServicesWithPricing,
+} from "@/lib/data/services";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Explore Elder Care Services in Kanpur",
@@ -17,7 +23,11 @@ export default async function ServicesOverviewPage({
 }: {
   searchParams: Promise<{ q?: string }>;
 }) {
-  const { q } = await searchParams;
+  const [{ q }, liveServices, liveAreas] = await Promise.all([
+    searchParams,
+    getLiveServicesWithPricing(),
+    getLiveServiceAreas(),
+  ]);
 
   return (
     <div className="bg-[#ffffff]">
@@ -41,9 +51,9 @@ export default async function ServicesOverviewPage({
           </div>
         </div>
 
-        <ServicesCatalogClient initialQuery={q ?? ""} />
+        <ServicesCatalogClient initialQuery={q ?? ""} services={liveServices} />
 
-        <KanpurPinChecker />
+        <KanpurPinChecker areas={liveAreas} />
 
         <div className="rounded-[24px] bg-[#faf9fb] border border-[#e7e7e9] p-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">

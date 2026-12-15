@@ -55,10 +55,18 @@ export function ServiceCard({ service }: { service: ServiceDefinition }) {
 
       <div className="flex items-center justify-between gap-3 pt-1">
         <span className="text-[13px] font-semibold text-[#0d0c22] tabular-nums">
-          From {formatINR(baseTier.pricePaise)}{" "}
-          <span className="font-normal text-[#98959f]">
-            · {baseTier.durationLabel}
-          </span>
+          {baseTier ? (
+            <>
+              From {formatINR(baseTier.pricePaise)}{" "}
+              <span className="font-normal text-[#98959f]">
+                · {baseTier.durationLabel}
+              </span>
+            </>
+          ) : (
+            <span className="font-normal text-[#98959f]">
+              Pricing confirmed on review
+            </span>
+          )}
         </span>
 
         <div className="flex items-center gap-2">

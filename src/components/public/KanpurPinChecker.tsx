@@ -6,13 +6,18 @@ import { AlertCircle, CheckCircle2, MapPin, Search } from "lucide-react";
 import { KANPUR_INITIAL_AREAS } from "@/config/brand";
 import { Button } from "@/components/ui/button";
 import { isValidIndianPinCode } from "@/lib/utils";
+import type { ServiceAreaSeed } from "@/types/domain";
 
-export function KanpurPinChecker() {
+export function KanpurPinChecker({
+  areas = KANPUR_INITIAL_AREAS,
+}: {
+  areas?: ServiceAreaSeed[];
+}) {
   const [pin, setPin] = useState("");
   const [checkedPin, setCheckedPin] = useState<string | null>(null);
 
   const matchedAreas = checkedPin
-    ? KANPUR_INITIAL_AREAS.filter(
+    ? areas.filter(
         (area) => area.pinCode === checkedPin && area.isActive
       )
     : [];

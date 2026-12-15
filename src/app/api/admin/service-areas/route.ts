@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireAdminApi, writeAuditLog } from "@/lib/auth/admin-guard";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -57,6 +58,11 @@ export async function POST(request: Request) {
     metadata: { city: data.city, pin_code: data.pin_code },
   });
 
+  revalidatePath("/");
+  revalidatePath("/services");
+  revalidatePath("/contact");
+  revalidatePath("/book");
+
   return NextResponse.json({ ok: true, area: data }, { status: 201 });
 }
 
@@ -83,6 +89,11 @@ export async function PATCH(request: Request) {
     targetId: parsed.data.areaId,
     metadata: { is_active: parsed.data.isActive },
   });
+
+  revalidatePath("/");
+  revalidatePath("/services");
+  revalidatePath("/contact");
+  revalidatePath("/book");
 
   return NextResponse.json({ ok: true });
 }

@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { SlidersHorizontal, Zap } from "lucide-react";
 import { ServiceCard } from "@/components/public/ServiceCard";
 import { CORE_SERVICES } from "@/config/services";
-import type { ServiceCategoryType } from "@/types/domain";
+import type { ServiceCategoryType, ServiceDefinition } from "@/types/domain";
 
 const OUTLINE_CHIPS = [
   "nursing",
@@ -16,8 +16,10 @@ const OUTLINE_CHIPS = [
 
 export function ServicesCatalogClient({
   initialQuery = "",
+  services = CORE_SERVICES,
 }: {
   initialQuery?: string;
+  services?: ServiceDefinition[];
 }) {
   const [category, setCategory] = useState<"all" | ServiceCategoryType>("all");
   const [chipQuery, setChipQuery] = useState(initialQuery);
@@ -25,7 +27,7 @@ export function ServicesCatalogClient({
 
   const filtered = useMemo(() => {
     const q = chipQuery.trim().toLowerCase();
-    return CORE_SERVICES.filter((srv) => {
+    return services.filter((srv) => {
       if (category !== "all" && srv.categoryType !== category) return false;
       if (q) {
         const hit =
@@ -36,7 +38,7 @@ export function ServicesCatalogClient({
       }
       return homeVisitOnly || true;
     });
-  }, [category, chipQuery, homeVisitOnly]);
+  }, [category, chipQuery, homeVisitOnly, services]);
 
   return (
     <div className="space-y-8">

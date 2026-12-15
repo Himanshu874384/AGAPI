@@ -21,6 +21,12 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { BRAND } from "@/config/brand";
 import { GENERAL_FAQS } from "@/config/faqs";
 import { publicEnv } from "@/lib/env";
+import {
+  getLiveServiceAreas,
+  getLiveServicesWithPricing,
+} from "@/lib/data/services";
+
+export const dynamic = "force-dynamic";
 
 const TRUST_PILLARS = [
   {
@@ -103,7 +109,12 @@ const WHY_AGAPI = [
   },
 ] as const;
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [liveServices, liveAreas] = await Promise.all([
+    getLiveServicesWithPricing(),
+    getLiveServiceAreas(),
+  ]);
+
   const organizationJsonLd = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -127,7 +138,7 @@ export default function HomePage() {
 
       <PromoBanner />
 
-      <HomeHeroAndDiscovery />
+      <HomeHeroAndDiscovery services={liveServices} serviceAreas={liveAreas} />
 
       {/* TRUST STRIP */}
       <section className="border-t border-[#e7e7e9] bg-[#ffffff] py-14">
@@ -159,7 +170,7 @@ export default function HomePage() {
       {/* KANPUR PIN CHECKER */}
       <section className="bg-[#ffffff] pb-14">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[72px]">
-          <KanpurPinChecker />
+          <KanpurPinChecker areas={liveAreas} />
         </div>
       </section>
 

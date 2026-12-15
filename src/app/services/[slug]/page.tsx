@@ -13,15 +13,14 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FaqAccordion } from "@/components/public/FaqAccordion";
-import { CORE_SERVICES, getServiceBySlug } from "@/config/services";
+import { getServiceBySlug } from "@/config/services";
+import { getLiveServiceBySlug } from "@/lib/data/services";
 import { formatINR } from "@/lib/utils";
+
+export const dynamic = "force-dynamic";
 
 interface ServiceDetailPageProps {
   params: Promise<{ slug: string }>;
-}
-
-export function generateStaticParams() {
-  return CORE_SERVICES.map((service) => ({ slug: service.slug }));
 }
 
 export async function generateMetadata({
@@ -41,7 +40,7 @@ export default async function ServiceDetailPage({
   params,
 }: ServiceDetailPageProps) {
   const { slug } = await params;
-  const service = getServiceBySlug(slug);
+  const service = await getLiveServiceBySlug(slug);
 
   if (!service) {
     notFound();

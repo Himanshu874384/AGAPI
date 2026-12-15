@@ -4,8 +4,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SectionHeader } from "@/components/ui/section-header";
 import { ContactForm } from "@/components/public/ContactForm";
 import { KanpurPinChecker } from "@/components/public/KanpurPinChecker";
-import { BRAND, KANPUR_INITIAL_AREAS } from "@/config/brand";
+import { BRAND } from "@/config/brand";
+import { getLiveServiceAreas } from "@/lib/data/services";
 import { publicEnv } from "@/lib/env";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Contact & Customer Support",
@@ -13,7 +16,8 @@ export const metadata: Metadata = {
     "Reach the AGAPI elder-care coordination team in Kanpur for booking questions, cancellations, or family support.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const liveAreas = await getLiveServiceAreas();
   return (
     <div className="bg-[#ffffff] py-14 sm:py-16">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[72px] space-y-12">
@@ -108,7 +112,7 @@ export default function ContactPage() {
                 <CardTitle>Initial Kanpur Neighbourhoods</CardTitle>
               </CardHeader>
               <CardContent className="flex flex-wrap gap-2">
-                {KANPUR_INITIAL_AREAS.map((area) => (
+                {liveAreas.map((area) => (
                   <span
                     key={`${area.localityName}-${area.pinCode}`}
                     className="rounded-full border border-[#e7e7e9] bg-[#ffffff] px-3 py-1 text-[12px] text-[#0d0c22] tabular-nums"
@@ -121,7 +125,7 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <KanpurPinChecker />
+        <KanpurPinChecker areas={liveAreas} />
       </div>
     </div>
   );

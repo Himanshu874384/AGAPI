@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireAdminApi, writeAuditLog } from "@/lib/auth/admin-guard";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -39,6 +40,12 @@ export async function PATCH(request: Request) {
     targetId: parsed.data.pricingId,
     metadata: { price_paise: parsed.data.pricePaise, is_active: parsed.data.isActive },
   });
+
+  revalidatePath("/");
+  revalidatePath("/services");
+  revalidatePath("/services/[slug]", "page");
+  revalidatePath("/book");
+  revalidatePath("/admin/services");
 
   return NextResponse.json({ ok: true });
 }

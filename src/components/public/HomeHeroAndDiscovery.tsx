@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { BRAND, KANPUR_INITIAL_AREAS } from "@/config/brand";
 import { CORE_SERVICES } from "@/config/services";
 import { formatINR, isValidIndianPinCode } from "@/lib/utils";
+import type { ServiceAreaSeed, ServiceDefinition } from "@/types/domain";
 
 const ROTATING_PHRASES = [
   "elderly parents.",
@@ -49,7 +50,13 @@ const SERVICE_BADGES = {
   "elderly-companionship": { label: "COMPANION", variant: "pro-plus" as const },
 } as const;
 
-export function HomeHeroAndDiscovery() {
+export function HomeHeroAndDiscovery({
+  services = CORE_SERVICES,
+  serviceAreas = KANPUR_INITIAL_AREAS,
+}: {
+  services?: ServiceDefinition[];
+  serviceAreas?: ServiceAreaSeed[];
+}) {
   const [audience, setAudience] = useState<"families" | "partners">("families");
   const [phraseIdx, setPhraseIdx] = useState(0);
   const [searchScope, setSearchScope] = useState<"services" | "pins" | "faqs">(
@@ -68,24 +75,24 @@ export function HomeHeroAndDiscovery() {
 
   const filteredServices = useMemo(() => {
     if (!trimmedQuery || isValidIndianPinCode(trimmedQuery)) {
-      return CORE_SERVICES;
+      return services;
     }
-    return CORE_SERVICES.filter(
+    return services.filter(
       (s) =>
         s.name.toLowerCase().includes(trimmedQuery) ||
         s.shortDescription.toLowerCase().includes(trimmedQuery) ||
         s.offerings.some((o) => o.toLowerCase().includes(trimmedQuery))
     );
-  }, [trimmedQuery]);
+  }, [trimmedQuery, services]);
 
   const matchedAreas = useMemo(() => {
     if (!trimmedQuery) return [];
-    return KANPUR_INITIAL_AREAS.filter(
+    return serviceAreas.filter(
       (a) =>
         a.pinCode.includes(trimmedQuery) ||
         a.localityName.toLowerCase().includes(trimmedQuery)
     );
-  }, [trimmedQuery]);
+  }, [trimmedQuery, serviceAreas]);
 
   function handleChipClick(chip: string) {
     setQuery(chip);
@@ -380,7 +387,7 @@ export function HomeHeroAndDiscovery() {
                       href={`/book?service=${service.slug}`}
                       className="shrink-0 text-[12px] font-semibold text-[#524b63] hover:text-[#0d0c22] tabular-nums"
                     >
-                      {formatINR(baseTier.pricePaise)}
+                      {baseTier ? formatINR(baseTier.pricePaise) : "Quote"}
                     </Link>
                   </div>
                 </div>
