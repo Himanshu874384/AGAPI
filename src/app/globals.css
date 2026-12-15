@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #0d0c22;
+  --color-on-primary: #ffffff;
+  --color-accent: #ea4c89;
+  --color-canvas: #ffffff;
+  --color-surface-soft: #f3f3f6;
+  --color-surface-tab: #faf9fb;
+  --color-surface-muted: #ecebf0;
+  --color-surface-plum: #3a3546;
+  --color-promo-tint: #fcf3fb;
+  --color-pink-tint: #fdedf3;
+  --color-pink-soft: #f9ccdd;
+  --color-hairline: #e7e7e9;
+  --color-hairline-strong: #d8d6d5;
+  --color-field-border: #dbdade;
+  --color-toggle-track: #9e9ea7;
+
+  --color-ink: #0d0c22;
+  --color-ink-deep: #060318;
+  --color-ink-black: #000000;
+  --color-ink-soft: #524b63;
+  --color-ink-muted: #6e6d7a;
+  --color-ink-tab: #7b7194;
+  --color-ink-toggle: #766d8f;
+  --color-ink-caption: #98959f;
+  --color-ink-faint: #beb9ca;
+}
+
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-on-primary: var(--color-on-primary);
+  --color-accent: var(--color-accent);
+  --color-canvas: var(--color-canvas);
+  --color-surface-soft: var(--color-surface-soft);
+  --color-surface-tab: var(--color-surface-tab);
+  --color-surface-muted: var(--color-surface-muted);
+  --color-surface-plum: var(--color-surface-plum);
+  --color-promo-tint: var(--color-promo-tint);
+  --color-pink-tint: var(--color-pink-tint);
+  --color-pink-soft: var(--color-pink-soft);
+  --color-hairline: var(--color-hairline);
+  --color-hairline-strong: var(--color-hairline-strong);
+  --color-field-border: var(--color-field-border);
+  --color-toggle-track: var(--color-toggle-track);
+  --color-ink: var(--color-ink);
+  --color-ink-deep: var(--color-ink-deep);
+  --color-ink-black: var(--color-ink-black);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-ink-tab: var(--color-ink-tab);
+  --color-ink-toggle: var(--color-ink-toggle);
+  --color-ink-caption: var(--color-ink-caption);
+  --color-ink-faint: var(--color-ink-faint);
+
+  --font-sans: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  font-stretch: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Expanded Mona Sans reserved strictly for story pages (About) */
+.font-story-expanded {
+  font-family: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  font-stretch: 125%;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid #0d0c22;
+  outline-offset: 2px;
+}
+
+/* Elevation scale from DESIGN.md */
+.shadow-level-1 {
+  box-shadow: 0 4px 4px rgba(6, 3, 24, 0.01);
+}
+
+.shadow-level-2 {
+  box-shadow: 0 1px 10px rgba(18, 22, 25, 0.02);
+}
+
+.shadow-level-3 {
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.04);
+}
+
+.shadow-level-4 {
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.14);
+}
