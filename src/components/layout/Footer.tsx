@@ -1,7 +1,7 @@
 import Link from "next/link";
-import Image from "next/image";
 import { Mail, Phone } from "lucide-react";
 import { AgapiLogo } from "@/components/brand/AgapiLogo";
+import { ServiceArtwork } from "@/components/brand/ServiceArtwork";
 import { BRAND } from "@/config/brand";
 import { CORE_SERVICES } from "@/config/services";
 import { publicEnv } from "@/lib/env";
@@ -10,21 +10,19 @@ const MARQUEE_ITEMS = [
   ...CORE_SERVICES.map((s) => ({
     label: s.shortTitle,
     href: `/services/${s.slug}`,
-    image: s.imagePath,
-    alt: s.imageAlt,
+    slug: s.slug,
   })),
   {
     label: "Family Care",
     href: "/about",
-    image: "/images/hero-family-care.jpg",
-    alt: "Elderly Indian parents smiling in a sunlit home living room",
+    slug: "family-story" as const,
   },
 ];
 
 export function Footer() {
   return (
     <footer className="bg-[#ffffff] border-t border-[#e7e7e9] pt-14 pb-10">
-      {/* Category Marquee Row (DESIGN.md footer-category-card) */}
+      {/* Category Marquee Row (Non-AI crisp vector plates) */}
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 pb-12">
         <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
           {MARQUEE_ITEMS.map((item) => (
@@ -33,14 +31,8 @@ export function Footer() {
               href={item.href}
               className="group block space-y-2.5"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[8px] border-2 border-[#ffffff] bg-[#9e9ea7]/20 ring-1 ring-[#e7e7e9]">
-                <Image
-                  src={item.image}
-                  alt={item.alt}
-                  fill
-                  sizes="(max-width: 640px) 50vw, 220px"
-                  className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                />
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[8px] border-2 border-[#ffffff] bg-[#ecebf0] ring-1 ring-[#e7e7e9] transition-transform duration-200 group-hover:-translate-y-0.5">
+                <ServiceArtwork slug={item.slug} compact />
               </div>
               <p className="text-[14px] font-medium leading-[17px] text-[#0d0c22] group-hover:text-[#ea4c89] transition-colors">
                 {item.label}

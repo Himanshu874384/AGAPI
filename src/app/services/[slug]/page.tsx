@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -9,6 +8,7 @@ import {
   Check,
   ShieldCheck,
 } from "lucide-react";
+import { ServiceArtwork } from "@/components/brand/ServiceArtwork";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -95,14 +95,7 @@ export default async function ServiceDetailPage({
 
             <div className="lg:col-span-6">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[16px] bg-[#ecebf0]">
-                <Image
-                  src={service.imagePath}
-                  alt={service.imageAlt}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
+                <ServiceArtwork slug={service.slug} />
               </div>
             </div>
           </div>

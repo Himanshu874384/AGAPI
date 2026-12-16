@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import {
-  BellRing,
   CheckCircle2,
   ClipboardCheck,
   Heart,
@@ -10,6 +8,12 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
+import {
+  FamilyUpdateIcon,
+  KanpurPinIcon,
+  VerifiedShieldIcon,
+} from "@/components/brand/AgapiIcons";
+import { ServiceArtwork } from "@/components/brand/ServiceArtwork";
 import { Button } from "@/components/ui/button";
 import { BRAND, KANPUR_INITIAL_AREAS } from "@/config/brand";
 import { CORE_SERVICES } from "@/config/services";
@@ -65,17 +69,17 @@ const PERKS = [
     body: "Manage Mother and Father separately with individual mobility notes and mandatory emergency contacts.",
   },
   {
-    icon: BellRing,
+    icon: FamilyUpdateIcon,
     title: "Family Care Updates",
     body: "Receive structured visit observations and follow-up notes after completed appointments.",
   },
   {
-    icon: ShieldCheck,
+    icon: VerifiedShieldIcon,
     title: "Private Document Vault",
     body: "Prescriptions and verification credentials stay encrypted in private access-controlled storage.",
   },
   {
-    icon: HeartHandshake,
+    icon: KanpurPinIcon,
     title: "Kanpur Human Support",
     body: "Dedicated local coordination confirms availability before assigning a verified professional.",
   },
@@ -147,14 +151,8 @@ export default function AboutPage() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="relative aspect-[630/366] w-full overflow-hidden rounded-[32px] bg-[#ecebf0]">
-              <Image
-                src="/images/hero-family-care.jpg"
-                alt="Elderly Indian couple smiling at home with a caring companion"
-                fill
-                sizes="(max-width: 1024px) 100vw, 630px"
-                className="object-cover"
-              />
+            <div className="relative aspect-[630/366] w-full overflow-hidden rounded-[32px] bg-[#fdedf3]">
+              <ServiceArtwork slug="family-story" />
             </div>
           </div>
         </div>

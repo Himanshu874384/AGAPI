@@ -2,21 +2,25 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import {
   ArrowRight,
   Check,
-  HeartHandshake,
   MapPin,
   Search,
   ShieldCheck,
   Sparkles,
-  Stethoscope,
-  TestTube2,
 } from "lucide-react";
+import {
+  CompanionshipIcon,
+  NursingCareIcon,
+  PathologyKitIcon,
+  PhysioMobilityIcon,
+} from "@/components/brand/AgapiIcons";
+import { ServiceArtwork } from "@/components/brand/ServiceArtwork";
+import { HeroFeatureSlideshow } from "@/components/public/HeroFeatureSlideshow";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { BRAND, KANPUR_INITIAL_AREAS } from "@/config/brand";
+import { KANPUR_INITIAL_AREAS } from "@/config/brand";
 import { CORE_SERVICES } from "@/config/services";
 import { formatINR, isValidIndianPinCode } from "@/lib/utils";
 import type { ServiceAreaSeed, ServiceDefinition } from "@/types/domain";
@@ -37,10 +41,10 @@ const KEYWORD_CHIPS = [
 ];
 
 const SERVICE_ICONS = {
-  "nursing-at-home": ShieldCheck,
-  "physiotherapy-at-home": Stethoscope,
-  "pathology-sample-collection": TestTube2,
-  "elderly-companionship": HeartHandshake,
+  "nursing-at-home": NursingCareIcon,
+  "physiotherapy-at-home": PhysioMobilityIcon,
+  "pathology-sample-collection": PathologyKitIcon,
+  "elderly-companionship": CompanionshipIcon,
 } as const;
 
 const SERVICE_BADGES = {
@@ -105,7 +109,7 @@ export function HomeHeroAndDiscovery({
 
   return (
     <>
-      {/* HERO BLOCK (DESIGN.md hero + hero-media-frame) */}
+      {/* HERO BLOCK (DESIGN.md hero + interactive non-AI feature slideshow) */}
       <section className="bg-[#ffffff]">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[72px] pt-8 pb-12 lg:pt-12 lg:pb-14">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
@@ -144,7 +148,7 @@ export function HomeHeroAndDiscovery({
                 </button>
               </div>
 
-              {/* 52px Display Headline with single #ea4c89 highlighted phrase */}
+              {/* 52px Display Headline */}
               {audience === "families" ? (
                 <h1 className="text-[36px] sm:text-[46px] lg:text-[52px] font-semibold leading-[1.15] lg:leading-[62.4px] text-[#0d0c22]">
                   Dependable care at home for{" "}
@@ -161,7 +165,7 @@ export function HomeHeroAndDiscovery({
                 </h1>
               )}
 
-              {/* 3 Check-Bullet Rows (23x21px #fdedf3 disc + #ea4c89 check) */}
+              {/* 3 Check-Bullet Rows */}
               <ul className="space-y-3 text-[16px] font-normal leading-[21px] text-[#0d0c22]">
                 {(audience === "families"
                   ? [
@@ -184,7 +188,7 @@ export function HomeHeroAndDiscovery({
                 ))}
               </ul>
 
-              {/* Primary Ink Pill + Secondary Outline */}
+              {/* Primary Ink Pill */}
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Button variant="primary" size="lg" asChild>
                   <Link href={audience === "families" ? "/book" : "/pro/apply"}>
@@ -202,31 +206,14 @@ export function HomeHeroAndDiscovery({
               </div>
             </div>
 
-            {/* Right: 614x430 Hero Media Frame */}
+            {/* Right: Interactive Feature Highlight Slideshow */}
             <div className="lg:col-span-6">
-              <div className="relative aspect-[614/430] w-full overflow-hidden rounded-[24px] bg-[#f3f3f6]">
-                <Image
-                  src="/images/hero-family-care.jpg"
-                  alt="Elderly Indian parents smiling comfortably in their sunlit home living room with an attentive caregiver"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 614px"
-                  className="object-cover"
-                />
-                {/* Floating Level-4 Author/Locality Capsule */}
-                <div className="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-full bg-[#ffffff] px-3.5 py-2 text-[12px] font-semibold text-[#0d0c22] shadow-level-4">
-                  <MapPin className="h-3.5 w-3.5 text-[#ea4c89]" />
-                  <span>
-                    {BRAND.launchCity} · {BRAND.tagline}
-                  </span>
-                </div>
-              </div>
+              <HeroFeatureSlideshow services={services} />
             </div>
           </div>
 
           {/* SEARCH BAR & KEYWORD CHIPS */}
           <div className="mt-12 space-y-4">
-            {/* Search Scope Tabs */}
             <div className="flex flex-wrap items-center gap-2">
               {[
                 { id: "services", label: "Services", icon: Sparkles },
@@ -255,7 +242,6 @@ export function HomeHeroAndDiscovery({
               })}
             </div>
 
-            {/* 56px Search Well */}
             <form
               onSubmit={(e) => e.preventDefault()}
               className="flex h-[56px] w-full items-center rounded-full bg-[#f3f3f6] pl-6 pr-2"
@@ -281,7 +267,6 @@ export function HomeHeroAndDiscovery({
               </button>
             </form>
 
-            {/* Popular Keyword Chips */}
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-[12px] font-medium text-[#6e6d7a] mr-1">
                 Popular:
@@ -307,7 +292,6 @@ export function HomeHeroAndDiscovery({
               )}
             </div>
 
-            {/* Instant Kanpur PIN / Locality Search Result */}
             {trimmedQuery &&
               (searchScope === "pins" || /^\d{3,6}$/.test(trimmedQuery)) && (
                 <div className="rounded-[12px] border border-[#e7e7e9] bg-[#faf9fb] px-4 py-3 text-[13px] text-[#0d0c22]">
@@ -344,7 +328,7 @@ export function HomeHeroAndDiscovery({
         </div>
       </section>
 
-      {/* DENSE 4-COLUMN GALLERY GRID (shot-card) */}
+      {/* DENSE 4-COLUMN GALLERY GRID (Non-AI vector visual plates) */}
       <section className="bg-[#ffffff] pb-16">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[72px] space-y-8">
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -357,21 +341,14 @@ export function HomeHeroAndDiscovery({
                 <div key={service.slug} className="group space-y-2.5">
                   <Link
                     href={`/services/${service.slug}`}
-                    className="block relative aspect-[4/3] w-full overflow-hidden rounded-[12px] bg-[#ecebf0]"
+                    className="block relative aspect-[4/3] w-full overflow-hidden rounded-[12px] bg-[#ecebf0] transition-transform duration-200 group-hover:-translate-y-0.5"
                   >
-                    <Image
-                      src={service.imagePath}
-                      alt={service.imageAlt}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 297px"
-                      className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                    />
+                    <ServiceArtwork slug={service.slug} compact />
                   </Link>
 
-                  {/* Single-line metadata row (14px name + 9px badge + INR price) */}
                   <div className="flex items-center justify-between gap-2 pt-0.5">
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#f3f3f6] text-[#0d0c22]">
+                      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#f3f3f6]">
                         <Icon className="h-3.5 w-3.5" />
                       </span>
                       <Link

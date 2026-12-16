@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import { ServiceArtwork } from "@/components/brand/ServiceArtwork";
 import { Badge } from "@/components/ui/badge";
 import type { ServiceDefinition } from "@/types/domain";
 import { formatINR } from "@/lib/utils";
@@ -12,9 +12,7 @@ const BADGE_LABELS = {
 } as const;
 
 /**
- * DESIGN.md service-card:
- * 4:3 borderless thumbnail on #ecebf0 placeholder with 8px radius,
- * 16px bold title, single-line metadata row + INR price & Book action.
+ * DESIGN.md service-card with crisp non-AI vector editorial plate.
  */
 export function ServiceCard({ service }: { service: ServiceDefinition }) {
   const baseTier = service.indicativeTiers[0];
@@ -25,15 +23,9 @@ export function ServiceCard({ service }: { service: ServiceDefinition }) {
       <div className="space-y-3">
         <Link
           href={`/services/${service.slug}`}
-          className="block relative aspect-[437/328] w-full overflow-hidden rounded-[8px] bg-[#ecebf0]"
+          className="block relative aspect-[437/328] w-full overflow-hidden rounded-[8px] bg-[#ecebf0] transition-transform duration-200 group-hover:-translate-y-0.5"
         >
-          <Image
-            src={service.imagePath}
-            alt={service.imageAlt}
-            fill
-            sizes="(max-width: 768px) 100vw, 437px"
-            className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-          />
+          <ServiceArtwork slug={service.slug} />
         </Link>
 
         <div className="space-y-1.5">

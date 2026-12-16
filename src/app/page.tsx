@@ -1,16 +1,14 @@
 import Link from "next/link";
+import { ArrowRight, ClipboardCheck, HeartHandshake, ShieldCheck } from "lucide-react";
 import {
-  ArrowRight,
-  BellRing,
-  ClipboardCheck,
-  Headphones,
-  HeartHandshake,
-  IndianRupee,
-  ShieldCheck,
-  UserCheck,
-} from "lucide-react";
+  FamilyUpdateIcon,
+  KanpurPinIcon,
+  TransparentRupeeIcon,
+  VerifiedShieldIcon,
+} from "@/components/brand/AgapiIcons";
 import { PromoBanner } from "@/components/layout/PromoBanner";
 import { HomeHeroAndDiscovery } from "@/components/public/HomeHeroAndDiscovery";
+import { PlatformHighlightsSlider } from "@/components/public/PlatformHighlightsSlider";
 import { FaqAccordion } from "@/components/public/FaqAccordion";
 import { KanpurPinChecker } from "@/components/public/KanpurPinChecker";
 import { SampleTestimonialsSection } from "@/components/public/SampleTestimonialsSection";
@@ -30,25 +28,25 @@ export const dynamic = "force-dynamic";
 
 const TRUST_PILLARS = [
   {
-    icon: UserCheck,
+    icon: VerifiedShieldIcon,
     title: "Verified Care Professionals",
     description:
       "Every nurse, physiotherapist, lab partner, and companion undergoes admin document review before assignment.",
   },
   {
-    icon: IndianRupee,
+    icon: TransparentRupeeIcon,
     title: "Transparent INR Pricing",
     description:
       "Clear Kanpur launch pricing tiers shown upfront—no opaque markups or surprise fees.",
   },
   {
-    icon: Headphones,
-    title: "Dedicated Coordination",
+    icon: KanpurPinIcon,
+    title: "Dedicated Kanpur Support",
     description:
-      "Real Kanpur human support confirming every slot and aligning parent preferences before visits.",
+      "Real Kanpur human coordination confirming every slot and aligning parent preferences before visits.",
   },
   {
-    icon: BellRing,
+    icon: FamilyUpdateIcon,
     title: "Family Care Updates",
     description:
       "Timestamped check-in/check-out logs and visit observations delivered to your family dashboard.",
@@ -140,7 +138,7 @@ export default async function HomePage() {
 
       <HomeHeroAndDiscovery services={liveServices} serviceAreas={liveAreas} />
 
-      {/* TRUST STRIP */}
+      {/* TRUST STRIP (Theme-Aligned Dual-Tone Vector Icons) */}
       <section className="border-t border-[#e7e7e9] bg-[#ffffff] py-14">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[72px]">
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -151,8 +149,8 @@ export default async function HomePage() {
                   key={pillar.title}
                   className="rounded-[12px] border border-[#e7e7e9] bg-[#faf9fb] p-5 space-y-2.5"
                 >
-                  <div className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#fdedf3] text-[#ea4c89]">
-                    <Icon className="h-4 w-4" />
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#fdedf3]">
+                    <Icon className="h-5 w-5" />
                   </div>
                   <h2 className="text-[16px] font-bold leading-[17px] text-[#0d0c22]">
                     {pillar.title}
@@ -167,8 +165,11 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* PLATFORM HIGHLIGHTS INTERACTIVE SLIDESHOW */}
+      <PlatformHighlightsSlider />
+
       {/* KANPUR PIN CHECKER */}
-      <section className="bg-[#ffffff] pb-14">
+      <section className="bg-[#ffffff] py-14 border-t border-[#e7e7e9]">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[72px]">
           <KanpurPinChecker areas={liveAreas} />
         </div>
@@ -260,7 +261,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* DEV-ONLY SAMPLE TESTIMONIALS (Strictly hidden in production) */}
+      {/* DEV-ONLY SAMPLE TESTIMONIALS */}
       <SampleTestimonialsSection />
 
       {/* FAQ SECTION */}
