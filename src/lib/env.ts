@@ -10,11 +10,19 @@ const RAW_SITE_URL =
  * Open Graph URLs, robots.txt, and sitemap.xml match the preferred www domain.
  */
 function normalizeSiteUrl(url: string): string {
-  const cleaned = url.replace(/\/+$/, "");
-  if (cleaned === "https://agapicare.in" || cleaned === "http://agapicare.in") {
+  const cleaned = url.trim().replace(/\/+$/, "");
+  try {
+    const parsed = new URL(cleaned);
+    if (
+      parsed.hostname === "agapicare.in" ||
+      parsed.hostname === "www.agapicare.in"
+    ) {
+      return "https://www.agapicare.in";
+    }
+    return parsed.origin;
+  } catch {
     return "https://www.agapicare.in";
   }
-  return cleaned;
 }
 
 export const publicEnv = {

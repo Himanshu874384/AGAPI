@@ -19,7 +19,7 @@ interface BuildPageMetadataInput {
 
 export function absoluteUrl(path: string): string {
   const normalized = path.startsWith("/") ? path : `/${path}`;
-  return normalized === "/" ? SITE_URL : `${SITE_URL}${normalized}`;
+  return normalized === "/" ? `${SITE_URL}/` : `${SITE_URL}${normalized}`;
 }
 
 /**
@@ -93,7 +93,7 @@ export function buildOrganizationJsonLd() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: BRAND.name,
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     logo: `${SITE_URL}/images/agapi-logo.png`,
     slogan: BRAND.tagline,
     description: BRAND.heroSupporting,
@@ -119,7 +119,7 @@ export function buildLocalBusinessJsonLd() {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     name: BRAND.name,
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     image: `${SITE_URL}/images/hero-family-care.jpg`,
     logo: `${SITE_URL}/images/agapi-logo.png`,
     slogan: BRAND.tagline,
@@ -150,7 +150,7 @@ export function buildWebSiteJsonLd() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: BRAND.name,
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     potentialAction: {
       "@type": "SearchAction",
       target: `${SITE_URL}/services?q={search_term_string}`,
