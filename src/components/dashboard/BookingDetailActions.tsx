@@ -79,7 +79,7 @@ export function BookingDetailActions({
   return (
     <div className="space-y-4">
       {error && (
-        <div className="rounded-lg border border-[#f9ccdd] bg-[#fdedf3] p-3 text-sm text-[#0d0c22] flex items-center gap-2">
+        <div className="rounded-lg border border-[#E4BABA] bg-[#F9EAEA] p-3 text-sm text-[#173D32] flex items-center gap-2">
           <AlertCircle className="h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>
@@ -97,8 +97,8 @@ export function BookingDetailActions({
               Request Cancellation
             </Button>
           ) : (
-            <div className="rounded-[12px] border border-[#f9ccdd] bg-[#fdedf3]/40 p-4 space-y-3">
-              <p className="text-sm font-semibold text-[#0d0c22]">
+            <div className="rounded-lg border border-[#E4BABA] bg-[#F9EAEA]/75 p-4 space-y-3">
+              <p className="text-sm font-semibold text-[#8B2E2A]">
                 Cancel this booking?
               </p>
               <Textarea
@@ -133,9 +133,9 @@ export function BookingDetailActions({
       {canReview && (
         <form
           onSubmit={handleReview}
-          className="rounded-[12px] border border-[#e7e7e9] bg-[#faf9fb] p-5 space-y-3"
+          className="rounded-lg border border-[#DDD7CA] bg-[#F5F1E8] p-5 space-y-3"
         >
-          <p className="tracking-tight text-xl font-semibold text-[#0d0c22]">
+          <p className="tracking-tight text-xl font-semibold text-[#173D32]">
             Share Feedback on This Visit
           </p>
           <div className="flex items-center gap-1.5">
@@ -150,8 +150,8 @@ export function BookingDetailActions({
                 <Star
                   className={`h-5 w-5 ${
                     star <= rating
-                      ? "fill-[#ea4c89] text-[#ea4c89]"
-                      : "text-[#6e6d7a]"
+                      ? "fill-[#B69A65] text-[#B69A65]"
+                      : "text-[#6E7671]"
                   }`}
                 />
               </button>
@@ -169,7 +169,7 @@ export function BookingDetailActions({
       )}
 
       {reviewSubmitted && (
-        <div className="flex items-center gap-2 text-xs font-medium text-[#0d0c22]">
+        <div className="flex items-center gap-2 text-xs font-medium text-[#173D32]">
           <CheckCircle2 className="h-4 w-4" />
           <span>Thank you — your feedback has been recorded.</span>
         </div>

@@ -84,7 +84,7 @@ export default async function BookServicePage({
   }));
 
   return (
-    <div className="bg-[#ffffff] py-12 sm:py-16">
+    <div className="bg-[#F5F1E8] py-12 sm:py-16">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-10">
         <SectionHeader
           eyebrow="Kanpur Care Coordination"

@@ -84,7 +84,7 @@ export default async function AdminBookingDetailPage({
     <div className="space-y-6">
       <Link
         href="/admin/bookings"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#524b63] hover:text-[#0d0c22]"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#565E59] hover:text-[#173D32]"
       >
         <ArrowLeft className="h-4 w-4" />
         <span>Back to All Bookings</span>
@@ -93,11 +93,11 @@ export default async function AdminBookingDetailPage({
       <Card>
         <CardHeader className="flex flex-row items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold text-[#3a3546] tabular-nums">
+            <p className="text-xs font-semibold text-[#102E26] tabular-nums">
               {booking.reference_id}
             </p>
             <CardTitle className="text-3xl">{srv?.name}</CardTitle>
-            <p className="text-sm text-[#524b63] tabular-nums">
+            <p className="text-sm text-[#565E59] tabular-nums">
               {booking.preferred_date} · {booking.preferred_time_slot}
             </p>
           </div>
@@ -107,42 +107,42 @@ export default async function AdminBookingDetailPage({
           </div>
         </CardHeader>
         <CardContent className="space-y-4 text-sm">
-          <div className="grid grid-cols-1 gap-4 rounded-[12px] border border-[#e7e7e9] bg-[#faf9fb] p-4 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 rounded-lg border border-[#DDD7CA] bg-[#F5F1E8] p-4 sm:grid-cols-3">
             <div>
-              <p className="text-xs text-[#6e6d7a]">Family Customer</p>
-              <p className="font-semibold text-[#0d0c22]">
+              <p className="text-xs text-[#6E7671]">Family Customer</p>
+              <p className="font-semibold text-[#173D32]">
                 {custUser?.full_name}
               </p>
-              <p className="text-xs text-[#524b63] tabular-nums">
+              <p className="text-xs text-[#565E59] tabular-nums">
                 {custUser?.phone} · {custUser?.email}
               </p>
             </div>
             <div>
-              <p className="text-xs text-[#6e6d7a]">Elderly Recipient</p>
-              <p className="font-semibold text-[#0d0c22]">
+              <p className="text-xs text-[#6E7671]">Elderly Recipient</p>
+              <p className="font-semibold text-[#173D32]">
                 {elder?.full_name} ({elder?.age} yrs)
               </p>
-              <p className="text-xs text-[#524b63] tabular-nums">
+              <p className="text-xs text-[#565E59] tabular-nums">
                 Emergency: {elder?.emergency_contact_name} (
                 {elder?.emergency_contact_phone})
               </p>
             </div>
             <div>
-              <p className="text-xs text-[#6e6d7a]">Address &amp; Quote</p>
-              <p className="text-xs text-[#0d0c22]">
+              <p className="text-xs text-[#6E7671]">Address &amp; Quote</p>
+              <p className="text-xs text-[#173D32]">
                 {addr?.address_line_1}, {addr?.pin_code}
               </p>
-              <p className="font-bold text-[#0d0c22] tabular-nums mt-1">
+              <p className="font-bold text-[#173D32] tabular-nums mt-1">
                 {formatINR(booking.quoted_amount_paise)}
               </p>
             </div>
           </div>
 
           <div>
-            <p className="font-semibold text-[#0d0c22]">Requirements</p>
-            <p className="text-[#524b63]">{booking.requirements_summary}</p>
+            <p className="font-semibold text-[#173D32]">Requirements</p>
+            <p className="text-[#565E59]">{booking.requirements_summary}</p>
             {booking.special_instructions && (
-              <p className="text-xs text-[#6e6d7a] mt-1">
+              <p className="text-xs text-[#6E7671] mt-1">
                 Special Instructions: {booking.special_instructions}
               </p>
             )}
@@ -163,7 +163,7 @@ export default async function AdminBookingDetailPage({
           </CardHeader>
           <CardContent className="space-y-2 text-xs tabular-nums">
             {checkIns.map((c) => (
-              <div key={c.id} className="rounded-lg bg-[#faf9fb] p-3 border border-[#e7e7e9]">
+              <div key={c.id} className="rounded-lg bg-[#F5F1E8] p-3 border border-[#DDD7CA]">
                 In: {c.checked_in_at || "—"} | Out: {c.checked_out_at || "—"} | Duration:{" "}
                 {c.duration_minutes_actual ?? "—"} mins
               </div>
@@ -179,9 +179,9 @@ export default async function AdminBookingDetailPage({
           </CardHeader>
           <CardContent className="space-y-3 text-sm">
             {updates.map((u) => (
-              <div key={u.id} className="rounded-lg bg-[#faf9fb] p-3 border border-[#e7e7e9]">
+              <div key={u.id} className="rounded-lg bg-[#F5F1E8] p-3 border border-[#DDD7CA]">
                 <Badge variant="success">{u.completion_status}</Badge>
-                <p className="mt-1.5 text-[#0d0c22]">{u.observations}</p>
+                <p className="mt-1.5 text-[#173D32]">{u.observations}</p>
               </div>
             ))}
           </CardContent>

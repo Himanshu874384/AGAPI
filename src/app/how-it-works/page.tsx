@@ -58,7 +58,7 @@ const STEPS = [
 
 export default function HowItWorksPage() {
   return (
-    <div className="bg-[#ffffff] py-14 sm:py-16">
+    <div className="bg-[#F5F1E8] py-14 sm:py-16">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-10">
         <SectionHeader
           eyebrow="Transparent Coordination"
@@ -73,18 +73,18 @@ export default function HowItWorksPage() {
               <Card key={step.number}>
                 <CardContent className="p-6 flex flex-col gap-4 sm:flex-row sm:items-start">
                   <div className="flex items-center gap-3 shrink-0">
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#0d0c22] text-[12px] font-bold text-[#ffffff] tabular-nums">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded bg-[#173D32] text-[12px] font-semibold text-[#FFFFFF] tabular-nums">
                       {step.number}
                     </span>
-                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#fdedf3] text-[#ea4c89]">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-md bg-[#DCE5DA] text-[#173D32]">
                       <Icon className="h-4 w-4" />
                     </div>
                   </div>
                   <div className="space-y-1">
-                    <h2 className="text-[18px] font-bold text-[#0d0c22]">
+                    <h2 className="font-heading text-[18px] font-semibold text-[#173D32]">
                       {step.title}
                     </h2>
-                    <p className="text-[14px] text-[#524b63] leading-[21px]">
+                    <p className="text-[14px] text-[#565E59] leading-[1.6]">
                       {step.detail}
                     </p>
                   </div>
@@ -94,22 +94,27 @@ export default function HowItWorksPage() {
           })}
         </div>
 
-        <div className="rounded-[24px] bg-[#fdedf3] p-8 sm:p-10 text-center space-y-4">
-          <h2 className="text-[24px] sm:text-[32px] font-bold text-[#000000]">
+        <div className="rounded-lg bg-[#102E26] text-[#F5F1E8] p-8 sm:p-10 text-center space-y-4">
+          <h2 className="font-heading text-[26px] sm:text-[32px] font-semibold text-[#FFFFFF]">
             Ready to schedule support in Kanpur?
           </h2>
-          <p className="text-[15px] text-[#524b63] max-w-xl mx-auto">
+          <p className="text-[15px] text-[#DCE5DA] max-w-xl mx-auto">
             Submit a booking request in a few guided steps, or explore our four
             services first.
           </p>
           <div className="flex flex-wrap justify-center gap-3 pt-1">
-            <Button variant="primary" size="lg" asChild>
+            <Button variant="accent" size="lg" asChild>
               <Link href="/book">
-                Book a Service
+                <span>Book a Service</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
-            <Button variant="outline" size="lg" asChild>
+            <Button
+              variant="outline"
+              size="lg"
+              className="border-[#F5F1E8]/40 text-[#F5F1E8] hover:bg-[#173D32]"
+              asChild
+            >
               <Link href="/services">Explore Services</Link>
             </Button>
           </div>

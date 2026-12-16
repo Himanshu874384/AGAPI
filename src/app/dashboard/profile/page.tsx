@@ -26,7 +26,7 @@ export default async function CustomerProfilePage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="tracking-tight text-3xl font-semibold text-[#0d0c22]">
+        <h1 className="tracking-tight text-3xl font-semibold text-[#173D32]">
           My Profile &amp; Notifications
         </h1>
       </div>
@@ -44,25 +44,25 @@ export default async function CustomerProfilePage() {
         </CardHeader>
         <CardContent>
           {!notifications || notifications.length === 0 ? (
-            <p className="text-sm text-[#6e6d7a]">No notifications yet.</p>
+            <p className="text-sm text-[#6E7671]">No notifications yet.</p>
           ) : (
             <div className="space-y-3">
               {notifications.map((n) => (
                 <div
                   key={n.id}
-                  className="rounded-[12px] border border-[#e7e7e9] bg-[#faf9fb] p-4 space-y-1 text-sm"
+                  className="rounded-lg border border-[#DDD7CA] bg-[#F5F1E8] p-4 space-y-1 text-sm"
                 >
                   <div className="flex justify-between gap-2">
-                    <span className="font-semibold text-[#0d0c22]">
+                    <span className="font-semibold text-[#173D32]">
                       {n.title}
                     </span>
-                    <span className="text-xs text-[#6e6d7a] tabular-nums">
+                    <span className="text-xs text-[#6E7671] tabular-nums">
                       {new Date(n.created_at).toLocaleString("en-IN", {
                         timeZone: "Asia/Kolkata",
                       })}
                     </span>
                   </div>
-                  <p className="text-[#524b63]">{n.body}</p>
+                  <p className="text-[#565E59]">{n.body}</p>
                 </div>
               ))}
             </div>

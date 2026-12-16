@@ -76,10 +76,10 @@ export function AddressesManager({
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="tracking-tight text-3xl font-semibold text-[#0d0c22]">
+          <h1 className="tracking-tight text-3xl font-semibold text-[#173D32]">
             Saved Kanpur Addresses
           </h1>
-          <p className="text-sm text-[#524b63]">
+          <p className="text-sm text-[#565E59]">
             Store verified Kanpur residential addresses for quick service booking.
           </p>
         </div>
@@ -101,7 +101,7 @@ export function AddressesManager({
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">
               {error && (
-                <div className="rounded-lg border border-[#f9ccdd] bg-[#fdedf3] p-3 text-sm text-[#0d0c22] flex items-center gap-2">
+                <div className="rounded-lg border border-[#E4BABA] bg-[#F9EAEA] p-3 text-sm text-[#173D32] flex items-center gap-2">
                   <AlertCircle className="h-4 w-4 shrink-0" />
                   <span>{error}</span>
                 </div>
@@ -135,8 +135,8 @@ export function AddressesManager({
                     <p
                       className={`text-xs mt-1 ${
                         matchedAreas.length > 0
-                          ? "text-[#0d0c22]"
-                          : "text-[#0d0c22]"
+                          ? "text-[#173D32]"
+                          : "text-[#173D32]"
                       }`}
                     >
                       {matchedAreas.length > 0
@@ -193,20 +193,20 @@ export function AddressesManager({
         {addresses.map((addr) => (
           <Card key={addr.id}>
             <CardContent className="p-5 space-y-2">
-              <div className="flex items-center gap-2 text-[#0d0c22] font-semibold">
+              <div className="flex items-center gap-2 text-[#173D32] font-semibold">
                 <MapPin className="h-4 w-4" />
                 <span>{addr.label}</span>
               </div>
-              <p className="text-sm text-[#0d0c22]">{addr.address_line_1}</p>
+              <p className="text-sm text-[#173D32]">{addr.address_line_1}</p>
               {addr.address_line_2 && (
-                <p className="text-xs text-[#524b63]">{addr.address_line_2}</p>
+                <p className="text-xs text-[#565E59]">{addr.address_line_2}</p>
               )}
               {addr.landmark && (
-                <p className="text-xs text-[#6e6d7a]">
+                <p className="text-xs text-[#6E7671]">
                   Landmark: {addr.landmark}
                 </p>
               )}
-              <p className="text-xs font-medium text-[#524b63] tabular-nums">
+              <p className="text-xs font-medium text-[#565E59] tabular-nums">
                 {addr.city}, {addr.state} — {addr.pin_code}
               </p>
             </CardContent>

@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { AlertCircle, CheckCircle2, MapPin, Search } from "lucide-react";
+import { AlertCircle, CheckCircle2, MapPin } from "lucide-react";
 import { KANPUR_INITIAL_AREAS } from "@/config/brand";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { isValidIndianPinCode } from "@/lib/utils";
 import type { ServiceAreaSeed } from "@/types/domain";
 
@@ -17,9 +18,7 @@ export function KanpurPinChecker({
   const [checkedPin, setCheckedPin] = useState<string | null>(null);
 
   const matchedAreas = checkedPin
-    ? areas.filter(
-        (area) => area.pinCode === checkedPin && area.isActive
-      )
+    ? areas.filter((area) => area.pinCode === checkedPin && area.isActive)
     : [];
 
   const isInvalidFormat =
@@ -31,27 +30,28 @@ export function KanpurPinChecker({
   }
 
   return (
-    <div className="rounded-[16px] border border-[#e7e7e9] bg-[#ffffff] p-6 sm:p-8">
+    <div className="rounded-lg border border-[#DDD7CA] bg-[#FFFFFF] p-6 sm:p-8 agapi-card-shadow">
       <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.5px] text-[#3a3546]">
-            <MapPin className="h-3.5 w-3.5 text-[#ea4c89]" />
-            <span>Kanpur Launch Coverage</span>
+          <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#7A6336]">
+            <MapPin className="h-3.5 w-3.5" />
+            <span>Kanpur Service Coverage</span>
           </div>
-          <h3 className="text-[20px] sm:text-[24px] font-bold text-[#0d0c22]">
-            Check service availability in your parent&apos;s PIN code
+          <h3 className="font-heading text-[22px] font-semibold text-[#173D32]">
+            Check availability in your parent&apos;s PIN code
           </h3>
-          <p className="text-[14px] text-[#524b63]">
-            Serving Kanpur localities including 208001 Civil Lines, 208002
-            Swaroop Nagar, 208017 Kalyanpur, and 208011 Kidwai Nagar.
+          <p className="text-[14px] text-[#565E59]">
+            Active across major Kanpur neighbourhoods including 208001 Civil
+            Lines, 208002 Swaroop Nagar, 208017 Kalyanpur, and 208011 Kidwai
+            Nagar.
           </p>
         </div>
 
         <form
           onSubmit={handleCheck}
-          className="flex h-[56px] w-full max-w-md items-center rounded-full bg-[#f3f3f6] pl-5 pr-2"
+          className="flex w-full max-w-md flex-col gap-2.5 sm:flex-row"
         >
-          <input
+          <Input
             type="text"
             inputMode="numeric"
             maxLength={6}
@@ -59,50 +59,46 @@ export function KanpurPinChecker({
             onChange={(e) => setPin(e.target.value.replace(/\D/g, "").slice(0, 6))}
             placeholder="Enter 6-digit Kanpur PIN (e.g. 208002)"
             aria-label="Enter 6-digit Kanpur PIN code"
-            className="w-full bg-transparent text-[14px] text-[#060318] placeholder:text-[#6e6d7a] focus:outline-none tabular-nums"
+            className="tabular-nums"
           />
-          <button
-            type="submit"
-            aria-label="Check PIN code"
-            className="inline-flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full bg-[#ea4c89] text-[#ffffff] hover:bg-[#d93d79] transition-colors cursor-pointer"
-          >
-            <Search className="h-4 w-4" />
-          </button>
+          <Button type="submit" variant="primary" size="lg" className="shrink-0">
+            Check Availability
+          </Button>
         </form>
       </div>
 
       {checkedPin !== null && (
-        <div className="mt-5 border-t border-[#e7e7e9] pt-4">
+        <div className="mt-5 border-t border-[#DDD7CA] pt-4">
           {isInvalidFormat ? (
-            <div className="flex items-center gap-2 text-[13px] font-medium text-[#0d0c22]">
-              <AlertCircle className="h-4 w-4 text-[#ea4c89] shrink-0" />
+            <div className="flex items-center gap-2 text-[14px] text-[#8B2E2A]">
+              <AlertCircle className="h-4 w-4 shrink-0" />
               <span>Please enter a valid 6-digit Indian PIN code.</span>
             </div>
           ) : matchedAreas.length > 0 ? (
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-start gap-2.5 text-[14px] text-[#0d0c22]">
-                <CheckCircle2 className="h-4 w-4 mt-0.5 text-[#ea4c89] shrink-0" />
+              <div className="flex items-start gap-2.5 text-[14px] text-[#173D32]">
+                <CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0" />
                 <span>
-                  Active Kanpur coverage in{" "}
+                  AGAPI coordinates services in{" "}
                   <strong>
                     {matchedAreas.map((a) => a.localityName).join(", ")} (
                     {checkedPin})
                   </strong>
-                  . Final assignment is confirmed by our team.
+                  . Final slot assignment is confirmed by our Kanpur team.
                 </span>
               </div>
               <Button variant="primary" size="sm" asChild>
-                <Link href="/book">Request Service</Link>
+                <Link href="/book">Request a Service</Link>
               </Button>
             </div>
           ) : (
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-start gap-2.5 text-[14px] text-[#524b63]">
-                <AlertCircle className="h-4 w-4 mt-0.5 text-[#ea4c89] shrink-0" />
+              <div className="flex items-start gap-2.5 text-[14px] text-[#6E5629]">
+                <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
                 <span>
                   PIN code <strong className="tabular-nums">{checkedPin}</strong>{" "}
                   is outside our current active Kanpur zones. Share your
-                  parent&apos;s locality to request expansion.
+                  parent&apos;s locality to request coverage.
                 </span>
               </div>
               <Button variant="outline" size="sm" asChild>

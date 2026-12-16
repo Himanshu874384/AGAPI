@@ -305,8 +305,8 @@ export function BookingWizard({
 
   return (
     <div className="space-y-6">
-      {/* Stepper (DESIGN.md toggle-tabs pill tray) */}
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 rounded-[16px] sm:rounded-full bg-[#faf9fb] p-1.5 border border-[#e7e7e9]">
+      {/* Stepper */}
+      <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 rounded-lg bg-[#FFFFFF] p-1.5 border border-[#DDD7CA]">
         {[
           { num: 1, label: "1. Service & Slot" },
           { num: 2, label: "2. Parent & Address" },
@@ -319,12 +319,12 @@ export function BookingWizard({
             onClick={() => {
               if (item.num < step) setStep(item.num as 1 | 2 | 3 | 4);
             }}
-            className={`rounded-full px-4 py-2.5 text-center text-[12px] font-bold transition-colors ${
+            className={`rounded-md px-3.5 py-2.5 text-center text-[12px] font-semibold transition-colors ${
               step === item.num
-                ? "bg-[#0d0c22] text-[#ffffff]"
+                ? "bg-[#173D32] text-[#FFFFFF]"
                 : item.num < step
-                  ? "bg-[#ffffff] border border-[#d8d6d5] text-[#3a3546] cursor-pointer"
-                  : "text-[#766d8f]"
+                  ? "bg-[#DCE5DA]/60 border border-[#C5D4C1] text-[#173D32] cursor-pointer"
+                  : "text-[#565E59]"
             }`}
           >
             {item.label}
@@ -333,7 +333,7 @@ export function BookingWizard({
       </div>
 
       {error && (
-        <div className="rounded-[12px] border border-[#f9ccdd] bg-[#fdedf3] p-4 text-sm text-[#0d0c22] flex items-start gap-2.5">
+        <div className="rounded-lg border border-[#E4BABA] bg-[#F9EAEA] p-4 text-sm text-[#8B2E2A] flex items-start gap-2.5">
           <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
           <span>{error}</span>
         </div>
@@ -354,16 +354,16 @@ export function BookingWizard({
                     key={service.id}
                     type="button"
                     onClick={() => handleServiceSelect(service)}
-                    className={`rounded-[12px] border p-4 text-left transition-all cursor-pointer ${
+                    className={`rounded-lg border p-4 text-left transition-all cursor-pointer ${
                       active
-                        ? "border-[#0d0c22] bg-[#faf9fb] ring-1 ring-[#0d0c22]"
-                        : "border-[#e7e7e9] bg-[#faf9fb]/50 hover:border-[#0d0c22]/40"
+                        ? "border-[#173D32] bg-[#F5F1E8] ring-1 ring-[#173D32]"
+                        : "border-[#DDD7CA] bg-[#F5F1E8]/50 hover:border-[#173D32]/40"
                     }`}
                   >
-                    <p className="tracking-tight text-xl font-semibold text-[#0d0c22]">
+                    <p className="tracking-tight text-xl font-semibold text-[#173D32]">
                       {service.name}
                     </p>
-                    <p className="mt-1 text-xs text-[#524b63]">
+                    <p className="mt-1 text-xs text-[#565E59]">
                       {service.short_description}
                     </p>
                   </button>
@@ -382,21 +382,21 @@ export function BookingWizard({
                         key={tier.id}
                         type="button"
                         onClick={() => setSelectedPricingId(tier.id)}
-                        className={`rounded-[12px] border p-4 text-left transition-colors cursor-pointer ${
+                        className={`rounded-lg border p-4 text-left transition-colors cursor-pointer ${
                           active
-                            ? "border-[#0d0c22] bg-[#FFFFFF] ring-2 ring-[#0d0c22]/20"
-                            : "border-[#e7e7e9] bg-[#faf9fb]/60"
+                            ? "border-[#173D32] bg-[#FFFFFF] ring-2 ring-[#173D32]/20"
+                            : "border-[#DDD7CA] bg-[#F5F1E8]/60"
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-sm font-semibold text-[#0d0c22]">
+                          <span className="text-sm font-semibold text-[#173D32]">
                             {tier.tier_name}
                           </span>
-                          <span className="text-base font-bold text-[#0d0c22] tabular-nums">
+                          <span className="text-base font-bold text-[#173D32] tabular-nums">
                             {formatINR(tier.price_paise)}
                           </span>
                         </div>
-                        <p className="text-xs text-[#6e6d7a] mt-1">
+                        <p className="text-xs text-[#6E7671] mt-1">
                           {tier.is_indicative
                             ? "Indicative Kanpur pricing — confirmed by coordinator"
                             : "Standard rate"}
@@ -428,7 +428,7 @@ export function BookingWizard({
                   id="pref-slot"
                   value={preferredTimeSlot}
                   onChange={(e) => setPreferredTimeSlot(e.target.value)}
-                  className="flex h-11 w-full rounded-lg border border-[#e7e7e9] bg-[#FFFFFF] px-3.5 text-sm text-[#0d0c22]"
+                  className="flex h-11 w-full rounded-lg border border-[#DDD7CA] bg-[#FFFFFF] px-3.5 text-sm text-[#173D32]"
                 >
                   {TIME_SLOTS.map((slot) => (
                     <option key={slot} value={slot}>
@@ -440,8 +440,8 @@ export function BookingWizard({
             </div>
 
             {currentService && (
-              <div className="rounded-lg border border-[#f9ccdd] bg-[#fcf3fb] p-3.5 text-xs text-[#3a3546] flex items-start gap-2">
-                <Info className="h-4 w-4 mt-0.5 shrink-0" />
+              <div className="rounded-md border border-[#B69A65]/40 bg-[#F3EBDC]/60 p-3.5 text-xs text-[#282D2A] flex items-start gap-2">
+                <Info className="h-4 w-4 mt-0.5 text-[#7A6336] shrink-0" />
                 <span>{currentService.scope_disclaimer}</span>
               </div>
             )}
@@ -472,13 +472,13 @@ export function BookingWizard({
           </CardHeader>
           <CardContent className="space-y-6">
             {!isAuthenticated ? (
-              <div className="rounded-[12px] border border-[#ea4c89]/60 bg-[#fcf3fb]/80 p-6 text-center space-y-4">
-                <UserCheck className="h-8 w-8 text-[#0d0c22] mx-auto" />
+              <div className="rounded-lg border border-[#C5D4C1] bg-[#DCE5DA]/45 p-6 text-center space-y-4">
+                <UserCheck className="h-8 w-8 text-[#173D32] mx-auto" />
                 <div className="space-y-1">
-                  <h3 className="tracking-tight text-2xl font-semibold text-[#0d0c22]">
+                  <h3 className="font-heading tracking-tight text-2xl font-semibold text-[#173D32]">
                     Sign in to save your parent&apos;s profile securely
                   </h3>
-                  <p className="text-sm text-[#524b63] max-w-md mx-auto">
+                  <p className="text-sm text-[#565E59] max-w-md mx-auto">
                     Your family dashboard stores elderly profiles, emergency
                     contacts, and Kanpur addresses safely under your account.
                   </p>
@@ -530,16 +530,16 @@ export function BookingWizard({
                           key={elder.id}
                           type="button"
                           onClick={() => setSelectedElderId(elder.id)}
-                          className={`rounded-[12px] border p-4 text-left cursor-pointer ${
+                          className={`rounded-lg border p-4 text-left cursor-pointer ${
                             selectedElderId === elder.id
-                              ? "border-[#0d0c22] bg-[#faf9fb] ring-1 ring-[#0d0c22]"
-                              : "border-[#e7e7e9] bg-[#faf9fb]/50"
+                              ? "border-[#173D32] bg-[#F5F1E8] ring-1 ring-[#173D32]"
+                              : "border-[#DDD7CA] bg-[#F5F1E8]/50"
                           }`}
                         >
-                          <p className="font-semibold text-[#0d0c22]">
+                          <p className="font-semibold text-[#173D32]">
                             {elder.full_name} ({elder.age} yrs)
                           </p>
-                          <p className="text-xs text-[#524b63]">
+                          <p className="text-xs text-[#565E59]">
                             {elder.relationship_to_customer} · Emergency:{" "}
                             {elder.emergency_contact_name}
                           </p>
@@ -549,8 +549,8 @@ export function BookingWizard({
                   )}
 
                   {showAddElder && (
-                    <div className="rounded-[12px] border border-[#e7e7e9] bg-[#faf9fb] p-4 space-y-4">
-                      <p className="text-sm font-semibold text-[#0d0c22]">
+                    <div className="rounded-lg border border-[#DDD7CA] bg-[#F5F1E8] p-4 space-y-4">
+                      <p className="text-sm font-semibold text-[#173D32]">
                         Add Elderly Family Member
                       </p>
                       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -635,7 +635,7 @@ export function BookingWizard({
                 </div>
 
                 {/* Address Selection */}
-                <div className="space-y-3 border-t border-[#e7e7e9] pt-5">
+                <div className="space-y-3 border-t border-[#DDD7CA] pt-5">
                   <div className="flex items-center justify-between">
                     <FieldLabel className="mb-0">
                       Kanpur Service Address *
@@ -660,16 +660,16 @@ export function BookingWizard({
                           key={addr.id}
                           type="button"
                           onClick={() => setSelectedAddressId(addr.id)}
-                          className={`rounded-[12px] border p-4 text-left cursor-pointer ${
+                          className={`rounded-lg border p-4 text-left cursor-pointer ${
                             selectedAddressId === addr.id
-                              ? "border-[#0d0c22] bg-[#faf9fb] ring-1 ring-[#0d0c22]"
-                              : "border-[#e7e7e9] bg-[#faf9fb]/50"
+                              ? "border-[#173D32] bg-[#F5F1E8] ring-1 ring-[#173D32]"
+                              : "border-[#DDD7CA] bg-[#F5F1E8]/50"
                           }`}
                         >
-                          <p className="font-semibold text-[#0d0c22]">
+                          <p className="font-semibold text-[#173D32]">
                             {addr.label}
                           </p>
-                          <p className="text-xs text-[#524b63] mt-0.5">
+                          <p className="text-xs text-[#565E59] mt-0.5">
                             {addr.address_line_1}, {addr.city} —{" "}
                             <span className="tabular-nums">{addr.pin_code}</span>
                           </p>
@@ -679,8 +679,8 @@ export function BookingWizard({
                   )}
 
                   {showAddAddress && (
-                    <div className="rounded-[12px] border border-[#e7e7e9] bg-[#faf9fb] p-4 space-y-4">
-                      <p className="text-sm font-semibold text-[#0d0c22]">
+                    <div className="rounded-lg border border-[#DDD7CA] bg-[#F5F1E8] p-4 space-y-4">
+                      <p className="text-sm font-semibold text-[#173D32]">
                         Add Kanpur Service Address
                       </p>
                       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -709,8 +709,8 @@ export function BookingWizard({
                             <p
                               className={`text-xs mt-1 ${
                                 matchedPinAreas.length > 0
-                                  ? "text-[#0d0c22]"
-                                  : "text-[#0d0c22]"
+                                  ? "text-[#173D32]"
+                                  : "text-[#173D32]"
                               }`}
                             >
                               {matchedPinAreas.length > 0
@@ -824,16 +824,16 @@ export function BookingWizard({
             </div>
 
             {currentService?.requires_prescription_optional && (
-              <div className="rounded-[12px] border border-[#e7e7e9] bg-[#faf9fb] p-4 space-y-2.5">
+              <div className="rounded-lg border border-[#DDD7CA] bg-[#F5F1E8] p-4 space-y-2.5">
                 <FieldLabel htmlFor="rx-upload" className="mb-0">
                   Upload Doctor&apos;s Prescription / Test Order (optional)
                 </FieldLabel>
-                <p className="text-xs text-[#6e6d7a]">
+                <p className="text-xs text-[#6E7671]">
                   Stored securely in a private bucket accessible only to you,
                   operations admins, and your assigned care professional.
                 </p>
                 <div className="flex items-center gap-3">
-                  <label className="inline-flex items-center gap-2 rounded-lg border border-[#0d0c22] bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold text-[#0d0c22] cursor-pointer hover:bg-[#faf9fb]">
+                  <label className="inline-flex items-center gap-2 rounded-lg border border-[#173D32] bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold text-[#173D32] cursor-pointer hover:bg-[#F5F1E8]">
                     <FileUp className="h-4 w-4" />
                     <span>{uploadingRx ? "Uploading..." : "Choose File"}</span>
                     <input
@@ -851,12 +851,12 @@ export function BookingWizard({
               </div>
             )}
 
-            <label className="flex items-start gap-2.5 rounded-[12px] border border-[#e7e7e9] bg-[#faf9fb] p-4 text-xs text-[#524b63] leading-relaxed cursor-pointer">
+            <label className="flex items-start gap-2.5 rounded-lg border border-[#DDD7CA] bg-[#F5F1E8] p-4 text-xs text-[#565E59] leading-relaxed cursor-pointer">
               <input
                 type="checkbox"
                 checked={consentAccepted}
                 onChange={(e) => setConsentAccepted(e.target.checked)}
-                className="mt-0.5 h-4 w-4 accent-[#0d0c22]"
+                className="mt-0.5 h-4 w-4 accent-[#173D32]"
               />
               <span>
                 I confirm I am authorized to coordinate care for{" "}
@@ -909,41 +909,41 @@ export function BookingWizard({
             <CardTitle>Review Your Booking Request</CardTitle>
           </CardHeader>
           <CardContent className="space-y-5">
-            <div className="grid grid-cols-1 gap-4 rounded-[12px] border border-[#e7e7e9] bg-[#faf9fb] p-5 sm:grid-cols-2 text-sm">
+            <div className="grid grid-cols-1 gap-4 rounded-lg border border-[#DDD7CA] bg-[#F5F1E8] p-5 sm:grid-cols-2 text-sm">
               <div>
-                <p className="text-xs text-[#6e6d7a]">Service &amp; Tier</p>
-                <p className="font-semibold text-[#0d0c22]">
+                <p className="text-xs text-[#6E7671]">Service &amp; Tier</p>
+                <p className="font-semibold text-[#173D32]">
                   {currentService?.name}
                 </p>
-                <p className="text-xs text-[#524b63]">
+                <p className="text-xs text-[#565E59]">
                   {currentPricing?.tier_name}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-[#6e6d7a]">Indicative Amount</p>
-                <p className="text-lg font-bold text-[#0d0c22] tabular-nums">
+                <p className="text-xs text-[#6E7671]">Indicative Amount</p>
+                <p className="text-lg font-bold text-[#173D32] tabular-nums">
                   {currentPricing ? formatINR(currentPricing.price_paise) : "—"}
                 </p>
               </div>
               <div className="flex items-start gap-2">
-                <Calendar className="h-4 w-4 mt-0.5 text-[#0d0c22]" />
+                <Calendar className="h-4 w-4 mt-0.5 text-[#173D32]" />
                 <div>
-                  <p className="text-xs text-[#6e6d7a]">Preferred Schedule</p>
-                  <p className="font-medium text-[#0d0c22] tabular-nums">
+                  <p className="text-xs text-[#6E7671]">Preferred Schedule</p>
+                  <p className="font-medium text-[#173D32] tabular-nums">
                     {preferredDate} · {preferredTimeSlot}
                   </p>
                 </div>
               </div>
               <div className="flex items-start gap-2">
-                <MapPin className="h-4 w-4 mt-0.5 text-[#0d0c22]" />
+                <MapPin className="h-4 w-4 mt-0.5 text-[#173D32]" />
                 <div>
-                  <p className="text-xs text-[#6e6d7a]">
+                  <p className="text-xs text-[#6E7671]">
                     Parent &amp; Kanpur Address
                   </p>
-                  <p className="font-medium text-[#0d0c22]">
+                  <p className="font-medium text-[#173D32]">
                     {currentElder?.full_name} ({currentElder?.age} yrs)
                   </p>
-                  <p className="text-xs text-[#524b63]">
+                  <p className="text-xs text-[#565E59]">
                     {currentAddress?.address_line_1}, {currentAddress?.city}{" "}
                     {currentAddress?.pin_code}
                   </p>
@@ -951,7 +951,7 @@ export function BookingWizard({
               </div>
             </div>
 
-            <div className="rounded-[12px] border border-[#d8d6d5] bg-[#faf9fb] p-4 text-xs text-[#0d0c22] flex items-start gap-2.5">
+            <div className="rounded-lg border border-[#C9C1B2] bg-[#F5F1E8] p-4 text-xs text-[#173D32] flex items-start gap-2.5">
               <CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0" />
               <span>
                 <strong>Kanpur Launch Confirmation:</strong> Submitting this

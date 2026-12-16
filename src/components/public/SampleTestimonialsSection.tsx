@@ -1,5 +1,5 @@
-import { Quote } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
 import { SectionHeader } from "@/components/ui/section-header";
 import { publicEnv } from "@/lib/env";
 
@@ -9,7 +9,7 @@ const DEV_SAMPLE_TESTIMONIALS = [
     quote:
       "[Sample Placeholder] Having structured updates after my father's physiotherapy visits in Swaroop Nagar gave our family real peace of mind from Bengaluru.",
     attribution: "Sample Family Profile",
-    role: "Out-of-City Daughter · Physiotherapy",
+    role: "Out-of-City Daughter · Physiotherapy at Home",
   },
   {
     id: "sample-2",
@@ -23,14 +23,13 @@ const DEV_SAMPLE_TESTIMONIALS = [
     quote:
       "[Sample Placeholder] Morning sample collection at home saved my parents an exhausting clinic wait, and the digital update reached us the same day.",
     attribution: "Sample Family Profile",
-    role: "Kanpur Household · Pathology",
+    role: "Kanpur Household · Pathology Collection",
   },
 ];
 
 /**
- * Strictly obeys AGAPI authenticity rules:
- * Never displays fabricated customer reviews on the live production website.
- * Uses DESIGN.md testimonial-card (3-up #ffffff 16px shadow-level-3 cards + 59px #fdedf3 avatar disc).
+ * Strictly gated by NEXT_PUBLIC_ENABLE_DEV_SAMPLE_CONTENT in non-production only.
+ * Never fabricates customer reviews in production.
  */
 export function SampleTestimonialsSection() {
   if (!publicEnv.isDevSampleEnabled) {
@@ -38,44 +37,34 @@ export function SampleTestimonialsSection() {
   }
 
   return (
-    <section className="py-16 bg-[#ffffff] border-t border-[#e7e7e9]">
-      <div className="mx-auto max-w-[1152px] px-4 sm:px-6 space-y-10">
+    <section className="bg-[#DCE5DA]/45 border-t border-[#DDD7CA] py-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
         <div className="flex flex-col items-center gap-3">
           <Badge variant="warning">
-            Dev Preview Only — Hidden in Production Until Real Reviews Exist
+            Development Preview Only — Hidden in Production
           </Badge>
           <SectionHeader
-            eyebrow="Family Stories"
+            eyebrow="Family Perspectives"
             title="Voices From Families We Serve"
-            description="Layout preview for post-visit reviews. Only real customer reviews appear once approved for publication."
+            description="Layout preview for post-visit reviews. Only verified customer feedback appears in production."
           />
         </div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {DEV_SAMPLE_TESTIMONIALS.map((item) => (
-            <div
-              key={item.id}
-              className="rounded-[16px] bg-[#ffffff] p-[32px] shadow-level-3 border border-[#e7e7e9]/70 flex flex-col justify-between space-y-6"
-            >
-              <div className="space-y-4">
-                <Quote className="h-6 w-6 text-[#ea4c89]" />
-                <p className="text-[16px] font-normal leading-[22px] text-[#000000]">
-                  {item.quote}
+            <Card key={item.id} className="border-dashed border-[#B69A65]/60">
+              <CardContent className="p-6 flex h-full flex-col justify-between space-y-5">
+                <p className="text-[14px] text-[#282D2A] leading-[1.65] italic">
+                  &ldquo;{item.quote}&rdquo;
                 </p>
-              </div>
-
-              <div className="flex items-center gap-3.5 pt-2">
-                <div className="h-[59px] w-[59px] shrink-0 rounded-full bg-[#fdedf3] flex items-center justify-center text-[14px] font-bold text-[#ea4c89]">
-                  AG
-                </div>
-                <div>
-                  <p className="text-[14px] font-bold text-[#0d0c22]">
+                <div className="border-t border-[#E8E3D9] pt-3">
+                  <p className="text-[13px] font-semibold text-[#173D32]">
                     {item.attribution}
                   </p>
-                  <p className="text-[12px] text-[#98959f]">{item.role}</p>
+                  <p className="text-[12px] text-[#6E7671]">{item.role}</p>
                 </div>
-              </div>
-            </div>
+              </CardContent>
+            </Card>
           ))}
         </div>
       </div>

@@ -58,13 +58,13 @@ export function AdminPricingTable({ rows }: { rows: PricingRow[] }) {
   return (
     <div className="space-y-3">
       {error && (
-        <div className="rounded-[8px] border border-[#f9ccdd] bg-[#fdedf3] p-3 text-[13px] text-[#0d0c22] flex items-center gap-2">
-          <AlertCircle className="h-4 w-4 text-[#ea4c89] shrink-0" />
+        <div className="rounded-md border border-[#E4BABA] bg-[#F9EAEA] p-3 text-[13px] text-[#8B2E2A] flex items-center gap-2">
+          <AlertCircle className="h-4 w-4 text-[#8B2E2A] shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
-      <div className="divide-y divide-[#e7e7e9]">
+      <div className="divide-y divide-[#DDD7CA]">
         {rows.map((row) => (
           <div
             key={row.id}
@@ -72,16 +72,16 @@ export function AdminPricingTable({ rows }: { rows: PricingRow[] }) {
           >
             <div>
               <div className="flex items-center gap-2">
-                <p className="font-semibold text-[#0d0c22] text-sm">
+                <p className="font-semibold text-[#173D32] text-sm">
                   {row.serviceName} — {row.tier_name}
                 </p>
                 <Badge variant={row.is_active ? "pro-plus" : "pro"}>
                   {row.is_active ? "ACTIVE" : "DISABLED"}
                 </Badge>
               </div>
-              <p className="text-xs text-[#6e6d7a] tabular-nums mt-0.5">
+              <p className="text-xs text-[#6E7671] tabular-nums mt-0.5">
                 {row.duration_minutes} mins · Live DB Price:{" "}
-                <strong className="text-[#0d0c22]">
+                <strong className="text-[#173D32]">
                   {formatINR(row.price_paise)}
                 </strong>
               </p>
@@ -116,8 +116,8 @@ export function AdminPricingTable({ rows }: { rows: PricingRow[] }) {
                 {row.is_active ? "Disable" : "Enable"}
               </Button>
               {savedId === row.id && (
-                <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#0d0c22]">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[#ea4c89]" />
+                <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#173D32]">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#173D32]" />
                   Saved
                 </span>
               )}

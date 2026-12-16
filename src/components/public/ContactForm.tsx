@@ -65,12 +65,12 @@ export function ContactForm() {
 
   if (status === "submitted") {
     return (
-      <div className="rounded-[12px] border border-[#e7e7e9] bg-[#faf9fb] p-6 space-y-3">
-        <div className="flex items-center gap-2 text-[#0d0c22] font-bold text-[15px]">
-          <CheckCircle2 className="h-5 w-5 text-[#ea4c89]" />
+      <div className="rounded-md border border-[#C6D3C3] bg-[#DCE5DA]/60 p-6 space-y-3">
+        <div className="flex items-center gap-2 text-[#173D32] font-semibold text-[15px]">
+          <CheckCircle2 className="h-5 w-5" />
           <span>Thank you — your message has been received</span>
         </div>
-        <p className="text-[14px] text-[#524b63] leading-[20px]">
+        <p className="text-[14px] text-[#282D2A] leading-[1.6]">
           Our Kanpur coordination team will review your inquiry and follow up
           using the contact details you shared.
         </p>
@@ -89,8 +89,8 @@ export function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {status === "error" && errorMsg && (
-        <div className="rounded-[8px] border border-[#f9ccdd] bg-[#fdedf3] p-3 text-[13px] text-[#0d0c22] flex items-center gap-2">
-          <AlertCircle className="h-4 w-4 text-[#ea4c89] shrink-0" />
+        <div className="rounded-md border border-[#E4BABA] bg-[#F9EAEA] p-3 text-[13px] text-[#8B2E2A] flex items-center gap-2">
+          <AlertCircle className="h-4 w-4 shrink-0" />
           <span>{errorMsg}</span>
         </div>
       )}
@@ -107,7 +107,9 @@ export function ContactForm() {
           />
         </div>
         <div>
-          <FieldLabel htmlFor="contact-phone">Phone / WhatsApp Number *</FieldLabel>
+          <FieldLabel htmlFor="contact-phone">
+            Phone / WhatsApp Number *
+          </FieldLabel>
           <Input
             id="contact-phone"
             required
@@ -135,7 +137,7 @@ export function ContactForm() {
             id="contact-topic"
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
-            className="flex h-11 w-full rounded-[8px] border border-[#dbdade] bg-[#ffffff] px-3.5 text-[14px] text-[#060318] focus-visible:border-[#0d0c22] focus-visible:outline-none"
+            className="flex h-11 w-full rounded-md border border-[#C9C1B2] bg-[#FFFFFF] px-3.5 text-[14px] text-[#282D2A] focus-visible:border-[#173D32] focus-visible:outline-none"
           >
             <option value="general_query">General Care Inquiry</option>
             <option value="booking_help">Booking Assistance</option>

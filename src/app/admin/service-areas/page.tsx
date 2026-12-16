@@ -17,10 +17,10 @@ export default async function AdminServiceAreasPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="tracking-tight text-3xl font-semibold text-[#0d0c22]">
+        <h1 className="tracking-tight text-3xl font-semibold text-[#173D32]">
           Service Areas &amp; City Coverage
         </h1>
-        <p className="text-sm text-[#524b63]">
+        <p className="text-sm text-[#565E59]">
           Manage active Kanpur PIN codes and onboard additional Indian cities
           without rebuilding the platform.
         </p>

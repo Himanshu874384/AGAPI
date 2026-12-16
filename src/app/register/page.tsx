@@ -75,11 +75,11 @@ function RegisterForm() {
   }
 
   return (
-    <Card className="w-full max-w-lg rounded-[16px] shadow-level-3">
+    <Card className="w-full max-w-lg rounded-lg border-[#DDD7CA] bg-[#FFFFFF] shadow-[0_8px_28px_rgba(16,46,38,0.06)]">
       <CardHeader className="space-y-3 text-center items-center">
         <AgapiLogo size="md" href="/" />
-        <CardTitle className="text-[24px]">Create Your Family Account</CardTitle>
-        <CardDescription>
+        <CardTitle className="font-heading text-[24px] text-[#173D32]">Create Your Family Account</CardTitle>
+        <CardDescription className="text-[#565E59]">
           Manage profiles for your parents in Kanpur, submit care requests, and
           receive structured visit updates.
         </CardDescription>
@@ -87,8 +87,8 @@ function RegisterForm() {
       <CardContent>
         <form onSubmit={handleRegister} className="space-y-4">
           {error && (
-            <div className="rounded-[8px] border border-[#f9ccdd] bg-[#fdedf3] p-3 text-[13px] text-[#0d0c22] flex items-start gap-2">
-              <AlertCircle className="h-4 w-4 mt-0.5 text-[#ea4c89] shrink-0" />
+            <div className="rounded-md border border-[#E4BABA] bg-[#F9EAEA] p-3 text-[13px] text-[#8B2E2A] flex items-start gap-2">
+              <AlertCircle className="h-4 w-4 mt-0.5 text-[#8B2E2A] shrink-0" />
               <span>{error}</span>
             </div>
           )}
@@ -156,22 +156,22 @@ function RegisterForm() {
             />
           </div>
 
-          <label className="flex items-start gap-2.5 text-[12px] text-[#524b63] leading-[18px] cursor-pointer">
+          <label className="flex items-start gap-2.5 text-[12px] text-[#565E59] leading-[18px] cursor-pointer">
             <input
               type="checkbox"
               checked={consentAccepted}
               onChange={(e) => setConsentAccepted(e.target.checked)}
-              className="mt-0.5 h-4 w-4 accent-[#0d0c22]"
+              className="mt-0.5 h-4 w-4 accent-[#173D32]"
             />
             <span>
               I agree to the{" "}
-              <Link href="/terms" className="text-[#0d0c22] font-semibold underline">
+              <Link href="/terms" className="text-[#173D32] font-semibold underline">
                 Terms &amp; Conditions
               </Link>{" "}
               and{" "}
               <Link
                 href="/privacy-policy"
-                className="text-[#0d0c22] font-semibold underline"
+                className="text-[#173D32] font-semibold underline"
               >
                 Privacy Policy
               </Link>
@@ -192,11 +192,11 @@ function RegisterForm() {
           </Button>
         </form>
 
-        <p className="mt-5 border-t border-[#e7e7e9] pt-4 text-center text-[13px] text-[#524b63]">
+        <p className="mt-5 border-t border-[#DDD7CA] pt-4 text-center text-[13px] text-[#565E59]">
           Already registered?{" "}
           <Link
             href="/login"
-            className="font-bold text-[#0d0c22] hover:text-[#ea4c89]"
+            className="font-semibold text-[#173D32] hover:underline"
           >
             Log in
           </Link>
@@ -208,8 +208,8 @@ function RegisterForm() {
 
 export default function RegisterPage() {
   return (
-    <div className="bg-[#ffffff] py-14 px-4 flex min-h-[75vh] items-center justify-center">
-      <Suspense fallback={<div className="text-sm text-[#524b63]">Loading...</div>}>
+    <div className="bg-[#F5F1E8] py-14 px-4 flex min-h-[75vh] items-center justify-center">
+      <Suspense fallback={<div className="text-sm text-[#565E59]">Loading...</div>}>
         <RegisterForm />
       </Suspense>
     </div>

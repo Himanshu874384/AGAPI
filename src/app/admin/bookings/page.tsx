@@ -23,10 +23,10 @@ export default async function AdminBookingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="tracking-tight text-3xl font-semibold text-[#0d0c22]">
+        <h1 className="tracking-tight text-3xl font-semibold text-[#173D32]">
           All Booking Requests
         </h1>
-        <p className="text-sm text-[#524b63]">
+        <p className="text-sm text-[#565E59]">
           Review requests, confirm Kanpur availability, and assign verified care
           professionals.
         </p>
@@ -34,7 +34,7 @@ export default async function AdminBookingsPage() {
 
       {!bookings || bookings.length === 0 ? (
         <Card>
-          <CardContent className="p-8 text-center text-sm text-[#6e6d7a]">
+          <CardContent className="p-8 text-center text-sm text-[#6E7671]">
             No bookings in the system yet.
           </CardContent>
         </Card>
@@ -53,7 +53,7 @@ export default async function AdminBookingsPage() {
                 <CardContent className="p-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-semibold text-[#0d0c22] tabular-nums">
+                      <span className="font-semibold text-[#173D32] tabular-nums">
                         {b.reference_id}
                       </span>
                       <Badge
@@ -69,14 +69,14 @@ export default async function AdminBookingsPage() {
                         {b.payment_status}
                       </Badge>
                     </div>
-                    <p className="text-xs text-[#524b63] tabular-nums">
+                    <p className="text-xs text-[#565E59] tabular-nums">
                       {srv?.name} · {eld?.full_name} · {addr?.city}{" "}
                       {addr?.pin_code} · {b.preferred_date} ({b.preferred_time_slot})
                     </p>
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <span className="font-bold text-[#0d0c22] tabular-nums">
+                    <span className="font-bold text-[#173D32] tabular-nums">
                       {formatINR(b.quoted_amount_paise)}
                     </span>
                     <Button variant="primary" size="sm" asChild>

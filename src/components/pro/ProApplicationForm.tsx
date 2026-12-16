@@ -148,10 +148,10 @@ export function ProApplicationForm({
     return (
       <Card className="bg-[#FFFFFF]">
         <CardContent className="p-8 text-center space-y-4">
-          <h2 className="tracking-tight text-2xl font-semibold text-[#0d0c22]">
+          <h2 className="tracking-tight text-2xl font-semibold text-[#173D32]">
             Create or Sign In to Your Account First
           </h2>
-          <p className="text-sm text-[#524b63] max-w-md mx-auto">
+          <p className="text-sm text-[#565E59] max-w-md mx-auto">
             To protect your identity and qualification documents inside private
             storage, please sign in or create an account before completing the
             Care Partner application.
@@ -177,14 +177,14 @@ export function ProApplicationForm({
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-6">
           {error && (
-            <div className="rounded-lg border border-[#f9ccdd] bg-[#fdedf3] p-3 text-sm text-[#0d0c22] flex items-center gap-2">
+            <div className="rounded-lg border border-[#E4BABA] bg-[#F9EAEA] p-3 text-sm text-[#173D32] flex items-center gap-2">
               <AlertCircle className="h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
           )}
 
-          <div className="rounded-[12px] border border-[#f9ccdd] bg-[#fcf3fb] p-4 text-xs text-[#3a3546] flex items-start gap-2">
-            <ShieldAlert className="h-4 w-4 mt-0.5 shrink-0" />
+          <div className="rounded-lg border border-[#B69A65]/45 bg-[#F3EBDC]/70 p-4 text-xs text-[#282D2A] flex items-start gap-2">
+            <ShieldAlert className="h-4 w-4 mt-0.5 text-[#7A6336] shrink-0" />
             <span>
               Submitting this form does <strong>not</strong> make your profile
               active or verified. All documents and qualifications are reviewed by
@@ -225,7 +225,7 @@ export function ProApplicationForm({
                 id="pro-cat"
                 value={serviceCategory}
                 onChange={(e) => setServiceCategory(e.target.value)}
-                className="flex h-11 w-full rounded-lg border border-[#e7e7e9] bg-[#FFFFFF] px-3 text-sm text-[#0d0c22]"
+                className="flex h-11 w-full rounded-lg border border-[#DDD7CA] bg-[#FFFFFF] px-3 text-sm text-[#173D32]"
               >
                 <option value="nurse">Nurse (Home Nursing)</option>
                 <option value="physiotherapist">Physiotherapist</option>
@@ -306,8 +306,8 @@ export function ProApplicationForm({
                     onClick={() => togglePin(area.pin_code)}
                     className={`rounded-lg border px-3 py-2 text-left text-xs transition-colors cursor-pointer tabular-nums ${
                       checked
-                        ? "border-[#0d0c22] bg-[#faf9fb] text-[#0d0c22] font-semibold"
-                        : "border-[#e7e7e9] bg-[#faf9fb] text-[#524b63]"
+                        ? "border-[#173D32] bg-[#F5F1E8] text-[#173D32] font-semibold"
+                        : "border-[#DDD7CA] bg-[#F5F1E8] text-[#565E59]"
                     }`}
                   >
                     {area.pin_code} · {area.locality_name.split("&")[0]}
@@ -330,8 +330,8 @@ export function ProApplicationForm({
           </div>
 
           {/* Payout Details (Masked Last 4 Only) */}
-          <div className="rounded-[12px] border border-[#e7e7e9] bg-[#faf9fb] p-4 space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#0d0c22]">
+          <div className="rounded-lg border border-[#DDD7CA] bg-[#F5F1E8] p-4 space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#173D32]">
               Bank Payout Reference (optional at application)
             </p>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -371,8 +371,8 @@ export function ProApplicationForm({
           </div>
 
           {/* Document Uploads */}
-          <div className="rounded-[12px] border border-[#e7e7e9] bg-[#faf9fb] p-4 space-y-3">
-            <p className="text-sm font-semibold text-[#0d0c22]">
+          <div className="rounded-lg border border-[#DDD7CA] bg-[#F5F1E8] p-4 space-y-3">
+            <p className="text-sm font-semibold text-[#173D32]">
               Upload Verification Documents *
             </p>
             <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
@@ -380,7 +380,7 @@ export function ProApplicationForm({
                 value={docType}
                 onChange={(e) => setDocType(e.target.value)}
                 aria-label="Document Type"
-                className="flex h-10 rounded-lg border border-[#e7e7e9] bg-[#FFFFFF] px-3 text-xs text-[#0d0c22]"
+                className="flex h-10 rounded-lg border border-[#DDD7CA] bg-[#FFFFFF] px-3 text-xs text-[#173D32]"
               >
                 <option value="aadhaar_id">Government ID (Aadhaar / Voter ID)</option>
                 <option value="nursing_license">Nursing Registration / Degree</option>
@@ -389,7 +389,7 @@ export function ProApplicationForm({
                 <option value="certificate">Caregiving Certificate</option>
               </select>
 
-              <label className="inline-flex items-center gap-2 rounded-lg border border-[#0d0c22] bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#0d0c22] cursor-pointer hover:bg-[#faf9fb]">
+              <label className="inline-flex items-center gap-2 rounded-lg border border-[#173D32] bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#173D32] cursor-pointer hover:bg-[#F5F1E8]">
                 <FileUp className="h-4 w-4" />
                 <span>{uploading ? "Uploading..." : "Upload Document"}</span>
                 <input
@@ -406,7 +406,7 @@ export function ProApplicationForm({
                 {documents.map((doc, idx) => (
                   <li
                     key={`${doc.storagePath}-${idx}`}
-                    className="flex items-center gap-2 text-xs text-[#0d0c22]"
+                    className="flex items-center gap-2 text-xs text-[#173D32]"
                   >
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     <span>

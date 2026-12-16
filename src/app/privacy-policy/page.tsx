@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="bg-[#ffffff] py-14 sm:py-16">
+    <div className="bg-[#F5F1E8] py-14 sm:py-16">
       <article className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 space-y-8">
         <SectionHeader
           align="left"
@@ -18,9 +18,9 @@ export default function PrivacyPolicyPage() {
           description="Structured for transparency, data minimization, and explicit family consent. Final legal wording should be reviewed by counsel prior to commercial launch."
         />
 
-        <div className="space-y-6 rounded-[16px] border border-[#e7e7e9] bg-[#ffffff] p-6 sm:p-8 text-[14px] text-[#524b63] leading-[22px]">
+        <div className="space-y-6 rounded-lg border border-[#DDD7CA] bg-[#FFFFFF] p-6 sm:p-8 text-[14px] text-[#565E59] leading-[1.65] agapi-card-shadow">
           <section className="space-y-2">
-            <h2 className="text-[18px] font-bold text-[#0d0c22]">
+            <h2 className="font-heading text-[18px] font-semibold text-[#173D32]">
               1. Information We Collect
             </h2>
             <p>
@@ -33,7 +33,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="text-[18px] font-bold text-[#0d0c22]">
+            <h2 className="font-heading text-[18px] font-semibold text-[#173D32]">
               2. Access Controls &amp; Data Minimization
             </h2>
             <p>
@@ -45,7 +45,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="text-[18px] font-bold text-[#0d0c22]">
+            <h2 className="font-heading text-[18px] font-semibold text-[#173D32]">
               3. Consent &amp; Indian Data Protection Alignment
             </h2>
             <p>

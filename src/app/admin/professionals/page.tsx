@@ -20,10 +20,10 @@ export default async function AdminProfessionalsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="tracking-tight text-3xl font-semibold text-[#0d0c22]">
+        <h1 className="tracking-tight text-3xl font-semibold text-[#173D32]">
           Care Partner Applications &amp; Verification
         </h1>
-        <p className="text-sm text-[#524b63]">
+        <p className="text-sm text-[#565E59]">
           Verify identity and qualification documents before approving any care
           professional for assignments.
         </p>
@@ -31,7 +31,7 @@ export default async function AdminProfessionalsPage() {
 
       {!pros || pros.length === 0 ? (
         <Card>
-          <CardContent className="p-8 text-center text-sm text-[#6e6d7a]">
+          <CardContent className="p-8 text-center text-sm text-[#6E7671]">
             No care partner applications submitted yet.
           </CardContent>
         </Card>
@@ -44,7 +44,7 @@ export default async function AdminProfessionalsPage() {
                 <CardContent className="p-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="tracking-tight text-xl font-semibold text-[#0d0c22]">
+                      <span className="tracking-tight text-xl font-semibold text-[#173D32]">
                         {u?.full_name}
                       </span>
                       <Badge variant="sage">{p.service_category}</Badge>
@@ -61,7 +61,7 @@ export default async function AdminProfessionalsPage() {
                         {p.verification_status.replace("_", " ")}
                       </Badge>
                     </div>
-                    <p className="text-xs text-[#524b63] tabular-nums">
+                    <p className="text-xs text-[#565E59] tabular-nums">
                       {p.qualifications} · {p.experience_years} yrs · {p.city} ·{" "}
                       {u?.phone}
                     </p>

@@ -81,7 +81,7 @@ export function AdminServiceAreasManager({
         <CardContent>
           <form onSubmit={handleAdd} className="space-y-4">
             {error && (
-              <div className="rounded-lg border border-[#f9ccdd] bg-[#fdedf3] p-3 text-sm text-[#0d0c22] flex items-center gap-2">
+              <div className="rounded-lg border border-[#E4BABA] bg-[#F9EAEA] p-3 text-sm text-[#173D32] flex items-center gap-2">
                 <AlertCircle className="h-4 w-4 shrink-0" />
                 <span>{error}</span>
               </div>
@@ -141,14 +141,14 @@ export function AdminServiceAreasManager({
         <CardHeader>
           <CardTitle className="text-2xl">Configured PIN Codes</CardTitle>
         </CardHeader>
-        <CardContent className="divide-y divide-[#e7e7e9]">
+        <CardContent className="divide-y divide-[#DDD7CA]">
           {initialAreas.map((area) => (
             <div
               key={area.id}
               className="py-3 flex items-center justify-between gap-3 text-sm"
             >
               <div>
-                <span className="font-semibold text-[#0d0c22] tabular-nums">
+                <span className="font-semibold text-[#173D32] tabular-nums">
                   {area.pin_code}
                 </span>{" "}
                 — {area.locality_name}, {area.city} ({area.state})

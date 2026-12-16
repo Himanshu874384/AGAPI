@@ -31,21 +31,21 @@ export default async function ProEarningsPage() {
       verificationStatus={pro.verification_status}
     >
       <div>
-        <h1 className="tracking-tight text-3xl font-semibold text-[#0d0c22]">
+        <h1 className="tracking-tight text-3xl font-semibold text-[#173D32]">
           Completed Visits &amp; Payout Log
         </h1>
-        <p className="text-sm text-[#524b63]">
+        <p className="text-sm text-[#565E59]">
           Summary of completed visits tracked for partner settlements.
         </p>
       </div>
 
       <Card>
         <CardContent className="p-6">
-          <p className="text-xs text-[#6e6d7a]">Gross Visit Value (Completed)</p>
-          <p className="text-3xl font-bold text-[#0d0c22] tabular-nums mt-1">
+          <p className="text-xs text-[#6E7671]">Gross Visit Value (Completed)</p>
+          <p className="text-3xl font-bold text-[#173D32] tabular-nums mt-1">
             {formatINR(grossPaise)}
           </p>
-          <p className="text-xs text-[#6e6d7a] mt-1">
+          <p className="text-xs text-[#6E7671] mt-1">
             Final partner payouts follow your AGAPI Care Partner agreement.
           </p>
         </CardContent>
@@ -57,9 +57,9 @@ export default async function ProEarningsPage() {
         </CardHeader>
         <CardContent>
           {!completed || completed.length === 0 ? (
-            <p className="text-sm text-[#6e6d7a]">No completed visits yet.</p>
+            <p className="text-sm text-[#6E7671]">No completed visits yet.</p>
           ) : (
-            <div className="divide-y divide-[#e7e7e9]">
+            <div className="divide-y divide-[#DDD7CA]">
               {completed.map((row) => {
                 const bk = Array.isArray(row.bookings)
                   ? row.bookings[0]
@@ -75,14 +75,14 @@ export default async function ProEarningsPage() {
                     className="py-3 flex items-center justify-between text-sm"
                   >
                     <div>
-                      <p className="font-semibold text-[#0d0c22] tabular-nums">
+                      <p className="font-semibold text-[#173D32] tabular-nums">
                         {bk?.reference_id} · {srv?.name}
                       </p>
-                      <p className="text-xs text-[#524b63] tabular-nums">
+                      <p className="text-xs text-[#565E59] tabular-nums">
                         Date: {bk?.preferred_date}
                       </p>
                     </div>
-                    <span className="font-bold text-[#0d0c22] tabular-nums">
+                    <span className="font-bold text-[#173D32] tabular-nums">
                       {formatINR(bk?.quoted_amount_paise ?? 0)}
                     </span>
                   </div>

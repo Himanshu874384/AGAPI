@@ -53,10 +53,10 @@ export default async function AdminOverviewPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="tracking-tight text-3xl font-semibold text-[#0d0c22]">
+        <h1 className="tracking-tight text-3xl font-semibold text-[#173D32]">
           Kanpur Operations Command Center
         </h1>
-        <p className="text-sm text-[#524b63]">
+        <p className="text-sm text-[#565E59]">
           Confirm incoming booking requests, verify care partner documents, and
           monitor family care quality.
         </p>
@@ -65,12 +65,12 @@ export default async function AdminOverviewPage() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardContent className="p-5 flex items-center gap-3.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#fcf3fb] text-[#3a3546]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#F3EBDC] text-[#7A6336]">
               <CalendarCheck className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-xs text-[#6e6d7a]">Pending Bookings</p>
-              <p className="text-2xl font-bold text-[#0d0c22] tabular-nums">
+              <p className="text-xs text-[#6E7671]">Pending Bookings</p>
+              <p className="text-2xl font-bold text-[#173D32] tabular-nums">
                 {pendingBookings ?? 0}
               </p>
             </div>
@@ -78,12 +78,12 @@ export default async function AdminOverviewPage() {
         </Card>
         <Card>
           <CardContent className="p-5 flex items-center gap-3.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#faf9fb] text-[#0d0c22]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#F5F1E8] text-[#173D32]">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-xs text-[#6e6d7a]">Pro Verifications</p>
-              <p className="text-2xl font-bold text-[#0d0c22] tabular-nums">
+              <p className="text-xs text-[#6E7671]">Pro Verifications</p>
+              <p className="text-2xl font-bold text-[#173D32] tabular-nums">
                 {pendingPros ?? 0}
               </p>
             </div>
@@ -91,12 +91,12 @@ export default async function AdminOverviewPage() {
         </Card>
         <Card>
           <CardContent className="p-5 flex items-center gap-3.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#fdedf3] text-[#0d0c22]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#F9EAEA] text-[#8B2E2A]">
               <MessageSquareWarning className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-xs text-[#6e6d7a]">Open Complaints</p>
-              <p className="text-2xl font-bold text-[#0d0c22] tabular-nums">
+              <p className="text-xs text-[#6E7671]">Open Complaints</p>
+              <p className="text-2xl font-bold text-[#173D32] tabular-nums">
                 {openComplaints ?? 0}
               </p>
             </div>
@@ -104,12 +104,12 @@ export default async function AdminOverviewPage() {
         </Card>
         <Card>
           <CardContent className="p-5 flex items-center gap-3.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#faf9fb] text-[#0d0c22]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#F5F1E8] text-[#173D32]">
               <Users className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-xs text-[#6e6d7a]">Registered Families</p>
-              <p className="text-2xl font-bold text-[#0d0c22] tabular-nums">
+              <p className="text-xs text-[#6E7671]">Registered Families</p>
+              <p className="text-2xl font-bold text-[#173D32] tabular-nums">
                 {customerCount ?? 0}
               </p>
             </div>
@@ -122,16 +122,16 @@ export default async function AdminOverviewPage() {
           <CardTitle className="text-2xl">Latest Booking Requests</CardTitle>
           <Link
             href="/admin/bookings"
-            className="text-xs font-semibold text-[#0d0c22] hover:underline"
+            className="text-xs font-semibold text-[#173D32] hover:underline"
           >
             Manage All Bookings
           </Link>
         </CardHeader>
         <CardContent>
           {!recentBookings || recentBookings.length === 0 ? (
-            <p className="text-sm text-[#6e6d7a]">No booking requests yet.</p>
+            <p className="text-sm text-[#6E7671]">No booking requests yet.</p>
           ) : (
-            <div className="divide-y divide-[#e7e7e9]">
+            <div className="divide-y divide-[#DDD7CA]">
               {recentBookings.map((b) => {
                 const srv = Array.isArray(b.services) ? b.services[0] : b.services;
                 const eld = Array.isArray(b.elderly_profiles)
@@ -147,7 +147,7 @@ export default async function AdminOverviewPage() {
                   >
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold text-[#0d0c22] tabular-nums">
+                        <span className="font-semibold text-[#173D32] tabular-nums">
                           {b.reference_id}
                         </span>
                         <Badge
@@ -158,13 +158,13 @@ export default async function AdminOverviewPage() {
                           {b.status.replace("_", " ")}
                         </Badge>
                       </div>
-                      <p className="text-xs text-[#524b63] tabular-nums">
+                      <p className="text-xs text-[#565E59] tabular-nums">
                         {srv?.name} · {eld?.full_name} · PIN {addr?.pin_code} ·{" "}
                         {b.preferred_date}
                       </p>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="font-semibold text-[#0d0c22] tabular-nums">
+                      <span className="font-semibold text-[#173D32] tabular-nums">
                         {formatINR(b.quoted_amount_paise)}
                       </span>
                       <Button variant="outline" size="sm" asChild>

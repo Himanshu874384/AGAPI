@@ -1,10 +1,6 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-/**
- * Clean flat white surfaces with 1px #e7e7e9 hairline on product pages,
- * or 16px rounded soft-shadow (level-3) cards on story pages.
- */
 export function Card({
   className,
   ...props
@@ -12,7 +8,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-[12px] border border-[#e7e7e9] bg-[#ffffff] text-[#0d0c22]",
+        "rounded-lg border border-[#DDD7CA] bg-[#FFFFFF] text-[#282D2A] agapi-card-shadow",
         className
       )}
       {...props}
@@ -36,7 +32,7 @@ export function CardTitle({
   return (
     <h3
       className={cn(
-        "text-[18px] font-bold tracking-tight text-[#0d0c22] leading-snug",
+        "font-heading text-[18px] font-semibold tracking-tight text-[#173D32] leading-snug",
         className
       )}
       {...props}
@@ -50,7 +46,7 @@ export function CardDescription({
 }: React.HTMLAttributes<HTMLParagraphElement>) {
   return (
     <p
-      className={cn("text-[14px] text-[#524b63] leading-[20px]", className)}
+      className={cn("text-[14px] text-[#565E59] leading-relaxed", className)}
       {...props}
     />
   );

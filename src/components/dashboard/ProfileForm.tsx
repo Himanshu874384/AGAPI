@@ -59,13 +59,13 @@ export function ProfileForm({
       <CardContent>
         <form onSubmit={handleSave} className="space-y-4">
           {error && (
-            <div className="rounded-lg border border-[#f9ccdd] bg-[#fdedf3] p-3 text-sm text-[#0d0c22] flex items-center gap-2">
+            <div className="rounded-lg border border-[#E4BABA] bg-[#F9EAEA] p-3 text-sm text-[#173D32] flex items-center gap-2">
               <AlertCircle className="h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
           )}
           {saved && (
-            <div className="rounded-lg border border-[#d8d6d5] bg-[#faf9fb] p-3 text-sm text-[#0d0c22] flex items-center gap-2">
+            <div className="rounded-lg border border-[#C9C1B2] bg-[#F5F1E8] p-3 text-sm text-[#173D32] flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 shrink-0" />
               <span>Profile updated.</span>
             </div>

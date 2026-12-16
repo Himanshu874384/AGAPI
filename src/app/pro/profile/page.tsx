@@ -22,7 +22,7 @@ export default async function ProProfilePage() {
       fullName={session.fullName}
       verificationStatus={pro.verification_status}
     >
-      <h1 className="tracking-tight text-3xl font-semibold text-[#0d0c22]">
+      <h1 className="tracking-tight text-3xl font-semibold text-[#173D32]">
         Care Partner Profile
       </h1>
 
@@ -35,32 +35,32 @@ export default async function ProProfilePage() {
         <CardHeader>
           <CardTitle className="text-2xl">Credentials &amp; Coverage</CardTitle>
         </CardHeader>
-        <CardContent className="space-y-3 text-sm text-[#524b63]">
+        <CardContent className="space-y-3 text-sm text-[#565E59]">
           <p>
-            <strong className="text-[#0d0c22]">Category:</strong>{" "}
+            <strong className="text-[#173D32]">Category:</strong>{" "}
             {detail?.service_category}
           </p>
           <p>
-            <strong className="text-[#0d0c22]">Qualifications:</strong>{" "}
+            <strong className="text-[#173D32]">Qualifications:</strong>{" "}
             {detail?.qualifications}
           </p>
           <p>
-            <strong className="text-[#0d0c22]">Experience:</strong>{" "}
+            <strong className="text-[#173D32]">Experience:</strong>{" "}
             {detail?.experience_years} years
           </p>
           {detail?.registration_number && (
             <p>
-              <strong className="text-[#0d0c22]">Registration No:</strong>{" "}
+              <strong className="text-[#173D32]">Registration No:</strong>{" "}
               {detail.registration_number}
             </p>
           )}
           <p className="tabular-nums">
-            <strong className="text-[#0d0c22]">Service PIN Codes:</strong>{" "}
+            <strong className="text-[#173D32]">Service PIN Codes:</strong>{" "}
             {(detail?.service_pin_codes ?? []).join(", ")}
           </p>
           {detail?.bank_account_last4 && (
             <p className="tabular-nums">
-              <strong className="text-[#0d0c22]">Payout Bank Ref:</strong>{" "}
+              <strong className="text-[#173D32]">Payout Bank Ref:</strong>{" "}
               ••••{detail.bank_account_last4} ({detail.bank_ifsc})
             </p>
           )}

@@ -77,26 +77,26 @@ export function AdminComplaintsManager({
   return (
     <div className="space-y-8">
       <div className="space-y-3">
-        <h2 className="tracking-tight text-2xl font-semibold text-[#0d0c22]">
+        <h2 className="tracking-tight text-2xl font-semibold text-[#173D32]">
           Customer Complaints
         </h2>
         {complaints.length === 0 ? (
-          <p className="text-sm text-[#6e6d7a]">No complaints logged.</p>
+          <p className="text-sm text-[#6E7671]">No complaints logged.</p>
         ) : (
           complaints.map((c) => (
             <div
               key={c.id}
-              className="rounded-[12px] border border-[#e7e7e9] bg-[#FFFFFF] p-4 space-y-3 text-sm"
+              className="rounded-lg border border-[#DDD7CA] bg-[#FFFFFF] p-4 space-y-3 text-sm"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-semibold text-[#0d0c22]">
+                <span className="font-semibold text-[#173D32]">
                   {c.category} ({c.severity})
                 </span>
                 <Badge variant={c.status === "resolved" ? "success" : "warning"}>
                   {c.status}
                 </Badge>
               </div>
-              <p className="text-[#0d0c22]">{c.description}</p>
+              <p className="text-[#173D32]">{c.description}</p>
               <div className="flex flex-col sm:flex-row gap-2">
                 <Input
                   value={notes[c.id] ?? c.resolution_notes ?? ""}
@@ -130,26 +130,26 @@ export function AdminComplaintsManager({
       </div>
 
       <div className="space-y-3">
-        <h2 className="tracking-tight text-2xl font-semibold text-[#0d0c22]">
+        <h2 className="tracking-tight text-2xl font-semibold text-[#173D32]">
           Public Contact &amp; Support Inquiries
         </h2>
         {supportRequests.length === 0 ? (
-          <p className="text-sm text-[#6e6d7a]">No public inquiries yet.</p>
+          <p className="text-sm text-[#6E7671]">No public inquiries yet.</p>
         ) : (
           supportRequests.map((s) => (
             <div
               key={s.id}
-              className="rounded-[12px] border border-[#e7e7e9] bg-[#FFFFFF] p-4 space-y-3 text-sm"
+              className="rounded-lg border border-[#DDD7CA] bg-[#FFFFFF] p-4 space-y-3 text-sm"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-semibold text-[#0d0c22] tabular-nums">
+                <span className="font-semibold text-[#173D32] tabular-nums">
                   {s.name} · {s.phone} ({s.request_type})
                 </span>
                 <Badge variant={s.status === "resolved" ? "success" : "info"}>
                   {s.status}
                 </Badge>
               </div>
-              <p className="text-[#0d0c22]">{s.message}</p>
+              <p className="text-[#173D32]">{s.message}</p>
               <div className="flex flex-col sm:flex-row gap-2">
                 <Input
                   value={notes[s.id] ?? s.resolution_note ?? ""}

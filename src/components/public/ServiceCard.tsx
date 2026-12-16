@@ -1,80 +1,125 @@
 import Link from "next/link";
-import { ServiceArtwork } from "@/components/brand/ServiceArtwork";
-import { Badge } from "@/components/ui/badge";
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import type { ServiceDefinition } from "@/types/domain";
 import { formatINR } from "@/lib/utils";
 
-const BADGE_LABELS = {
-  clinical_nursing: { text: "CLINICAL", variant: "pro-plus" as const },
-  rehabilitation: { text: "REHAB", variant: "pro" as const },
-  diagnostic_logistics: { text: "PARTNER LAB", variant: "pro" as const },
-  non_clinical_companionship: { text: "COMPANION", variant: "pro-plus" as const },
-} as const;
-
 /**
- * DESIGN.md service-card with crisp non-AI vector editorial plate.
+ * Consistent editorial healthcare card with authentic Indian home photography,
+ * fixed 4:3 image ratio, clean Manrope/Inter hierarchy, and subtle hover state.
  */
 export function ServiceCard({ service }: { service: ServiceDefinition }) {
   const baseTier = service.indicativeTiers[0];
-  const badge = BADGE_LABELS[service.categoryType];
 
   return (
-    <article className="group flex flex-col justify-between space-y-3">
-      <div className="space-y-3">
+    <article className="group flex flex-col justify-between overflow-hidden rounded-lg border border-[#DDD7CA] bg-[#FFFFFF] agapi-card-shadow transition-all duration-200 hover:border-[#173D32]/40">
+      <div>
         <Link
           href={`/services/${service.slug}`}
-          className="block relative aspect-[437/328] w-full overflow-hidden rounded-[8px] bg-[#ecebf0] transition-transform duration-200 group-hover:-translate-y-0.5"
+          className="block relative aspect-[4/3] w-full overflow-hidden bg-[#DCE5DA]/40"
         >
-          <ServiceArtwork slug={service.slug} />
+          <Image
+            src={service.imagePath}
+            alt={service.imageAlt}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+          />
         </Link>
 
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between gap-2">
-            <Link
-              href={`/services/${service.slug}`}
-              className="text-[16px] font-bold leading-[17px] text-[#0d0c22] hover:text-[#ea4c89] transition-colors"
-            >
-              {service.name}
-            </Link>
-            <Badge variant={badge.variant}>{badge.text}</Badge>
-          </div>
-
-          <p className="text-[14px] text-[#524b63] leading-[20px] line-clamp-2">
+        <div className="p-5 sm:p-6 space-y-2.5">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7A6336]">
+            {service.categoryLabel}
+          </p>
+          <Link
+            href={`/services/${service.slug}`}
+            className="block font-heading text-[20px] font-semibold text-[#173D32] group-hover:text-[#102E26] leading-snug"
+          >
+            {service.name}
+          </Link>
+          <p className="text-[14px] text-[#565E59] leading-[1.6] line-clamp-3">
             {service.shortDescription}
           </p>
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-3 pt-1">
-        <span className="text-[13px] font-semibold text-[#0d0c22] tabular-nums">
+      <div className="flex items-center justify-between gap-3 border-t border-[#E8E3D9] bg-[#F5F1E8]/45 px-5 sm:px-6 py-3.5">
+        <div className="text-[13px] tabular-nums">
           {baseTier ? (
             <>
-              From {formatINR(baseTier.pricePaise)}{" "}
-              <span className="font-normal text-[#98959f]">
-                · {baseTier.durationLabel}
+              <span className="text-[#6E7671]">From </span>
+              <span className="font-semibold text-[#173D32]">
+                {formatINR(baseTier.pricePaise)}
               </span>
+              <span className="text-[#6E7671]"> · {baseTier.durationLabel}</span>
             </>
           ) : (
-            <span className="font-normal text-[#98959f]">
-              Pricing confirmed on review
-            </span>
+            <span className="text-[#6E7671]">Pricing confirmed on review</span>
           )}
+        </div>
+
+        <Link
+          href={`/services/${service.slug}`}
+          className="inline-flex items-center gap-1 text-[13px] font-medium text-[#173D32] hover:text-[#102E26] shrink-0"
+        >
+          <span>Learn more</span>
+          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+        </Link>
+      </div>
+    </article>
+  );
+}
+
+/**
+ * Matching 5th editorial card for Family Care Coordination so all 5 core pillars
+ * share uniform proportions, photography, and typography.
+ */
+export function FamilyCareCard() {
+  return (
+    <article className="group flex flex-col justify-between overflow-hidden rounded-lg border border-[#DDD7CA] bg-[#FFFFFF] agapi-card-shadow transition-all duration-200 hover:border-[#173D32]/40">
+      <div>
+        <Link
+          href="/family-care"
+          className="block relative aspect-[4/3] w-full overflow-hidden bg-[#DCE5DA]/40"
+        >
+          <Image
+            src="/images/hero-family-care.jpg"
+            alt="Elderly Indian couple smiling with family caregiver in a sunlit home living room"
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+          />
+        </Link>
+
+        <div className="p-5 sm:p-6 space-y-2.5">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7A6336]">
+            Remote &amp; Multi-Parent Coordination
+          </p>
+          <Link
+            href="/family-care"
+            className="block font-heading text-[20px] font-semibold text-[#173D32] group-hover:text-[#102E26] leading-snug"
+          >
+            Family Care
+          </Link>
+          <p className="text-[14px] text-[#565E59] leading-[1.6] line-clamp-3">
+            Manage separate profiles for both parents, emergency contacts, and
+            structured post-visit updates from anywhere in India or abroad.
+          </p>
+        </div>
+      </div>
+
+      <div className="flex items-center justify-between gap-3 border-t border-[#E8E3D9] bg-[#F5F1E8]/45 px-5 sm:px-6 py-3.5">
+        <span className="text-[13px] text-[#6E7671]">
+          Included with your account
         </span>
 
-        <div className="flex items-center gap-2">
-          <Link
-            href={`/services/${service.slug}`}
-            className="text-[12px] font-semibold text-[#524b63] hover:text-[#0d0c22]"
-          >
-            Details
-          </Link>
-          <Link
-            href={`/book?service=${service.slug}`}
-            className="inline-flex h-8 items-center rounded-full bg-[#0d0c22] px-4 text-[12px] font-bold text-[#ffffff] hover:bg-[#3a3546] transition-colors"
-          >
-            Book Now
-          </Link>
-        </div>
+        <Link
+          href="/family-care"
+          className="inline-flex items-center gap-1 text-[13px] font-medium text-[#173D32] hover:text-[#102E26] shrink-0"
+        >
+          <span>Explore Family Care</span>
+          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+        </Link>
       </div>
     </article>
   );

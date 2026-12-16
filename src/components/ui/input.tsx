@@ -10,7 +10,7 @@ export const Input = React.forwardRef<
       type={type}
       ref={ref}
       className={cn(
-        "flex h-11 w-full rounded-[8px] border border-[#dbdade] bg-[#ffffff] px-3.5 py-2 text-[14px] text-[#060318] placeholder:text-[#6e6d7a] transition-colors focus-visible:border-[#0d0c22] focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-[#f3f3f6] disabled:text-[#6e6d7a]",
+        "flex h-11 w-full rounded-md border border-[#C9C1B2] bg-[#FFFFFF] px-3.5 py-2 text-[14px] text-[#282D2A] placeholder:text-[#6E7671] transition-colors focus-visible:border-[#173D32] focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-[#F5F1E8] disabled:text-[#6E7671]",
         className
       )}
       {...props}
@@ -27,7 +27,7 @@ export const Textarea = React.forwardRef<
     <textarea
       ref={ref}
       className={cn(
-        "flex min-h-[104px] w-full rounded-[8px] border border-[#dbdade] bg-[#ffffff] px-3.5 py-2.5 text-[14px] text-[#060318] placeholder:text-[#6e6d7a] transition-colors focus-visible:border-[#0d0c22] focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-[#f3f3f6]",
+        "flex min-h-[104px] w-full rounded-md border border-[#C9C1B2] bg-[#FFFFFF] px-3.5 py-2.5 text-[14px] text-[#282D2A] placeholder:text-[#6E7671] transition-colors focus-visible:border-[#173D32] focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-[#F5F1E8]",
         className
       )}
       {...props}
@@ -44,7 +44,7 @@ export function FieldLabel({
   return (
     <label
       className={cn(
-        "block text-[12px] font-bold leading-[12px] text-[#0d0c22] mb-2",
+        "block text-[13px] font-medium text-[#282D2A] mb-1.5",
         className
       )}
       {...props}

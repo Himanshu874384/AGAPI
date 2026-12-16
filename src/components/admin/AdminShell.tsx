@@ -43,19 +43,21 @@ export function AdminShell({
   const pathname = usePathname();
 
   return (
-    <div className="bg-[#ffffff] min-h-[82vh] py-8">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[40px]">
+    <div className="bg-[#F5F1E8] min-h-[82vh] py-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <aside className="lg:col-span-3 space-y-4">
-            <div className="rounded-[12px] border border-[#e7e7e9] bg-[#0d0c22] text-[#ffffff] p-4 space-y-2">
-              <p className="text-[11px] font-bold uppercase tracking-[0.5px] text-[#f9ccdd]">
+            <div className="rounded-lg border border-[#B69A65]/40 bg-[#102E26] text-[#F5F1E8] p-4 space-y-2">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B69A65]">
                 AGAPI Operations
               </p>
-              <p className="text-[18px] font-bold truncate">{fullName}</p>
-              <Badge variant="warning">
+              <p className="font-heading text-[18px] font-semibold truncate">
+                {fullName}
+              </p>
+              <Badge variant="gold">
                 {adminRole === "super_admin"
-                  ? "SUPER ADMIN"
-                  : "OPERATIONS MANAGER"}
+                  ? "Super Admin"
+                  : "Operations Manager"}
               </Badge>
             </div>
 
@@ -75,10 +77,10 @@ export function AdminShell({
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      "inline-flex items-center gap-2.5 rounded-full px-4 py-2.5 text-[13px] font-semibold whitespace-nowrap transition-colors",
+                      "inline-flex items-center gap-2.5 rounded-md px-3.5 py-2.5 text-[13px] font-medium whitespace-nowrap transition-colors",
                       active
-                        ? "bg-[#0d0c22] text-[#ffffff]"
-                        : "bg-[#ffffff] border border-[#e7e7e9] text-[#524b63] hover:bg-[#faf9fb] hover:text-[#0d0c22]"
+                        ? "bg-[#173D32] text-[#FFFFFF]"
+                        : "bg-[#FFFFFF] border border-[#DDD7CA] text-[#282D2A] hover:bg-[#DCE5DA]/50 hover:text-[#173D32]"
                     )}
                   >
                     <Icon className="h-4 w-4 shrink-0" />

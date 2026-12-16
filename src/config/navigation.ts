@@ -4,11 +4,11 @@ export interface NavItem {
 }
 
 export const PRIMARY_NAV_ITEMS: NavItem[] = [
-  { label: "Home", href: "/" },
-  { label: "Our Services", href: "/services" },
+  { label: "Services", href: "/services" },
+  { label: "Family Care", href: "/family-care" },
   { label: "How It Works", href: "/how-it-works" },
   { label: "About Us", href: "/about" },
-  { label: "Become a Care Partner", href: "/care-partners" },
+  { label: "Care Partners", href: "/care-partners" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -22,16 +22,19 @@ export const FOOTER_LINKS = {
     },
     { label: "Elderly Companionship", href: "/services/elderly-companionship" },
   ],
-  company: [
-    { label: "About AGAPI", href: "/about" },
+  families: [
+    { label: "Family Care Overview", href: "/family-care" },
     { label: "How It Works", href: "/how-it-works" },
-    { label: "Become a Care Partner", href: "/care-partners" },
+    { label: "Book a Service", href: "/book" },
+    { label: "Family Dashboard", href: "/dashboard" },
     { label: "FAQs", href: "/faq" },
-    { label: "Contact & Support", href: "/contact" },
   ],
-  legal: [
+  company: [
+    { label: "About Us", href: "/about" },
+    { label: "Become a Care Partner", href: "/care-partners" },
+    { label: "Contact & Support", href: "/contact" },
     { label: "Privacy Policy", href: "/privacy-policy" },
     { label: "Terms & Conditions", href: "/terms" },
-    { label: "Refund & Cancellation Policy", href: "/refund-policy" },
+    { label: "Refund Policy", href: "/refund-policy" },
   ],
 } as const;

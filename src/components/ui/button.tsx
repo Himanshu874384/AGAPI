@@ -4,34 +4,33 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 /**
- * Pill buttons strictly following DESIGN.md:
- * - Primary actions are ALWAYS #0d0c22 ink pills (never pink)
- * - Pink #ea4c89 is reserved exclusively for search submit and story careers pill
+ * Refined rectangular/soft-corner button system (6px radius, consistent heights).
+ * Primary: Deep Forest Green (#173D32) + White text, hover Dark Evergreen (#102E26).
+ * Secondary/Outline: Warm Ivory or Transparent with Deep Forest border & text.
  */
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d0c22] disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#173D32] disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
   {
     variants: {
       variant: {
         primary:
-          "bg-[#0d0c22] border border-[#0d0c22] text-[#ffffff] text-[14px] font-bold leading-[14px] hover:bg-[#3a3546] hover:border-[#3a3546]",
+          "bg-[#173D32] border border-[#173D32] text-[#FFFFFF] hover:bg-[#102E26] hover:border-[#102E26]",
         secondary:
-          "bg-[#3a3546] border border-[#3a3546] text-[#ffffff] text-[14px] font-semibold leading-[14px] hover:bg-[#0d0c22]",
+          "bg-[#F5F1E8] border border-[#173D32] text-[#173D32] hover:bg-[#DCE5DA]",
         outline:
-          "bg-[#ffffff] border border-[#e7e7e9] text-[#0d0c22] text-[13px] font-bold leading-[13px] hover:border-[#d8d6d5] hover:bg-[#faf9fb]",
+          "bg-transparent border border-[#173D32] text-[#173D32] hover:bg-[#DCE5DA]/60",
         subtle:
-          "bg-[#f3f3f6] border border-transparent text-[#0d0c22] text-[13px] font-semibold leading-[13px] hover:bg-[#ecebf0]",
-        ghost:
-          "bg-transparent text-[#060318] text-[14px] font-semibold leading-[14px] hover:bg-[#faf9fb]",
+          "bg-[#FFFFFF] border border-[#DDD7CA] text-[#282D2A] hover:bg-[#F5F1E8]",
+        ghost: "bg-transparent text-[#173D32] hover:bg-[#DCE5DA]/50",
         accent:
-          "bg-[#ea4c89] border border-[#ea4c89] text-[#ffffff] text-[15px] font-bold leading-[17px] hover:bg-[#d93d79]",
+          "bg-[#B69A65] border border-[#B69A65] text-[#102E26] font-semibold hover:bg-[#A58954]",
       },
       size: {
-        sm: "h-8 px-4 text-[12px] leading-[12px]",
-        md: "h-10 px-5 text-[13px] leading-[13px]",
-        lg: "h-[49px] px-6 text-[14px] leading-[14px]",
-        story: "h-14 px-[50px] text-[15px] leading-[17px]",
-        icon: "h-10 w-10",
+        sm: "h-9 px-3.5 text-[13px]",
+        md: "h-10 px-4 text-[14px]",
+        lg: "h-11 px-6 text-[14px]",
+        story: "h-12 px-7 text-[15px]",
+        icon: "h-9 w-9",
       },
     },
     defaultVariants: {

@@ -83,10 +83,10 @@ export function EldersManager({ initialElders }: { initialElders: ElderItem[] })
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="tracking-tight text-3xl font-semibold text-[#0d0c22]">
+          <h1 className="tracking-tight text-3xl font-semibold text-[#173D32]">
             Elderly Family Profiles
           </h1>
-          <p className="text-sm text-[#524b63]">
+          <p className="text-sm text-[#565E59]">
             Add separate profiles for your mother, father, or elderly relatives so
             care notes and emergency contacts stay organized per person.
           </p>
@@ -109,7 +109,7 @@ export function EldersManager({ initialElders }: { initialElders: ElderItem[] })
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">
               {error && (
-                <div className="rounded-lg border border-[#f9ccdd] bg-[#fdedf3] p-3 text-sm text-[#0d0c22] flex items-center gap-2">
+                <div className="rounded-lg border border-[#E4BABA] bg-[#F9EAEA] p-3 text-sm text-[#173D32] flex items-center gap-2">
                   <AlertCircle className="h-4 w-4 shrink-0" />
                   <span>{error}</span>
                 </div>
@@ -156,7 +156,7 @@ export function EldersManager({ initialElders }: { initialElders: ElderItem[] })
                     id="eld-gender"
                     value={gender}
                     onChange={(e) => setGender(e.target.value)}
-                    className="flex h-11 w-full rounded-lg border border-[#e7e7e9] bg-[#FFFFFF] px-3.5 text-sm text-[#0d0c22]"
+                    className="flex h-11 w-full rounded-lg border border-[#DDD7CA] bg-[#FFFFFF] px-3.5 text-sm text-[#173D32]"
                   >
                     <option value="Female">Female</option>
                     <option value="Male">Male</option>
@@ -202,8 +202,8 @@ export function EldersManager({ initialElders }: { initialElders: ElderItem[] })
                 </div>
               </div>
 
-              <div className="rounded-[12px] border border-[#f9ccdd] bg-[#fcf3fb]/60 p-4 space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#3a3546]">
+              <div className="rounded-lg border border-[#B69A65]/45 bg-[#F3EBDC]/60 p-4 space-y-3">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#7A6336]">
                   Mandatory Emergency Contact
                 </p>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -253,40 +253,40 @@ export function EldersManager({ initialElders }: { initialElders: ElderItem[] })
             <CardHeader>
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <User className="h-4 w-4 text-[#0d0c22]" />
+                  <User className="h-4 w-4 text-[#173D32]" />
                   <CardTitle className="text-2xl">{elder.full_name}</CardTitle>
                 </div>
                 <Badge variant="sage">{elder.relationship_to_customer}</Badge>
               </div>
-              <p className="text-xs text-[#6e6d7a] tabular-nums">
+              <p className="text-xs text-[#6E7671] tabular-nums">
                 Age {elder.age} {elder.gender ? `· ${elder.gender}` : ""}
               </p>
             </CardHeader>
-            <CardContent className="space-y-3 text-sm text-[#524b63]">
+            <CardContent className="space-y-3 text-sm text-[#565E59]">
               {elder.mobility_notes && (
                 <p>
-                  <strong className="text-[#0d0c22]">Mobility:</strong>{" "}
+                  <strong className="text-[#173D32]">Mobility:</strong>{" "}
                   {elder.mobility_notes}
                 </p>
               )}
               {elder.care_preferences && (
                 <p>
-                  <strong className="text-[#0d0c22]">Preferences:</strong>{" "}
+                  <strong className="text-[#173D32]">Preferences:</strong>{" "}
                   {elder.care_preferences}
                 </p>
               )}
-              <div className="rounded-lg border border-[#e7e7e9] bg-[#faf9fb] p-3 text-xs space-y-1">
-                <div className="flex items-center gap-1.5 font-semibold text-[#0d0c22]">
+              <div className="rounded-lg border border-[#DDD7CA] bg-[#F5F1E8] p-3 text-xs space-y-1">
+                <div className="flex items-center gap-1.5 font-semibold text-[#173D32]">
                   <ShieldAlert className="h-3.5 w-3.5" />
                   <span>Emergency Contact</span>
                 </div>
-                <p className="text-[#0d0c22]">
+                <p className="text-[#173D32]">
                   {elder.emergency_contact_name}
                   {elder.emergency_contact_relation
                     ? ` (${elder.emergency_contact_relation})`
                     : ""}
                 </p>
-                <p className="flex items-center gap-1 text-[#524b63] tabular-nums">
+                <p className="flex items-center gap-1 text-[#565E59] tabular-nums">
                   <Phone className="h-3 w-3" />
                   <span>{elder.emergency_contact_phone}</span>
                 </p>

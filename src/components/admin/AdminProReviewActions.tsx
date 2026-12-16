@@ -110,13 +110,13 @@ export function AdminProReviewActions({
   return (
     <div className="space-y-6">
       {error && (
-        <div className="rounded-lg border border-[#f9ccdd] bg-[#fdedf3] p-3 text-sm text-[#0d0c22] flex items-center gap-2">
+        <div className="rounded-lg border border-[#E4BABA] bg-[#F9EAEA] p-3 text-sm text-[#173D32] flex items-center gap-2">
           <AlertCircle className="h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
       {message && (
-        <div className="rounded-lg border border-[#d8d6d5] bg-[#faf9fb] p-3 text-sm text-[#0d0c22] flex items-center gap-2">
+        <div className="rounded-lg border border-[#C9C1B2] bg-[#F5F1E8] p-3 text-sm text-[#173D32] flex items-center gap-2">
           <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span>{message}</span>
         </div>
@@ -128,16 +128,16 @@ export function AdminProReviewActions({
         </CardHeader>
         <CardContent className="space-y-3">
           {documents.length === 0 ? (
-            <p className="text-sm text-[#6e6d7a]">No documents uploaded.</p>
+            <p className="text-sm text-[#6E7671]">No documents uploaded.</p>
           ) : (
             documents.map((doc) => (
               <div
                 key={doc.id}
-                className="rounded-[12px] border border-[#e7e7e9] bg-[#faf9fb] p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+                className="rounded-lg border border-[#DDD7CA] bg-[#F5F1E8] p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
               >
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-sm text-[#0d0c22]">
+                    <span className="font-semibold text-sm text-[#173D32]">
                       {doc.document_type}
                     </span>
                     <Badge
@@ -152,7 +152,7 @@ export function AdminProReviewActions({
                       {doc.verification_status}
                     </Badge>
                   </div>
-                  <p className="text-xs text-[#524b63]">{doc.file_name}</p>
+                  <p className="text-xs text-[#565E59]">{doc.file_name}</p>
                 </div>
 
                 <div className="flex flex-wrap gap-2">

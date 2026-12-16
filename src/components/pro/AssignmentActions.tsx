@@ -148,7 +148,7 @@ export function AssignmentActions({
   return (
     <div className="space-y-6">
       {error && (
-        <div className="rounded-lg border border-[#f9ccdd] bg-[#fdedf3] p-3 text-sm text-[#0d0c22] flex items-center gap-2">
+        <div className="rounded-lg border border-[#E4BABA] bg-[#F9EAEA] p-3 text-sm text-[#173D32] flex items-center gap-2">
           <AlertCircle className="h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>
@@ -157,7 +157,7 @@ export function AssignmentActions({
       {/* Assignment Response & Check-In/Out */}
       <Card>
         <CardHeader>
-          <div className="flex items-center gap-2 text-[#0d0c22]">
+          <div className="flex items-center gap-2 text-[#173D32]">
             <Clock className="h-5 w-5" />
             <CardTitle className="text-2xl">Visit Execution &amp; Attendance</CardTitle>
           </div>
@@ -237,7 +237,7 @@ export function AssignmentActions({
         <CardContent>
           <form onSubmit={handlePostUpdate} className="space-y-4">
             {updateSaved && (
-              <div className="rounded-lg border border-[#d8d6d5] bg-[#faf9fb] p-3 text-sm text-[#0d0c22] flex items-center gap-2">
+              <div className="rounded-lg border border-[#C9C1B2] bg-[#F5F1E8] p-3 text-sm text-[#173D32] flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 shrink-0" />
                 <span>Family care update published to the family dashboard.</span>
               </div>
@@ -249,7 +249,7 @@ export function AssignmentActions({
                 id="upd-status"
                 value={completionStatus}
                 onChange={(e) => setCompletionStatus(e.target.value)}
-                className="flex h-11 w-full rounded-lg border border-[#e7e7e9] bg-[#FFFFFF] px-3 text-sm text-[#0d0c22]"
+                className="flex h-11 w-full rounded-lg border border-[#DDD7CA] bg-[#FFFFFF] px-3 text-sm text-[#173D32]"
               >
                 <option value="completed">Completed smoothly</option>
                 <option value="partial">Partially completed</option>
@@ -295,7 +295,7 @@ export function AssignmentActions({
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <label className="inline-flex items-center gap-2 rounded-lg border border-[#0d0c22] bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold text-[#0d0c22] cursor-pointer hover:bg-[#faf9fb]">
+              <label className="inline-flex items-center gap-2 rounded-lg border border-[#173D32] bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold text-[#173D32] cursor-pointer hover:bg-[#F5F1E8]">
                 <FileUp className="h-4 w-4" />
                 <span>{uploading ? "Uploading..." : "Attach Report / Note"}</span>
                 <input

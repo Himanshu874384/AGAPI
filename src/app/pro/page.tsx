@@ -36,20 +36,20 @@ export default async function ProDashboardOverviewPage() {
       verificationStatus={pro.verification_status}
     >
       <div>
-        <h1 className="tracking-tight text-3xl font-semibold text-[#0d0c22]">
+        <h1 className="tracking-tight text-3xl font-semibold text-[#173D32]">
           Care Professional Dashboard
         </h1>
-        <p className="text-sm text-[#524b63]">
+        <p className="text-sm text-[#565E59]">
           View assigned visits, log check-in/check-out, and send structured
           family updates.
         </p>
       </div>
 
       {pro.verification_status !== "approved" ? (
-        <Card className="border-[#f9ccdd] bg-[#fcf3fb]">
+        <Card className="border-[#B69A65]/50 bg-[#F3EBDC]/70">
           <CardContent className="p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div className="flex items-start gap-3 text-sm text-[#3a3546]">
-              <ShieldAlert className="h-5 w-5 mt-0.5 shrink-0" />
+            <div className="flex items-start gap-3 text-sm text-[#282D2A]">
+              <ShieldAlert className="h-5 w-5 mt-0.5 text-[#7A6336] shrink-0" />
               <div>
                 <p className="font-semibold">
                   Pending Administrator Verification
@@ -72,12 +72,12 @@ export default async function ProDashboardOverviewPage() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Card>
               <CardContent className="p-5 flex items-center gap-4">
-                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#faf9fb] text-[#0d0c22]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#F5F1E8] text-[#173D32]">
                   <Briefcase className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-xs text-[#6e6d7a]">Active Assignments</p>
-                  <p className="text-2xl font-bold text-[#0d0c22] tabular-nums">
+                  <p className="text-xs text-[#6E7671]">Active Assignments</p>
+                  <p className="text-2xl font-bold text-[#173D32] tabular-nums">
                     {activeCount}
                   </p>
                 </div>
@@ -85,12 +85,12 @@ export default async function ProDashboardOverviewPage() {
             </Card>
             <Card>
               <CardContent className="p-5 flex items-center gap-4">
-                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#faf9fb] text-[#0d0c22]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#F5F1E8] text-[#173D32]">
                   <Clock className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-xs text-[#6e6d7a]">Completed Visits</p>
-                  <p className="text-2xl font-bold text-[#0d0c22] tabular-nums">
+                  <p className="text-xs text-[#6E7671]">Completed Visits</p>
+                  <p className="text-2xl font-bold text-[#173D32] tabular-nums">
                     {completedCount}
                   </p>
                 </div>
@@ -103,19 +103,19 @@ export default async function ProDashboardOverviewPage() {
               <CardTitle className="text-2xl">Recent Assignments</CardTitle>
               <Link
                 href="/pro/assignments"
-                className="text-xs font-semibold text-[#0d0c22] hover:underline"
+                className="text-xs font-semibold text-[#173D32] hover:underline"
               >
                 All Assignments
               </Link>
             </CardHeader>
             <CardContent>
               {!assignments || assignments.length === 0 ? (
-                <p className="text-sm text-[#6e6d7a]">
+                <p className="text-sm text-[#6E7671]">
                   No bookings assigned to you yet. Keep your availability updated
                   in your profile.
                 </p>
               ) : (
-                <div className="divide-y divide-[#e7e7e9]">
+                <div className="divide-y divide-[#DDD7CA]">
                   {assignments.map((a) => {
                     const bk = Array.isArray(a.bookings)
                       ? a.bookings[0]
@@ -143,16 +143,16 @@ export default async function ProDashboardOverviewPage() {
                       >
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="font-semibold text-[#0d0c22] text-sm">
+                            <span className="font-semibold text-[#173D32] text-sm">
                               {srv?.name}
                             </span>
                             <Badge variant="sage">{a.status}</Badge>
                           </div>
-                          <p className="text-xs text-[#524b63] tabular-nums">
+                          <p className="text-xs text-[#565E59] tabular-nums">
                             {bk?.reference_id} · {eld?.full_name} ·{" "}
                             {bk?.preferred_date} ({bk?.preferred_time_slot})
                           </p>
-                          <p className="text-xs text-[#6e6d7a]">
+                          <p className="text-xs text-[#6E7671]">
                             {addr?.address_line_1}, {addr?.pin_code}
                           </p>
                         </div>

@@ -27,11 +27,11 @@ export default async function FaqPage() {
       faqItems = data;
     }
   } catch {
-    // Fall back gracefully to canonical FAQs
+    // Fall back gracefully
   }
 
   return (
-    <div className="bg-[#ffffff] py-14 sm:py-16">
+    <div className="bg-[#F5F1E8] py-14 sm:py-16">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-10">
         <SectionHeader
           eyebrow="Help & Clarity"
@@ -42,7 +42,7 @@ export default async function FaqPage() {
         <FaqAccordion items={faqItems} />
 
         <div className="text-center pt-4 space-y-3">
-          <p className="text-[14px] text-[#524b63]">
+          <p className="text-[14px] text-[#565E59]">
             Still have a specific question about your parent&apos;s care?
           </p>
           <Button variant="primary" size="md" asChild>

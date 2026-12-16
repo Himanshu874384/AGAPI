@@ -61,13 +61,13 @@ export function CustomerSupportManager({
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (
-            <div className="rounded-lg border border-[#f9ccdd] bg-[#fdedf3] p-3 text-sm text-[#0d0c22] flex items-center gap-2">
+            <div className="rounded-lg border border-[#E4BABA] bg-[#F9EAEA] p-3 text-sm text-[#173D32] flex items-center gap-2">
               <AlertCircle className="h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
           )}
           {saved && (
-            <div className="rounded-lg border border-[#d8d6d5] bg-[#faf9fb] p-3 text-sm text-[#0d0c22] flex items-center gap-2">
+            <div className="rounded-lg border border-[#C9C1B2] bg-[#F5F1E8] p-3 text-sm text-[#173D32] flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 shrink-0" />
               <span>Ticket logged. Our operations team will review and respond.</span>
             </div>
@@ -80,7 +80,7 @@ export function CustomerSupportManager({
                 id="c-booking"
                 value={bookingId}
                 onChange={(e) => setBookingId(e.target.value)}
-                className="flex h-11 w-full rounded-lg border border-[#e7e7e9] bg-[#FFFFFF] px-3 text-sm text-[#0d0c22]"
+                className="flex h-11 w-full rounded-lg border border-[#DDD7CA] bg-[#FFFFFF] px-3 text-sm text-[#173D32]"
               >
                 <option value="">General Support</option>
                 {bookings.map((b) => (
@@ -104,7 +104,7 @@ export function CustomerSupportManager({
                 id="c-sev"
                 value={severity}
                 onChange={(e) => setSeverity(e.target.value)}
-                className="flex h-11 w-full rounded-lg border border-[#e7e7e9] bg-[#FFFFFF] px-3 text-sm text-[#0d0c22]"
+                className="flex h-11 w-full rounded-lg border border-[#DDD7CA] bg-[#FFFFFF] px-3 text-sm text-[#173D32]"
               >
                 <option value="low">Low</option>
                 <option value="medium">Medium</option>

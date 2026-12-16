@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -8,11 +9,10 @@ import {
   Check,
   ShieldCheck,
 } from "lucide-react";
-import { ServiceArtwork } from "@/components/brand/ServiceArtwork";
+import { FaqAccordion } from "@/components/public/FaqAccordion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { FaqAccordion } from "@/components/public/FaqAccordion";
 import { getServiceBySlug } from "@/config/services";
 import { getLiveServiceBySlug } from "@/lib/data/services";
 import { formatINR } from "@/lib/utils";
@@ -47,16 +47,16 @@ export default async function ServiceDetailPage({
   }
 
   return (
-    <div className="bg-[#ffffff]">
+    <div className="bg-[#F5F1E8]">
       {/* Breadcrumb & Hero */}
-      <section className="border-b border-[#e7e7e9] py-10 sm:py-14">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[72px]">
+      <section className="border-b border-[#DDD7CA] bg-[#F5F1E8] py-12 sm:py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/services"
-            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#524b63] hover:text-[#0d0c22] mb-8"
+            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#565E59] hover:text-[#173D32] mb-6"
           >
             <ArrowLeft className="h-4 w-4" />
-            <span>Back to Explore Services</span>
+            <span>Back to All Services</span>
           </Link>
 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
@@ -64,26 +64,26 @@ export default async function ServiceDetailPage({
               <Badge
                 variant={
                   service.categoryType === "non_clinical_companionship"
-                    ? "pro-plus"
-                    : "pro"
+                    ? "gold"
+                    : "sage"
                 }
               >
                 {service.categoryLabel}
               </Badge>
-              <h1 className="text-[34px] sm:text-[46px] font-semibold leading-[1.14] text-[#0d0c22]">
+              <h1 className="font-heading text-[34px] sm:text-[42px] font-semibold leading-[1.15] text-[#173D32]">
                 {service.name}
               </h1>
-              <p className="text-[18px] font-semibold text-[#3a3546]">
+              <p className="text-[17px] font-medium text-[#282D2A]">
                 {service.tagline}
               </p>
-              <p className="text-[16px] text-[#524b63] leading-[22px]">
+              <p className="text-[15px] text-[#565E59] leading-[1.65]">
                 {service.shortDescription}
               </p>
 
               <div className="flex flex-wrap gap-3 pt-2">
                 <Button variant="primary" size="lg" asChild>
                   <Link href={`/book?service=${service.slug}`}>
-                    Book {service.shortTitle}
+                    <span>Book {service.shortTitle}</span>
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </Button>
@@ -94,8 +94,15 @@ export default async function ServiceDetailPage({
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[16px] bg-[#ecebf0]">
-                <ServiceArtwork slug={service.slug} />
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-[#DDD7CA] bg-[#DCE5DA]/40 agapi-card-shadow">
+                <Image
+                  src={service.imagePath}
+                  alt={service.imageAlt}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 600px"
+                  className="object-cover"
+                />
               </div>
             </div>
           </div>
@@ -103,8 +110,8 @@ export default async function ServiceDetailPage({
       </section>
 
       {/* Who Needs It + What's Included */}
-      <section className="py-14">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[72px] grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <section className="bg-[#FFFFFF] py-14 border-b border-[#DDD7CA]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
           <Card>
             <CardHeader>
               <CardTitle>Who This Service Supports</CardTitle>
@@ -113,10 +120,10 @@ export default async function ServiceDetailPage({
               {service.whoNeedsIt.map((item) => (
                 <div
                   key={item}
-                  className="flex items-start gap-2.5 text-[14px] text-[#0d0c22]"
+                  className="flex items-start gap-2.5 text-[14px] text-[#282D2A]"
                 >
-                  <span className="mt-0.5 inline-flex h-[21px] w-[23px] shrink-0 items-center justify-center rounded-full bg-[#fdedf3] text-[#ea4c89]">
-                    <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded bg-[#DCE5DA] text-[#173D32]">
+                    <Check className="h-3.5 w-3.5" />
                   </span>
                   <span>{item}</span>
                 </div>
@@ -132,10 +139,10 @@ export default async function ServiceDetailPage({
               {service.offerings.map((item) => (
                 <div
                   key={item}
-                  className="flex items-start gap-2.5 text-[14px] text-[#0d0c22]"
+                  className="flex items-start gap-2.5 text-[14px] text-[#282D2A]"
                 >
-                  <span className="mt-0.5 inline-flex h-[21px] w-[23px] shrink-0 items-center justify-center rounded-full bg-[#fdedf3] text-[#ea4c89]">
-                    <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded bg-[#DCE5DA] text-[#173D32]">
+                    <Check className="h-3.5 w-3.5" />
                   </span>
                   <span>{item}</span>
                 </div>
@@ -146,27 +153,27 @@ export default async function ServiceDetailPage({
       </section>
 
       {/* Pricing Tiers & Qualifications */}
-      <section className="border-y border-[#e7e7e9] bg-[#faf9fb] py-14">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[72px] grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <section className="bg-[#DCE5DA]/45 border-b border-[#C6D3C3] py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7 space-y-5">
-            <h2 className="text-[24px] font-bold text-[#0d0c22]">
+            <h2 className="font-heading text-[24px] sm:text-[28px] font-semibold text-[#173D32]">
               Duration Options &amp; Indicative Pricing (Kanpur)
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {service.indicativeTiers.map((tier) => (
                 <Card key={tier.tierName}>
                   <CardContent className="p-5 space-y-2">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.5px] text-[#7b7194]">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#7A6336]">
                       {tier.durationLabel}
                     </p>
-                    <h3 className="text-[16px] font-bold text-[#0d0c22]">
+                    <h3 className="font-heading text-[17px] font-semibold text-[#173D32]">
                       {tier.tierName}
                     </h3>
-                    <p className="text-[24px] font-bold text-[#0d0c22] tabular-nums">
+                    <p className="text-[24px] font-semibold text-[#282D2A] tabular-nums">
                       {formatINR(tier.pricePaise)}
                     </p>
                     {tier.note && (
-                      <p className="text-[12px] text-[#6e6d7a]">{tier.note}</p>
+                      <p className="text-[12px] text-[#6E7671]">{tier.note}</p>
                     )}
                   </CardContent>
                 </Card>
@@ -177,15 +184,15 @@ export default async function ServiceDetailPage({
           <div className="lg:col-span-5">
             <Card>
               <CardHeader>
-                <div className="flex items-center gap-2 text-[#0d0c22]">
-                  <ShieldCheck className="h-5 w-5 text-[#ea4c89]" />
+                <div className="flex items-center gap-2 text-[#173D32]">
+                  <ShieldCheck className="h-5 w-5" />
                   <CardTitle>Professional Standards</CardTitle>
                 </div>
               </CardHeader>
-              <CardContent className="space-y-4 text-[14px] text-[#524b63] leading-[20px]">
+              <CardContent className="space-y-4 text-[14px] text-[#565E59] leading-[1.6]">
                 <p>{service.qualificationsSummary}</p>
-                <div className="rounded-[8px] border border-[#f9ccdd] bg-[#fdedf3] p-3.5 flex items-start gap-2.5 text-[13px] text-[#0d0c22]">
-                  <AlertTriangle className="h-4 w-4 mt-0.5 text-[#ea4c89] shrink-0" />
+                <div className="rounded-md border border-[#B69A65]/40 bg-[#F3EBDC] p-3.5 flex items-start gap-2.5 text-[13px] text-[#6E5629]">
+                  <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0" />
                   <span>{service.scopeDisclaimer}</span>
                 </div>
               </CardContent>
@@ -195,19 +202,19 @@ export default async function ServiceDetailPage({
       </section>
 
       {/* Booking Process & FAQs */}
-      <section className="py-14">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[72px] grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <section className="bg-[#F5F1E8] py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5 space-y-4">
-            <h2 className="text-[24px] font-bold text-[#0d0c22]">
+            <h2 className="font-heading text-[24px] font-semibold text-[#173D32]">
               How Booking Works
             </h2>
             <ol className="space-y-3">
               {service.howItWorks.map((step, i) => (
                 <li
                   key={step}
-                  className="flex items-start gap-3 rounded-[12px] border border-[#e7e7e9] bg-[#ffffff] p-4 text-[14px] text-[#0d0c22]"
+                  className="flex items-start gap-3 rounded-lg border border-[#DDD7CA] bg-[#FFFFFF] p-4 text-[14px] text-[#282D2A]"
                 >
-                  <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0d0c22] text-[11px] font-bold text-[#ffffff] tabular-nums">
+                  <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded bg-[#173D32] text-[12px] font-semibold text-[#FFFFFF] tabular-nums">
                     {i + 1}
                   </span>
                   <span>{step}</span>
@@ -221,14 +228,14 @@ export default async function ServiceDetailPage({
               asChild
             >
               <Link href={`/book?service=${service.slug}`}>
-                Request {service.name}
+                <span>Request {service.name}</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
           </div>
 
           <div className="lg:col-span-7 space-y-4">
-            <h2 className="text-[24px] font-bold text-[#0d0c22]">
+            <h2 className="font-heading text-[24px] font-semibold text-[#173D32]">
               Frequently Asked Questions
             </h2>
             <FaqAccordion items={service.faqs} />

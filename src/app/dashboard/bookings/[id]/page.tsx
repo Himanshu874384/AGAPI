@@ -96,7 +96,7 @@ export default async function CustomerBookingDetailPage({
     <div className="space-y-6">
       <Link
         href="/dashboard/bookings"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#524b63] hover:text-[#0d0c22]"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#565E59] hover:text-[#173D32]"
       >
         <ArrowLeft className="h-4 w-4" />
         <span>Back to My Bookings</span>
@@ -105,11 +105,11 @@ export default async function CustomerBookingDetailPage({
       <Card>
         <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-xs font-semibold text-[#3a3546] tabular-nums">
+            <p className="text-xs font-semibold text-[#102E26] tabular-nums">
               {booking.reference_id}
             </p>
             <CardTitle className="text-3xl mt-1">{srv?.name}</CardTitle>
-            <p className="text-sm text-[#524b63]">
+            <p className="text-sm text-[#565E59]">
               {tier?.tier_name} · {booking.preferred_date} ({booking.preferred_time_slot})
             </p>
           </div>
@@ -123,39 +123,39 @@ export default async function CustomerBookingDetailPage({
           </div>
         </CardHeader>
         <CardContent className="space-y-5">
-          <div className="grid grid-cols-1 gap-4 rounded-[12px] border border-[#e7e7e9] bg-[#faf9fb] p-4 sm:grid-cols-3 text-sm">
+          <div className="grid grid-cols-1 gap-4 rounded-lg border border-[#DDD7CA] bg-[#F5F1E8] p-4 sm:grid-cols-3 text-sm">
             <div>
-              <p className="text-xs text-[#6e6d7a]">Parent / Elder</p>
-              <p className="font-semibold text-[#0d0c22]">
+              <p className="text-xs text-[#6E7671]">Parent / Elder</p>
+              <p className="font-semibold text-[#173D32]">
                 {elder?.full_name} ({elder?.age} yrs)
               </p>
-              <p className="text-xs text-[#524b63] tabular-nums">
+              <p className="text-xs text-[#565E59] tabular-nums">
                 Emergency: {elder?.emergency_contact_name} (
                 {elder?.emergency_contact_phone})
               </p>
             </div>
             <div>
-              <p className="text-xs text-[#6e6d7a]">Kanpur Address</p>
-              <p className="font-medium text-[#0d0c22]">
+              <p className="text-xs text-[#6E7671]">Kanpur Address</p>
+              <p className="font-medium text-[#173D32]">
                 {addr?.address_line_1}
               </p>
-              <p className="text-xs text-[#524b63] tabular-nums">
+              <p className="text-xs text-[#565E59] tabular-nums">
                 {addr?.city} — {addr?.pin_code}
               </p>
             </div>
             <div>
-              <p className="text-xs text-[#6e6d7a]">Indicative Amount</p>
-              <p className="text-xl font-bold text-[#0d0c22] tabular-nums">
+              <p className="text-xs text-[#6E7671]">Indicative Amount</p>
+              <p className="text-xl font-bold text-[#173D32] tabular-nums">
                 {formatINR(booking.quoted_amount_paise)}
               </p>
             </div>
           </div>
 
           <div className="space-y-1 text-sm">
-            <p className="font-semibold text-[#0d0c22]">Requirements</p>
-            <p className="text-[#524b63]">{booking.requirements_summary}</p>
+            <p className="font-semibold text-[#173D32]">Requirements</p>
+            <p className="text-[#565E59]">{booking.requirements_summary}</p>
             {booking.special_instructions && (
-              <p className="text-xs text-[#6e6d7a] pt-1">
+              <p className="text-xs text-[#6E7671] pt-1">
                 Special Instructions: {booking.special_instructions}
               </p>
             )}
@@ -182,16 +182,16 @@ export default async function CustomerBookingDetailPage({
       {/* Assigned Care Professional */}
       <Card>
         <CardHeader>
-          <div className="flex items-center gap-2 text-[#0d0c22]">
+          <div className="flex items-center gap-2 text-[#173D32]">
             <UserCheck className="h-5 w-5" />
             <CardTitle className="text-2xl">Assigned Care Professional</CardTitle>
           </div>
         </CardHeader>
         <CardContent>
           {pro ? (
-            <div className="rounded-[12px] border border-[#d8d6d5] bg-[#faf9fb]/50 p-4 space-y-1.5 text-sm">
+            <div className="rounded-lg border border-[#C9C1B2] bg-[#F5F1E8]/50 p-4 space-y-1.5 text-sm">
               <div className="flex items-center justify-between">
-                <p className="font-semibold text-[#0d0c22] text-base">
+                <p className="font-semibold text-[#173D32] text-base">
                   {proUser?.full_name || "Assigned Care Professional"}
                 </p>
                 <Badge variant="success">
@@ -199,12 +199,12 @@ export default async function CustomerBookingDetailPage({
                   <span>Admin Verified</span>
                 </Badge>
               </div>
-              <p className="text-xs text-[#524b63]">
+              <p className="text-xs text-[#565E59]">
                 {pro.qualifications} · {pro.experience_years} yrs experience
               </p>
             </div>
           ) : (
-            <p className="text-sm text-[#6e6d7a]">
+            <p className="text-sm text-[#6E7671]">
               Once our Kanpur operations coordinator confirms your booking and
               assigns an approved care professional, their verified profile will
               appear here.
@@ -226,9 +226,9 @@ export default async function CustomerBookingDetailPage({
               {checkIns.map((ci) => (
                 <div
                   key={ci.id}
-                  className="rounded-lg border border-[#e7e7e9] bg-[#faf9fb] p-3 text-xs text-[#524b63] flex flex-wrap items-center gap-4 tabular-nums"
+                  className="rounded-lg border border-[#DDD7CA] bg-[#F5F1E8] p-3 text-xs text-[#565E59] flex flex-wrap items-center gap-4 tabular-nums"
                 >
-                  <span className="flex items-center gap-1 font-semibold text-[#0d0c22]">
+                  <span className="flex items-center gap-1 font-semibold text-[#173D32]">
                     <Clock className="h-3.5 w-3.5" />
                     Check-In:{" "}
                     {ci.checked_in_at
@@ -251,7 +251,7 @@ export default async function CustomerBookingDetailPage({
           )}
 
           {!updates || updates.length === 0 ? (
-            <p className="text-sm text-[#6e6d7a]">
+            <p className="text-sm text-[#6E7671]">
               No family care updates posted yet. Updates appear here once a
               visit is completed.
             </p>
@@ -260,21 +260,21 @@ export default async function CustomerBookingDetailPage({
               {updates.map((upd) => (
                 <div
                   key={upd.id}
-                  className="rounded-[12px] border border-[#e7e7e9] bg-[#FFFFFF] p-4 space-y-2"
+                  className="rounded-lg border border-[#DDD7CA] bg-[#FFFFFF] p-4 space-y-2"
                 >
                   <div className="flex items-center justify-between">
                     <Badge variant="success">{upd.completion_status}</Badge>
-                    <span className="text-xs text-[#6e6d7a] tabular-nums">
+                    <span className="text-xs text-[#6E7671] tabular-nums">
                       {new Date(upd.created_at).toLocaleString("en-IN", {
                         timeZone: "Asia/Kolkata",
                       })}
                     </span>
                   </div>
-                  <p className="text-sm text-[#0d0c22] leading-relaxed">
+                  <p className="text-sm text-[#173D32] leading-relaxed">
                     {upd.observations}
                   </p>
                   {upd.follow_up_recommendations && (
-                    <p className="text-xs text-[#524b63] border-t border-[#e7e7e9] pt-2">
+                    <p className="text-xs text-[#565E59] border-t border-[#DDD7CA] pt-2">
                       <strong>Follow-up Note:</strong>{" "}
                       {upd.follow_up_recommendations}
                     </p>
@@ -296,15 +296,15 @@ export default async function CustomerBookingDetailPage({
             {history.map((h) => (
               <div
                 key={h.id}
-                className="flex flex-col sm:flex-row sm:items-center sm:justify-between text-xs border-b border-[#e7e7e9]/60 pb-2 last:border-0"
+                className="flex flex-col sm:flex-row sm:items-center sm:justify-between text-xs border-b border-[#DDD7CA]/60 pb-2 last:border-0"
               >
                 <div>
-                  <span className="font-semibold text-[#0d0c22] uppercase">
+                  <span className="font-semibold text-[#173D32] uppercase">
                     {h.to_status.replace("_", " ")}
                   </span>
-                  {h.note && <span className="text-[#524b63]"> — {h.note}</span>}
+                  {h.note && <span className="text-[#565E59]"> — {h.note}</span>}
                 </div>
-                <span className="text-[#6e6d7a] tabular-nums">
+                <span className="text-[#6E7671] tabular-nums">
                   {new Date(h.created_at).toLocaleString("en-IN", {
                     timeZone: "Asia/Kolkata",
                   })}

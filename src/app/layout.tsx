@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/mona-sans/standard.css";
+import "@fontsource/manrope/latin-500.css";
+import "@fontsource/manrope/latin-600.css";
+import "@fontsource/manrope/latin-700.css";
+import "@fontsource/inter/latin-400.css";
+import "@fontsource/inter/latin-500.css";
+import "@fontsource/inter/latin-600.css";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -32,7 +37,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen flex flex-col bg-[#ffffff] text-[#0d0c22]">
+      <body className="min-h-screen flex flex-col bg-[#F5F1E8] text-[#282D2A]">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

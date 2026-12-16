@@ -34,12 +34,12 @@ export function AvailabilityToggle({
   }
 
   return (
-    <div className="flex items-center justify-between rounded-[12px] border border-[#e7e7e9] bg-[#faf9fb] p-4">
+    <div className="flex items-center justify-between rounded-lg border border-[#DDD7CA] bg-[#F5F1E8] p-4">
       <div>
-        <p className="text-sm font-semibold text-[#0d0c22]">
+        <p className="text-sm font-semibold text-[#173D32]">
           Assignment Availability
         </p>
-        <p className="text-xs text-[#524b63]">
+        <p className="text-xs text-[#565E59]">
           {isApproved
             ? available
               ? "Available for Kanpur care coordinator assignments"

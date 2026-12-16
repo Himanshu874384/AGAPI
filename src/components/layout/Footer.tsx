@@ -1,122 +1,137 @@
 import Link from "next/link";
-import { Mail, Phone } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { AgapiLogo } from "@/components/brand/AgapiLogo";
-import { ServiceArtwork } from "@/components/brand/ServiceArtwork";
-import { BRAND } from "@/config/brand";
-import { CORE_SERVICES } from "@/config/services";
+import { BRAND, KANPUR_INITIAL_AREAS } from "@/config/brand";
+import { FOOTER_LINKS } from "@/config/navigation";
 import { publicEnv } from "@/lib/env";
 
-const MARQUEE_ITEMS = [
-  ...CORE_SERVICES.map((s) => ({
-    label: s.shortTitle,
-    href: `/services/${s.slug}`,
-    slug: s.slug,
-  })),
-  {
-    label: "Family Care",
-    href: "/about",
-    slug: "family-story" as const,
-  },
-];
-
 export function Footer() {
+  const sampleLocalities = KANPUR_INITIAL_AREAS.slice(0, 5)
+    .map((a) => `${a.localityName} (${a.pinCode})`)
+    .join(" · ");
+
   return (
-    <footer className="bg-[#ffffff] border-t border-[#e7e7e9] pt-14 pb-10">
-      {/* Category Marquee Row (Non-AI crisp vector plates) */}
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 pb-12">
-        <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
-          {MARQUEE_ITEMS.map((item) => (
-            <Link
-              key={item.label}
-              href={item.href}
-              className="group block space-y-2.5"
-            >
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[8px] border-2 border-[#ffffff] bg-[#ecebf0] ring-1 ring-[#e7e7e9] transition-transform duration-200 group-hover:-translate-y-0.5">
-                <ServiceArtwork slug={item.slug} compact />
-              </div>
-              <p className="text-[14px] font-medium leading-[17px] text-[#0d0c22] group-hover:text-[#ea4c89] transition-colors">
-                {item.label}
-              </p>
-            </Link>
-          ))}
-        </div>
-      </div>
+    <footer className="bg-[#102E26] text-[#F5F1E8] border-t border-[#B69A65]/30">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
+          {/* Brand Summary */}
+          <div className="lg:col-span-4 space-y-4">
+            <AgapiLogo variant="dark-bg" size="md" />
+            <p className="text-[13px] font-medium tracking-wide text-[#B69A65]">
+              {BRAND.tagline}
+            </p>
+            <p className="text-[14px] text-[#DCE5DA] leading-relaxed max-w-sm">
+              {BRAND.coreMessage}
+            </p>
+            <div className="flex items-start gap-2 text-[12px] text-[#DCE5DA]/85 pt-1">
+              <MapPin className="h-4 w-4 text-[#B69A65] shrink-0 mt-0.5" />
+              <span className="tabular-nums">
+                Serving Kanpur, Uttar Pradesh ({sampleLocalities}, and nearby
+                areas).
+              </span>
+            </div>
+          </div>
 
-      {/* Main Footer Link Row */}
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between border-b border-[#e7e7e9] pb-8">
-          <AgapiLogo size="md" />
+          {/* Services */}
+          <div className="lg:col-span-3 space-y-4">
+            <h3 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#B69A65]">
+              Our Services
+            </h3>
+            <ul className="space-y-2.5 text-[14px] text-[#DCE5DA]">
+              {FOOTER_LINKS.services.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="hover:text-[#FFFFFF] transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-          <nav
-            aria-label="Footer Navigation"
-            className="flex flex-wrap items-center gap-x-7 gap-y-2 text-[14px] font-semibold leading-[20px] text-[#0d0c22]"
-          >
-            <Link href="/services" className="hover:text-[#524b63]">
+          {/* For Families */}
+          <div className="lg:col-span-2 space-y-4">
+            <h3 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#B69A65]">
               For Families
-            </Link>
-            <Link href="/how-it-works" className="hover:text-[#524b63]">
-              How It Works
-            </Link>
-            <Link href="/care-partners" className="hover:text-[#524b63]">
-              Care Partners
-            </Link>
-            <Link href="/about" className="hover:text-[#524b63]">
-              About
-            </Link>
-            <Link href="/faq" className="hover:text-[#524b63]">
-              FAQs
-            </Link>
-            <Link href="/contact" className="hover:text-[#524b63]">
-              Support
-            </Link>
-          </nav>
+            </h3>
+            <ul className="space-y-2.5 text-[14px] text-[#DCE5DA]">
+              {FOOTER_LINKS.families.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="hover:text-[#FFFFFF] transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-          <div className="flex items-center gap-4 text-[13px] font-medium text-[#524b63]">
-            {publicEnv.supportEmail && (
-              <a
-                href={`mailto:${publicEnv.supportEmail}`}
-                aria-label="Email AGAPI Support"
-                className="inline-flex items-center gap-1.5 hover:text-[#0d0c22]"
-              >
-                <Mail className="h-4 w-4 text-[#0d0c22]" />
-                <span>{publicEnv.supportEmail}</span>
-              </a>
-            )}
-            {publicEnv.supportPhone && (
-              <a
-                href={`tel:${publicEnv.supportPhone}`}
-                aria-label="Call AGAPI Support"
-                className="inline-flex items-center gap-1.5 hover:text-[#0d0c22] tabular-nums"
-              >
-                <Phone className="h-4 w-4 text-[#0d0c22]" />
-                <span>{publicEnv.supportPhone}</span>
-              </a>
-            )}
+          {/* Company, Legal & Contact */}
+          <div className="lg:col-span-3 space-y-4">
+            <h3 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#B69A65]">
+              Company &amp; Support
+            </h3>
+            <ul className="space-y-2.5 text-[14px] text-[#DCE5DA]">
+              {FOOTER_LINKS.company.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="hover:text-[#FFFFFF] transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <div className="space-y-2 pt-3 border-t border-[#F5F1E8]/15 text-[13px] text-[#DCE5DA]">
+              {publicEnv.supportEmail && (
+                <a
+                  href={`mailto:${publicEnv.supportEmail}`}
+                  className="flex items-center gap-2 hover:text-[#FFFFFF] transition-colors"
+                >
+                  <Mail className="h-4 w-4 text-[#B69A65]" />
+                  <span>{publicEnv.supportEmail}</span>
+                </a>
+              )}
+              {publicEnv.supportPhone && (
+                <a
+                  href={`tel:${publicEnv.supportPhone}`}
+                  className="flex items-center gap-2 hover:text-[#FFFFFF] transition-colors tabular-nums"
+                >
+                  <Phone className="h-4 w-4 text-[#B69A65]" />
+                  <span>{publicEnv.supportPhone}</span>
+                </a>
+              )}
+              {publicEnv.whatsappNumber && (
+                <a
+                  href={`https://wa.me/${publicEnv.whatsappNumber.replace(/\D/g, "")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 hover:text-[#FFFFFF] transition-colors"
+                >
+                  <MessageCircle className="h-4 w-4 text-[#B69A65]" />
+                  <span>WhatsApp Support</span>
+                </a>
+              )}
+            </div>
           </div>
         </div>
 
-        {/* Legal Row */}
-        <div className="pt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-[14px] font-normal leading-[20px] text-[#6e6d7a]">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-            <span>
-              © {new Date().getFullYear()} {BRAND.name} ({BRAND.domain})
-            </span>
-            <Link href="/terms" className="hover:text-[#0d0c22]">
-              Terms
-            </Link>
-            <Link href="/privacy-policy" className="hover:text-[#0d0c22]">
-              Privacy
-            </Link>
-            <Link href="/refund-policy" className="hover:text-[#0d0c22]">
-              Refund Policy
-            </Link>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[13px] text-[#6e6d7a]">
-            <span>Kanpur, Uttar Pradesh</span>
-            <span>·</span>
-            <span>No doctor consultations</span>
-          </div>
+        {/* Bottom Legal & Scope Notice */}
+        <div className="mt-12 border-t border-[#F5F1E8]/15 pt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-[13px] text-[#DCE5DA]/80">
+          <p>
+            © {new Date().getFullYear()} {BRAND.name} ({BRAND.domain}). All rights
+            reserved.
+          </p>
+          <p>
+            AGAPI coordinates home elder-care services and does not provide
+            virtual or in-person doctor consultations.
+          </p>
         </div>
       </div>
     </footer>

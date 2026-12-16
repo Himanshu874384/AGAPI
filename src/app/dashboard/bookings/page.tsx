@@ -27,10 +27,10 @@ export default async function CustomerBookingsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="tracking-tight text-3xl font-semibold text-[#0d0c22]">
+          <h1 className="tracking-tight text-3xl font-semibold text-[#173D32]">
             My Bookings
           </h1>
-          <p className="text-sm text-[#524b63]">
+          <p className="text-sm text-[#565E59]">
             Track upcoming, active, and completed elder-care bookings.
           </p>
         </div>
@@ -45,7 +45,7 @@ export default async function CustomerBookingsPage() {
       {!bookings || bookings.length === 0 ? (
         <Card>
           <CardContent className="p-8 text-center space-y-3">
-            <p className="text-sm text-[#524b63]">No bookings found yet.</p>
+            <p className="text-sm text-[#565E59]">No bookings found yet.</p>
             <Button variant="primary" size="sm" asChild>
               <Link href="/book">Request Your First Service</Link>
             </Button>
@@ -66,7 +66,7 @@ export default async function CustomerBookingsPage() {
                 <CardContent className="p-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="tracking-tight text-xl font-semibold text-[#0d0c22]">
+                      <span className="tracking-tight text-xl font-semibold text-[#173D32]">
                         {srv?.name}
                       </span>
                       <Badge variant="sage">{b.status.replace("_", " ")}</Badge>
@@ -78,17 +78,17 @@ export default async function CustomerBookingsPage() {
                         {b.payment_status}
                       </Badge>
                     </div>
-                    <p className="text-xs text-[#524b63] tabular-nums">
+                    <p className="text-xs text-[#565E59] tabular-nums">
                       Ref: <strong>{b.reference_id}</strong> · Parent:{" "}
                       {eld?.full_name} · {b.preferred_date} ({b.preferred_time_slot})
                     </p>
-                    <p className="text-xs text-[#6e6d7a]">
+                    <p className="text-xs text-[#6E7671]">
                       {addr?.address_line_1}, Kanpur {addr?.pin_code}
                     </p>
                   </div>
 
                   <div className="flex items-center justify-between sm:justify-end gap-4">
-                    <span className="text-base font-bold text-[#0d0c22] tabular-nums">
+                    <span className="text-base font-bold text-[#173D32] tabular-nums">
                       {formatINR(b.quoted_amount_paise)}
                     </span>
                     <Button variant="outline" size="sm" asChild>

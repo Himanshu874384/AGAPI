@@ -54,11 +54,11 @@ export default async function BookingConfirmationPage({
     : booking.addresses;
 
   return (
-    <div className="bg-[#ffffff] py-14 px-4">
+    <div className="bg-[#F5F1E8] py-14 px-4">
       <div className="mx-auto max-w-2xl">
-        <Card className="bg-[#FFFFFF] border-[#d8d6d5]">
+        <Card className="bg-[#FFFFFF] border-[#DDD7CA]">
           <CardHeader className="text-center items-center space-y-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#faf9fb] text-[#0d0c22]">
+            <div className="flex h-12 w-12 items-center justify-center rounded-md bg-[#DCE5DA] text-[#173D32]">
               <CheckCircle2 className="h-6 w-6" />
             </div>
             <Badge variant="success">Booking Request Received</Badge>
@@ -66,40 +66,40 @@ export default async function BookingConfirmationPage({
               Reference ID:{" "}
               <span className="tabular-nums">{booking.reference_id}</span>
             </CardTitle>
-            <p className="text-sm text-[#524b63] max-w-md">
+            <p className="text-sm text-[#565E59] max-w-md">
               Our Kanpur operations team will review your requirements, confirm
               availability, and assign a verified care professional shortly.
             </p>
           </CardHeader>
           <CardContent className="space-y-6">
-            <div className="rounded-[12px] border border-[#e7e7e9] bg-[#faf9fb] p-5 space-y-3 text-sm">
+            <div className="rounded-lg border border-[#DDD7CA] bg-[#F5F1E8] p-5 space-y-3 text-sm">
               <div className="flex justify-between">
-                <span className="text-[#6e6d7a]">Service</span>
-                <span className="font-semibold text-[#0d0c22]">
+                <span className="text-[#6E7671]">Service</span>
+                <span className="font-semibold text-[#173D32]">
                   {serviceObj?.name}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6e6d7a]">Elderly Family Member</span>
-                <span className="font-medium text-[#0d0c22]">
+                <span className="text-[#6E7671]">Elderly Family Member</span>
+                <span className="font-medium text-[#173D32]">
                   {elderObj?.full_name} ({elderObj?.age} yrs)
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6e6d7a]">Preferred Schedule</span>
-                <span className="font-medium text-[#0d0c22] tabular-nums">
+                <span className="text-[#6E7671]">Preferred Schedule</span>
+                <span className="font-medium text-[#173D32] tabular-nums">
                   {booking.preferred_date} · {booking.preferred_time_slot}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6e6d7a]">Kanpur Address</span>
-                <span className="font-medium text-[#0d0c22] text-right">
+                <span className="text-[#6E7671]">Kanpur Address</span>
+                <span className="font-medium text-[#173D32] text-right">
                   {addrObj?.address_line_1}, {addrObj?.pin_code}
                 </span>
               </div>
-              <div className="flex justify-between border-t border-[#e7e7e9] pt-3">
-                <span className="text-[#6e6d7a]">Indicative Amount</span>
-                <span className="font-bold text-[#0d0c22] tabular-nums">
+              <div className="flex justify-between border-t border-[#DDD7CA] pt-3">
+                <span className="text-[#6E7671]">Indicative Amount</span>
+                <span className="font-bold text-[#173D32] tabular-nums">
                   {formatINR(booking.quoted_amount_paise)}
                 </span>
               </div>

@@ -19,17 +19,17 @@ export default async function AdminCustomersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="tracking-tight text-3xl font-semibold text-[#0d0c22]">
+        <h1 className="tracking-tight text-3xl font-semibold text-[#173D32]">
           Customers &amp; Elderly Family Profiles
         </h1>
-        <p className="text-sm text-[#524b63]">
+        <p className="text-sm text-[#565E59]">
           Registered family accounts and the elderly recipients under their care.
         </p>
       </div>
 
       {!customers || customers.length === 0 ? (
         <Card>
-          <CardContent className="p-8 text-center text-sm text-[#6e6d7a]">
+          <CardContent className="p-8 text-center text-sm text-[#6E7671]">
             No customer profiles registered yet.
           </CardContent>
         </Card>
@@ -49,13 +49,13 @@ export default async function AdminCustomersPage() {
                       <Badge variant="sage">Lives in {c.city_of_residence}</Badge>
                     )}
                   </div>
-                  <p className="text-xs text-[#524b63] tabular-nums">
+                  <p className="text-xs text-[#565E59] tabular-nums">
                     {u?.email} · {u?.phone || "No phone"}
                   </p>
                 </CardHeader>
                 <CardContent>
                   {elders.length === 0 ? (
-                    <p className="text-xs text-[#6e6d7a]">
+                    <p className="text-xs text-[#6E7671]">
                       No elderly profiles added yet.
                     </p>
                   ) : (
@@ -63,12 +63,12 @@ export default async function AdminCustomersPage() {
                       {elders.map((e) => (
                         <div
                           key={e.id}
-                          className="rounded-lg border border-[#e7e7e9] bg-[#faf9fb] p-3 text-xs"
+                          className="rounded-lg border border-[#DDD7CA] bg-[#F5F1E8] p-3 text-xs"
                         >
-                          <p className="font-semibold text-[#0d0c22]">
+                          <p className="font-semibold text-[#173D32]">
                             {e.full_name} ({e.age} yrs · {e.relationship_to_customer})
                           </p>
-                          <p className="text-[#524b63] tabular-nums mt-0.5">
+                          <p className="text-[#565E59] tabular-nums mt-0.5">
                             Emergency: {e.emergency_contact_name} (
                             {e.emergency_contact_phone})
                           </p>

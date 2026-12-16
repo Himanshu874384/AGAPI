@@ -22,10 +22,10 @@ export default async function AdminComplaintsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="tracking-tight text-3xl font-semibold text-[#0d0c22]">
+        <h1 className="tracking-tight text-3xl font-semibold text-[#173D32]">
           Complaints &amp; Support Queue
         </h1>
-        <p className="text-sm text-[#524b63]">
+        <p className="text-sm text-[#565E59]">
           Track and resolve family complaints, cancellation queries, and contact
           inquiries.
         </p>

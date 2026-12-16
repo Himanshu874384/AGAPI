@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function RefundPolicyPage() {
   return (
-    <div className="bg-[#ffffff] py-14 sm:py-16">
+    <div className="bg-[#F5F1E8] py-14 sm:py-16">
       <article className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 space-y-8">
         <SectionHeader
           align="left"
@@ -17,9 +17,9 @@ export default function RefundPolicyPage() {
           description="Clear guidelines for rescheduling, cancellations, and refund tracking."
         />
 
-        <div className="space-y-6 rounded-[16px] border border-[#e7e7e9] bg-[#ffffff] p-6 sm:p-8 text-[14px] text-[#524b63] leading-[22px]">
+        <div className="space-y-6 rounded-lg border border-[#DDD7CA] bg-[#FFFFFF] p-6 sm:p-8 text-[14px] text-[#565E59] leading-[1.65] agapi-card-shadow">
           <section className="space-y-2">
-            <h2 className="text-[18px] font-bold text-[#0d0c22]">
+            <h2 className="font-heading text-[18px] font-semibold text-[#173D32]">
               1. Requests Not Yet Confirmed
             </h2>
             <p>
@@ -30,7 +30,7 @@ export default function RefundPolicyPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="text-[18px] font-bold text-[#0d0c22]">
+            <h2 className="font-heading text-[18px] font-semibold text-[#173D32]">
               2. Rescheduling &amp; Cancellations After Confirmation
             </h2>
             <p>
@@ -43,7 +43,7 @@ export default function RefundPolicyPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="text-[18px] font-bold text-[#0d0c22]">
+            <h2 className="font-heading text-[18px] font-semibold text-[#173D32]">
               3. Service Unavailability
             </h2>
             <p>

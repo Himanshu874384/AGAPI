@@ -68,11 +68,11 @@ function LoginForm() {
   }
 
   return (
-    <Card className="w-full max-w-md rounded-[16px] shadow-level-3">
+    <Card className="w-full max-w-md rounded-lg border-[#DDD7CA] bg-[#FFFFFF] shadow-[0_8px_28px_rgba(16,46,38,0.06)]">
       <CardHeader className="space-y-3 text-center items-center">
         <AgapiLogo size="md" href="/" />
-        <CardTitle className="text-[24px]">Welcome back</CardTitle>
-        <CardDescription>
+        <CardTitle className="font-heading text-[24px] text-[#173D32]">Welcome back</CardTitle>
+        <CardDescription className="text-[#565E59]">
           Sign in to manage your parents&apos; care profiles, bookings, and
           updates.
         </CardDescription>
@@ -80,8 +80,8 @@ function LoginForm() {
       <CardContent>
         <form onSubmit={handleLogin} className="space-y-4">
           {error && (
-            <div className="rounded-[8px] border border-[#f9ccdd] bg-[#fdedf3] p-3 text-[13px] text-[#0d0c22] flex items-start gap-2">
-              <AlertCircle className="h-4 w-4 mt-0.5 text-[#ea4c89] shrink-0" />
+            <div className="rounded-md border border-[#E4BABA] bg-[#F9EAEA] p-3 text-[13px] text-[#8B2E2A] flex items-start gap-2">
+              <AlertCircle className="h-4 w-4 mt-0.5 text-[#8B2E2A] shrink-0" />
               <span>{error}</span>
             </div>
           )}
@@ -106,7 +106,7 @@ function LoginForm() {
               </FieldLabel>
               <Link
                 href="/forgot-password"
-                className="text-[12px] font-semibold text-[#524b63] hover:text-[#ea4c89]"
+                className="text-[12px] font-medium text-[#565E59] hover:text-[#173D32]"
               >
                 Forgot password?
               </Link>
@@ -134,7 +134,7 @@ function LoginForm() {
           </Button>
         </form>
 
-        <div className="mt-6 border-t border-[#e7e7e9] pt-5 text-center text-[13px] text-[#524b63] space-y-2">
+        <div className="mt-6 border-t border-[#DDD7CA] pt-5 text-center text-[13px] text-[#565E59] space-y-2">
           <p>
             New to AGAPI?{" "}
             <Link
@@ -143,14 +143,14 @@ function LoginForm() {
                   ? `/register?next=${encodeURIComponent(nextPath)}`
                   : "/register"
               }
-              className="font-bold text-[#0d0c22] hover:text-[#ea4c89]"
+              className="font-semibold text-[#173D32] hover:underline"
             >
               Sign up
             </Link>
           </p>
-          <p className="text-[12px] text-[#6e6d7a]">
+          <p className="text-[12px] text-[#6E7671]">
             Applying as a nurse, physio, or companion?{" "}
-            <Link href="/pro/apply" className="text-[#0d0c22] font-semibold underline">
+            <Link href="/pro/apply" className="text-[#173D32] font-semibold underline">
               Apply here
             </Link>
           </p>
@@ -162,8 +162,8 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="bg-[#ffffff] py-14 px-4 flex min-h-[75vh] items-center justify-center">
-      <Suspense fallback={<div className="text-sm text-[#524b63]">Loading...</div>}>
+    <div className="bg-[#F5F1E8] py-14 px-4 flex min-h-[75vh] items-center justify-center">
+      <Suspense fallback={<div className="text-sm text-[#565E59]">Loading...</div>}>
         <LoginForm />
       </Suspense>
     </div>

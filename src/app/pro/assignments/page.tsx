@@ -28,10 +28,10 @@ export default async function ProAssignmentsListPage() {
       verificationStatus={pro.verification_status}
     >
       <div>
-        <h1 className="tracking-tight text-3xl font-semibold text-[#0d0c22]">
+        <h1 className="tracking-tight text-3xl font-semibold text-[#173D32]">
           Assigned Bookings
         </h1>
-        <p className="text-sm text-[#524b63]">
+        <p className="text-sm text-[#565E59]">
           Accept appointments, record visit check-in/out, and post family care
           updates.
         </p>
@@ -39,7 +39,7 @@ export default async function ProAssignmentsListPage() {
 
       {!assignments || assignments.length === 0 ? (
         <Card>
-          <CardContent className="p-8 text-center text-sm text-[#6e6d7a]">
+          <CardContent className="p-8 text-center text-sm text-[#6E7671]">
             No assignments found yet.
           </CardContent>
         </Card>
@@ -68,16 +68,16 @@ export default async function ProAssignmentsListPage() {
                 <CardContent className="p-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="tracking-tight text-xl font-semibold text-[#0d0c22]">
+                      <span className="tracking-tight text-xl font-semibold text-[#173D32]">
                         {srv?.name}
                       </span>
                       <Badge variant="sage">{a.status}</Badge>
                     </div>
-                    <p className="text-xs text-[#524b63] tabular-nums">
+                    <p className="text-xs text-[#565E59] tabular-nums">
                       {bk?.reference_id} · {eld?.full_name} ·{" "}
                       {bk?.preferred_date} ({bk?.preferred_time_slot})
                     </p>
-                    <p className="text-xs text-[#6e6d7a]">
+                    <p className="text-xs text-[#6E7671]">
                       {addr?.address_line_1}, {addr?.pin_code}
                     </p>
                   </div>

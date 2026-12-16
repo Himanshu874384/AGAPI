@@ -92,7 +92,7 @@ export function PayBookingButton({
           email: customerEmail,
           contact: customerPhone || undefined,
         },
-        theme: { color: "#0d0c22" },
+        theme: { color: "#173D32" },
         handler: async (response: {
           razorpay_order_id: string;
           razorpay_payment_id: string;
@@ -123,18 +123,18 @@ export function PayBookingButton({
   }
 
   return (
-    <div className="rounded-[12px] border border-[#e7e7e9] bg-[#faf9fb] p-4 space-y-3">
+    <div className="rounded-lg border border-[#C6D3C3] bg-[#DCE5DA]/45 p-4 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <p className="text-[14px] font-bold text-[#0d0c22]">
+            <p className="text-[14px] font-semibold text-[#173D32]">
               Complete Payment ({formatINR(amountPaise)})
             </p>
             {publicEnv.isPaymentTestMode && (
               <Badge variant="warning">Test Mode</Badge>
             )}
           </div>
-          <p className="text-[12px] text-[#524b63]">
+          <p className="text-[12px] text-[#565E59]">
             Supports UPI, Debit/Credit Cards, and Net Banking via Razorpay.
           </p>
         </div>
@@ -152,8 +152,8 @@ export function PayBookingButton({
       </div>
 
       {error && (
-        <div className="rounded-[8px] border border-[#f9ccdd] bg-[#fdedf3] p-3 text-[12px] text-[#0d0c22] flex items-center gap-2">
-          <AlertCircle className="h-4 w-4 text-[#ea4c89] shrink-0" />
+        <div className="rounded-md border border-[#E4BABA] bg-[#F9EAEA] p-3 text-[12px] text-[#8B2E2A] flex items-center gap-2">
+          <AlertCircle className="h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}

@@ -59,18 +59,18 @@ export function AdminRefundForm({
   }
 
   return (
-    <form onSubmit={handleRefund} className="space-y-3 border-t border-[#e7e7e9] pt-4 mt-4">
-      <p className="text-sm font-semibold text-[#0d0c22]">
+    <form onSubmit={handleRefund} className="space-y-3 border-t border-[#DDD7CA] pt-4 mt-4">
+      <p className="text-sm font-semibold text-[#173D32]">
         Initiate Razorpay Refund
       </p>
       {error && (
-        <div className="rounded-lg border border-[#f9ccdd] bg-[#fdedf3] p-3 text-xs text-[#0d0c22] flex items-center gap-2">
+        <div className="rounded-lg border border-[#E4BABA] bg-[#F9EAEA] p-3 text-xs text-[#173D32] flex items-center gap-2">
           <AlertCircle className="h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
       {okMsg && (
-        <div className="rounded-lg border border-[#d8d6d5] bg-[#faf9fb] p-3 text-xs text-[#0d0c22] flex items-center gap-2">
+        <div className="rounded-lg border border-[#C9C1B2] bg-[#F5F1E8] p-3 text-xs text-[#173D32] flex items-center gap-2">
           <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span>{okMsg}</span>
         </div>
@@ -83,7 +83,7 @@ export function AdminRefundForm({
             setPaymentId(e.target.value);
             if (p) setAmountRupees(String(p.amount_paise / 100));
           }}
-          className="flex h-10 rounded-lg border border-[#e7e7e9] bg-[#FFFFFF] px-3 text-xs text-[#0d0c22]"
+          className="flex h-10 rounded-lg border border-[#DDD7CA] bg-[#FFFFFF] px-3 text-xs text-[#173D32]"
         >
           {capturedPayments.map((p) => (
             <option key={p.id} value={p.id}>

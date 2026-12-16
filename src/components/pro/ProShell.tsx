@@ -34,21 +34,21 @@ export function ProShell({
   const pathname = usePathname();
 
   return (
-    <div className="bg-[#ffffff] min-h-[80vh] py-8">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[40px]">
+    <div className="bg-[#F5F1E8] min-h-[80vh] py-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <aside className="lg:col-span-3 space-y-4">
-            <div className="rounded-[12px] border border-[#e7e7e9] bg-[#faf9fb] p-4 space-y-2">
-              <p className="text-[11px] font-bold uppercase tracking-[0.5px] text-[#7b7194]">
+            <div className="rounded-lg border border-[#DDD7CA] bg-[#FFFFFF] p-4 space-y-2 agapi-card-shadow">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7A6336]">
                 Care Partner Portal
               </p>
-              <p className="text-[18px] font-bold text-[#0d0c22] truncate">
+              <p className="font-heading text-[18px] font-semibold text-[#173D32] truncate">
                 {fullName}
               </p>
               <Badge
                 variant={
                   verificationStatus === "approved"
-                    ? "pro-plus"
+                    ? "success"
                     : verificationStatus === "rejected" ||
                         verificationStatus === "suspended"
                       ? "error"
@@ -76,10 +76,10 @@ export function ProShell({
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      "inline-flex items-center gap-2.5 rounded-full px-4 py-2.5 text-[13px] font-semibold whitespace-nowrap transition-colors",
+                      "inline-flex items-center gap-2.5 rounded-md px-3.5 py-2.5 text-[13px] font-medium whitespace-nowrap transition-colors",
                       active
-                        ? "bg-[#0d0c22] text-[#ffffff]"
-                        : "bg-[#ffffff] border border-[#e7e7e9] text-[#524b63] hover:bg-[#faf9fb] hover:text-[#0d0c22]"
+                        ? "bg-[#173D32] text-[#FFFFFF]"
+                        : "bg-[#FFFFFF] border border-[#DDD7CA] text-[#282D2A] hover:bg-[#DCE5DA]/50 hover:text-[#173D32]"
                     )}
                   >
                     <Icon className="h-4 w-4 shrink-0" />

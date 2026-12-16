@@ -103,7 +103,7 @@ export function AdminFaqManager({ faqs }: { faqs: FaqRow[] }) {
         <CardHeader>
           <CardTitle className="text-2xl">Configured Website FAQs</CardTitle>
         </CardHeader>
-        <CardContent className="divide-y divide-[#e7e7e9]">
+        <CardContent className="divide-y divide-[#DDD7CA]">
           {faqs.map((faq) => (
             <div
               key={faq.id}
@@ -111,14 +111,14 @@ export function AdminFaqManager({ faqs }: { faqs: FaqRow[] }) {
             >
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="font-semibold text-[#0d0c22]">
+                  <span className="font-semibold text-[#173D32]">
                     {faq.question}
                   </span>
                   <Badge variant={faq.is_published ? "success" : "warning"}>
                     {faq.is_published ? "Published" : "Hidden"}
                   </Badge>
                 </div>
-                <p className="text-xs text-[#524b63]">{faq.answer}</p>
+                <p className="text-xs text-[#565E59]">{faq.answer}</p>
               </div>
               <Button
                 type="button"

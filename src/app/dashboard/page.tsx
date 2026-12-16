@@ -52,10 +52,10 @@ export default async function CustomerDashboardOverviewPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="tracking-tight text-3xl font-semibold text-[#0d0c22]">
+          <h1 className="tracking-tight text-3xl font-semibold text-[#173D32]">
             Family Care Dashboard
           </h1>
-          <p className="text-sm text-[#524b63]">
+          <p className="text-sm text-[#565E59]">
             Manage your parents&apos; profiles, Kanpur service bookings, and visit
             updates in one place.
           </p>
@@ -72,12 +72,12 @@ export default async function CustomerDashboardOverviewPage() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Card>
           <CardContent className="p-5 flex items-center gap-4">
-            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#faf9fb] text-[#0d0c22]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#F5F1E8] text-[#173D32]">
               <Users className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-xs text-[#6e6d7a]">Elderly Profiles</p>
-              <p className="text-2xl font-bold text-[#0d0c22] tabular-nums">
+              <p className="text-xs text-[#6E7671]">Elderly Profiles</p>
+              <p className="text-2xl font-bold text-[#173D32] tabular-nums">
                 {elderCount ?? 0}
               </p>
             </div>
@@ -85,12 +85,12 @@ export default async function CustomerDashboardOverviewPage() {
         </Card>
         <Card>
           <CardContent className="p-5 flex items-center gap-4">
-            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#fcf3fb] text-[#3a3546]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#DCE5DA]/70 text-[#173D32]">
               <CalendarCheck className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-xs text-[#6e6d7a]">Active / Upcoming</p>
-              <p className="text-2xl font-bold text-[#0d0c22] tabular-nums">
+              <p className="text-xs text-[#6E7671]">Active / Upcoming</p>
+              <p className="text-2xl font-bold text-[#173D32] tabular-nums">
                 {upcomingCount}
               </p>
             </div>
@@ -98,12 +98,12 @@ export default async function CustomerDashboardOverviewPage() {
         </Card>
         <Card>
           <CardContent className="p-5 flex items-center gap-4">
-            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#faf9fb] text-[#0d0c22]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#F5F1E8] text-[#173D32]">
               <BellRing className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-xs text-[#6e6d7a]">Recent Care Updates</p>
-              <p className="text-2xl font-bold text-[#0d0c22] tabular-nums">
+              <p className="text-xs text-[#6E7671]">Recent Care Updates</p>
+              <p className="text-2xl font-bold text-[#173D32] tabular-nums">
                 {updates?.length ?? 0}
               </p>
             </div>
@@ -117,15 +117,15 @@ export default async function CustomerDashboardOverviewPage() {
           <CardTitle className="text-2xl">Recent Bookings</CardTitle>
           <Link
             href="/dashboard/bookings"
-            className="text-xs font-semibold text-[#0d0c22] hover:underline"
+            className="text-xs font-semibold text-[#173D32] hover:underline"
           >
             View All
           </Link>
         </CardHeader>
         <CardContent>
           {!bookings || bookings.length === 0 ? (
-            <div className="rounded-[12px] border border-dashed border-[#e7e7e9] bg-[#faf9fb] p-6 text-center space-y-3">
-              <p className="text-sm text-[#524b63]">
+            <div className="rounded-lg border border-dashed border-[#DDD7CA] bg-[#F5F1E8] p-6 text-center space-y-3">
+              <p className="text-sm text-[#565E59]">
                 You haven&apos;t requested a service yet. Add your parent&apos;s
                 profile or start a booking request.
               </p>
@@ -139,7 +139,7 @@ export default async function CustomerDashboardOverviewPage() {
               </div>
             </div>
           ) : (
-            <div className="divide-y divide-[#e7e7e9]">
+            <div className="divide-y divide-[#DDD7CA]">
               {bookings.map((b) => {
                 const srv = Array.isArray(b.services) ? b.services[0] : b.services;
                 const eld = Array.isArray(b.elderly_profiles)
@@ -152,17 +152,17 @@ export default async function CustomerDashboardOverviewPage() {
                   >
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold text-[#0d0c22] text-sm">
+                        <span className="font-semibold text-[#173D32] text-sm">
                           {srv?.name}
                         </span>
                         <Badge variant="sage">{b.status.replace("_", " ")}</Badge>
                       </div>
-                      <p className="text-xs text-[#524b63] mt-0.5 tabular-nums">
+                      <p className="text-xs text-[#565E59] mt-0.5 tabular-nums">
                         {b.reference_id} · For {eld?.full_name} · {b.preferred_date}
                       </p>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="text-sm font-semibold text-[#0d0c22] tabular-nums">
+                      <span className="text-sm font-semibold text-[#173D32] tabular-nums">
                         {formatINR(b.quoted_amount_paise)}
                       </span>
                       <Button variant="ghost" size="sm" asChild>
@@ -186,14 +186,14 @@ export default async function CustomerDashboardOverviewPage() {
           <CardTitle className="text-2xl">Latest Family Care Updates</CardTitle>
           <Link
             href="/dashboard/updates"
-            className="text-xs font-semibold text-[#0d0c22] hover:underline"
+            className="text-xs font-semibold text-[#173D32] hover:underline"
           >
             All Updates
           </Link>
         </CardHeader>
         <CardContent>
           {!updates || updates.length === 0 ? (
-            <p className="text-sm text-[#6e6d7a]">
+            <p className="text-sm text-[#6E7671]">
               Post-visit updates, check-in/check-out records, and observations
               from assigned care professionals will appear here after visits.
             </p>
@@ -212,15 +212,15 @@ export default async function CustomerDashboardOverviewPage() {
                   <Link
                     key={upd.id}
                     href={`/dashboard/bookings/${upd.booking_id}`}
-                    className="block rounded-[12px] border border-[#e7e7e9] bg-[#faf9fb] p-4 hover:border-[#0d0c22]/40"
+                    className="block rounded-lg border border-[#DDD7CA] bg-[#F5F1E8] p-4 hover:border-[#173D32]/40"
                   >
                     <div className="flex items-center justify-between gap-2 mb-1">
-                      <span className="text-xs font-semibold text-[#0d0c22] tabular-nums">
+                      <span className="text-xs font-semibold text-[#173D32] tabular-nums">
                         {bk?.reference_id} · {eld?.full_name}
                       </span>
                       <Badge variant="success">{upd.completion_status}</Badge>
                     </div>
-                    <p className="text-sm text-[#0d0c22] line-clamp-2">
+                    <p className="text-sm text-[#173D32] line-clamp-2">
                       {upd.observations}
                     </p>
                   </Link>

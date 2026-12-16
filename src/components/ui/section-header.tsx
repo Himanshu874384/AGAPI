@@ -5,7 +5,7 @@ interface SectionHeaderProps {
   title: string;
   description?: string;
   align?: "left" | "center";
-  expanded?: boolean;
+  light?: boolean;
   className?: string;
 }
 
@@ -14,13 +14,13 @@ export function SectionHeader({
   title,
   description,
   align = "center",
-  expanded = false,
+  light = false,
   className,
 }: SectionHeaderProps) {
   return (
     <div
       className={cn(
-        "max-w-2xl space-y-3",
+        "max-w-2xl space-y-2.5",
         align === "center" ? "mx-auto text-center" : "text-left",
         className
       )}
@@ -28,25 +28,32 @@ export function SectionHeader({
       {eyebrow && (
         <div
           className={cn(
-            "inline-flex items-center gap-2 rounded-full bg-[#faf9fb] border border-[#e7e7e9] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.5px] text-[#3a3546]",
-            align === "center" && "mx-auto"
+            "flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[0.14em]",
+            light ? "text-[#B69A65]" : "text-[#7A6336]",
+            align === "center" && "justify-center"
           )}
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-[#ea4c89]" aria-hidden="true" />
+          <span className="h-px w-5 bg-[#B69A65]" aria-hidden="true" />
           <span>{eyebrow}</span>
         </div>
       )}
       <h2
         className={cn(
-          expanded
-            ? "font-story-expanded text-[36px] sm:text-[48px] font-semibold leading-[1.2] text-[#000000]"
-            : "text-[24px] sm:text-[32px] font-bold leading-[1.2] text-[#0d0c22]"
+          "font-heading text-[28px] sm:text-[34px] font-semibold leading-[1.2] tracking-tight",
+          light ? "text-[#FFFFFF]" : "text-[#173D32]"
         )}
       >
         {title}
       </h2>
       {description && (
-        <p className="text-[16px] text-[#524b63] leading-[22px]">{description}</p>
+        <p
+          className={cn(
+            "text-[15px] sm:text-[16px] leading-[1.6]",
+            light ? "text-[#DCE5DA]" : "text-[#565E59]"
+          )}
+        >
+          {description}
+        </p>
       )}
     </div>
   );

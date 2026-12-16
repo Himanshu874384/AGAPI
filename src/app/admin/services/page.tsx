@@ -29,10 +29,10 @@ export default async function AdminServicesPricingPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="tracking-tight text-3xl font-semibold text-[#0d0c22]">
+        <h1 className="tracking-tight text-3xl font-semibold text-[#173D32]">
           Services &amp; Configurable Pricing
         </h1>
-        <p className="text-sm text-[#524b63]">
+        <p className="text-sm text-[#565E59]">
           Adjust INR pricing tiers dynamically for Kanpur without redeploying code.
         </p>
       </div>

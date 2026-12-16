@@ -25,10 +25,10 @@ export default async function AdminPaymentsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="tracking-tight text-3xl font-semibold text-[#0d0c22]">
+        <h1 className="tracking-tight text-3xl font-semibold text-[#173D32]">
           Payments &amp; Refunds Ledger
         </h1>
-        <p className="text-sm text-[#524b63]">
+        <p className="text-sm text-[#565E59]">
           Monitor Razorpay payment captures, test-mode records, and customer
           refunds.
         </p>
@@ -40,9 +40,9 @@ export default async function AdminPaymentsPage() {
         </CardHeader>
         <CardContent>
           {!payments || payments.length === 0 ? (
-            <p className="text-sm text-[#6e6d7a]">No transactions yet.</p>
+            <p className="text-sm text-[#6E7671]">No transactions yet.</p>
           ) : (
-            <div className="divide-y divide-[#e7e7e9]">
+            <div className="divide-y divide-[#DDD7CA]">
               {payments.map((p) => {
                 const bk = Array.isArray(p.bookings)
                   ? p.bookings[0]
@@ -53,10 +53,10 @@ export default async function AdminPaymentsPage() {
                     className="py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm"
                   >
                     <div>
-                      <p className="font-semibold text-[#0d0c22] tabular-nums">
+                      <p className="font-semibold text-[#173D32] tabular-nums">
                         {p.receipt_number} · Booking {bk?.reference_id}
                       </p>
-                      <p className="text-xs text-[#524b63] tabular-nums">
+                      <p className="text-xs text-[#565E59] tabular-nums">
                         Order: {p.razorpay_order_id} · Method:{" "}
                         {p.payment_method || "—"} {p.is_test_mode ? "(Test)" : ""}
                       </p>
@@ -67,7 +67,7 @@ export default async function AdminPaymentsPage() {
                       >
                         {p.status}
                       </Badge>
-                      <span className="font-bold text-[#0d0c22] tabular-nums">
+                      <span className="font-bold text-[#173D32] tabular-nums">
                         {formatINR(p.amount_paise)}
                       </span>
                     </div>
@@ -101,9 +101,9 @@ export default async function AdminPaymentsPage() {
         </CardHeader>
         <CardContent>
           {!refunds || refunds.length === 0 ? (
-            <p className="text-sm text-[#6e6d7a]">No refunds processed.</p>
+            <p className="text-sm text-[#6E7671]">No refunds processed.</p>
           ) : (
-            <div className="divide-y divide-[#e7e7e9]">
+            <div className="divide-y divide-[#DDD7CA]">
               {refunds.map((r) => {
                 const bk = Array.isArray(r.bookings)
                   ? r.bookings[0]
@@ -114,14 +114,14 @@ export default async function AdminPaymentsPage() {
                     className="py-3 flex items-center justify-between text-sm"
                   >
                     <div>
-                      <p className="font-semibold text-[#0d0c22] tabular-nums">
+                      <p className="font-semibold text-[#173D32] tabular-nums">
                         Booking {bk?.reference_id}
                       </p>
-                      <p className="text-xs text-[#524b63]">{r.reason}</p>
+                      <p className="text-xs text-[#565E59]">{r.reason}</p>
                     </div>
                     <div className="flex items-center gap-3">
                       <Badge variant="info">{r.status}</Badge>
-                      <span className="font-bold text-[#0d0c22] tabular-nums">
+                      <span className="font-bold text-[#173D32] tabular-nums">
                         {formatINR(r.amount_paise)}
                       </span>
                     </div>

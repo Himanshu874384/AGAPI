@@ -25,10 +25,10 @@ export default async function CustomerCareUpdatesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="tracking-tight text-3xl font-semibold text-[#0d0c22]">
+        <h1 className="tracking-tight text-3xl font-semibold text-[#173D32]">
           Family Care Updates
         </h1>
-        <p className="text-sm text-[#524b63]">
+        <p className="text-sm text-[#565E59]">
           Verified post-visit observations and activity summaries for your
           parents.
         </p>
@@ -37,8 +37,8 @@ export default async function CustomerCareUpdatesPage() {
       {!updates || updates.length === 0 ? (
         <Card>
           <CardContent className="p-8 text-center space-y-2">
-            <BellRing className="h-8 w-8 text-[#524b63] mx-auto" />
-            <p className="text-sm text-[#524b63]">
+            <BellRing className="h-8 w-8 text-[#565E59] mx-auto" />
+            <p className="text-sm text-[#565E59]">
               No family care updates have been posted yet.
             </p>
           </CardContent>
@@ -66,24 +66,24 @@ export default async function CustomerCareUpdatesPage() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <Link
                       href={`/dashboard/bookings/${upd.booking_id}`}
-                      className="font-semibold text-[#0d0c22] hover:underline text-sm tabular-nums"
+                      className="font-semibold text-[#173D32] hover:underline text-sm tabular-nums"
                     >
                       {srv?.name} · {eld?.full_name} ({bk?.reference_id})
                     </Link>
                     <div className="flex items-center gap-2">
                       <Badge variant="success">{upd.completion_status}</Badge>
-                      <span className="text-xs text-[#6e6d7a] tabular-nums">
+                      <span className="text-xs text-[#6E7671] tabular-nums">
                         {new Date(upd.created_at).toLocaleString("en-IN", {
                           timeZone: "Asia/Kolkata",
                         })}
                       </span>
                     </div>
                   </div>
-                  <p className="text-sm text-[#0d0c22] leading-relaxed">
+                  <p className="text-sm text-[#173D32] leading-relaxed">
                     {upd.observations}
                   </p>
                   {upd.follow_up_recommendations && (
-                    <p className="text-xs text-[#524b63] bg-[#faf9fb] rounded-lg p-3 border border-[#e7e7e9]">
+                    <p className="text-xs text-[#565E59] bg-[#F5F1E8] rounded-lg p-3 border border-[#DDD7CA]">
                       <strong>Follow-up Note:</strong>{" "}
                       {upd.follow_up_recommendations}
                     </p>

@@ -92,13 +92,13 @@ export function AdminBookingActions({
       </CardHeader>
       <CardContent className="space-y-5">
         {error && (
-          <div className="rounded-lg border border-[#f9ccdd] bg-[#fdedf3] p-3 text-sm text-[#0d0c22] flex items-center gap-2">
+          <div className="rounded-lg border border-[#E4BABA] bg-[#F9EAEA] p-3 text-sm text-[#173D32] flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{error}</span>
           </div>
         )}
         {feedback && (
-          <div className="rounded-lg border border-[#d8d6d5] bg-[#faf9fb] p-3 text-sm text-[#0d0c22] flex items-center gap-2">
+          <div className="rounded-lg border border-[#C9C1B2] bg-[#F5F1E8] p-3 text-sm text-[#173D32] flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 shrink-0" />
             <span>{feedback}</span>
           </div>
@@ -161,12 +161,12 @@ export function AdminBookingActions({
           )}
         </div>
 
-        <div className="border-t border-[#e7e7e9] pt-4 space-y-3">
+        <div className="border-t border-[#DDD7CA] pt-4 space-y-3">
           <FieldLabel htmlFor="assign-pro">
             Assign Admin-Approved Care Professional
           </FieldLabel>
           {approvedPros.length === 0 ? (
-            <p className="text-xs text-[#3a3546]">
+            <p className="text-xs text-[#102E26]">
               No approved care professionals available yet. Approve an applicant
               under Care Partners first.
             </p>
@@ -176,7 +176,7 @@ export function AdminBookingActions({
                 id="assign-pro"
                 value={selectedProId}
                 onChange={(e) => setSelectedProId(e.target.value)}
-                className="flex h-11 flex-1 rounded-lg border border-[#e7e7e9] bg-[#FFFFFF] px-3 text-sm text-[#0d0c22]"
+                className="flex h-11 flex-1 rounded-lg border border-[#DDD7CA] bg-[#FFFFFF] px-3 text-sm text-[#173D32]"
               >
                 {approvedPros.map((p) => (
                   <option key={p.id} value={p.id}>

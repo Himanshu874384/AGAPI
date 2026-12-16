@@ -18,10 +18,10 @@ export default async function AdminTeamPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="tracking-tight text-3xl font-semibold text-[#0d0c22]">
+        <h1 className="tracking-tight text-3xl font-semibold text-[#173D32]">
           Operations Team &amp; RBAC
         </h1>
-        <p className="text-sm text-[#524b63]">
+        <p className="text-sm text-[#565E59]">
           View active administrators and operations coordinators. Role grants are
           restricted to Super Admins.
         </p>
@@ -35,7 +35,7 @@ export default async function AdminTeamPage() {
         <CardHeader>
           <CardTitle className="text-2xl">Active Admin Roster</CardTitle>
         </CardHeader>
-        <CardContent className="divide-y divide-[#e7e7e9]">
+        <CardContent className="divide-y divide-[#DDD7CA]">
           {(team ?? []).map((member) => {
             const u = Array.isArray(member.users)
               ? member.users[0]
@@ -46,8 +46,8 @@ export default async function AdminTeamPage() {
                 className="py-3 flex items-center justify-between text-sm"
               >
                 <div>
-                  <p className="font-semibold text-[#0d0c22]">{u?.full_name}</p>
-                  <p className="text-xs text-[#524b63]">
+                  <p className="font-semibold text-[#173D32]">{u?.full_name}</p>
+                  <p className="text-xs text-[#565E59]">
                     {u?.email} · {member.department}
                   </p>
                 </div>
