@@ -31,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   return entries.map((entry) => ({
-    url: entry.path === "/" ? baseUrl : `${baseUrl}${entry.path}`,
+    url: entry.path === "/" ? `${baseUrl}/` : `${baseUrl}${entry.path}`,
     lastModified: now,
     changeFrequency: entry.changeFrequency,
     priority: entry.priority,
