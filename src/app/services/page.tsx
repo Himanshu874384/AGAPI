@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Info } from "lucide-react";
+import { ArrowRight, Info } from "lucide-react";
 import { KanpurPinChecker } from "@/components/public/KanpurPinChecker";
 import { ServicesCatalogClient } from "@/components/public/ServicesCatalogClient";
 import { Button } from "@/components/ui/button";
 import { SectionHeader } from "@/components/ui/section-header";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import {
   getLiveServiceAreas,
   getLiveServicesWithPricing,
@@ -12,11 +13,18 @@ import {
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Elder Care Services in Kanpur",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Home Care Services for Elderly in Kanpur",
   description:
-    "Explore Nursing at Home, Physiotherapy at Home, Pathology Sample Collection via authorized partner labs, Elderly Companionship, and Family Care in Kanpur.",
-};
+    "Explore verified Home Nursing, Physiotherapy at Home, Pathology Sample Collection via authorized partner labs, Elderly Companionship, and Family Care in Kanpur.",
+  path: "/services",
+  keywords: [
+    "Home Care Services for Elderly in Kanpur",
+    "Senior Citizen Care in Kanpur",
+    "Home Nursing Services in Kanpur",
+    "Physiotherapy at Home in Kanpur",
+  ],
+});
 
 export default async function ServicesOverviewPage({
   searchParams,
@@ -29,11 +37,21 @@ export default async function ServicesOverviewPage({
     getLiveServiceAreas(),
   ]);
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+  ]);
+
   return (
     <div className="bg-[#F5F1E8] py-12 sm:py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeader
+            as="h1"
             align="left"
             eyebrow="Services in Kanpur"
             title="Coordinated Home Elder Care"
@@ -58,13 +76,26 @@ export default async function ServicesOverviewPage({
               Not sure which service fits your parent&apos;s routine?
             </h2>
             <p className="text-[14px] text-[#DCE5DA]">
-              Share your requirements with our Kanpur team and we will help
-              structure the right care schedule.
+              Read our Kanpur Elder Care guide or share your requirements with
+              our coordination team to structure the right visit schedule.
             </p>
           </div>
-          <Button variant="accent" size="lg" asChild>
-            <Link href="/contact">Speak With Our Team</Link>
-          </Button>
+          <div className="flex flex-wrap gap-3">
+            <Button variant="accent" size="lg" asChild>
+              <Link href="/contact">Speak With Our Team</Link>
+            </Button>
+            <Button
+              variant="outline"
+              size="lg"
+              className="border-[#F5F1E8]/40 text-[#F5F1E8] hover:bg-[#173D32]"
+              asChild
+            >
+              <Link href="/elder-care-kanpur">
+                <span>Kanpur Care Guide</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
         </div>
       </div>
     </div>

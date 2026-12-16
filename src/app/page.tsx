@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Check, MapPin } from "lucide-react";
@@ -17,13 +18,35 @@ import { Card, CardContent } from "@/components/ui/card";
 import { SectionHeader } from "@/components/ui/section-header";
 import { BRAND } from "@/config/brand";
 import { GENERAL_FAQS } from "@/config/faqs";
-import { publicEnv } from "@/lib/env";
+import {
+  buildFaqJsonLd,
+  buildLocalBusinessJsonLd,
+  buildOrganizationJsonLd,
+  buildPageMetadata,
+  buildWebSiteJsonLd,
+} from "@/lib/seo";
 import {
   getLiveServiceAreas,
   getLiveServicesWithPricing,
 } from "@/lib/data/services";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Trusted Elder Care Services in Kanpur",
+  absoluteTitle: "AGAPI | Trusted Elder Care Services in Kanpur",
+  description:
+    "Looking for trusted elder care services in Kanpur? AGAPI offers home nursing, physiotherapy at home, partner pathology sample collection, and compassionate elderly companionship.",
+  path: "/",
+  keywords: [
+    "Elder Care Services in Kanpur",
+    "Elderly Care Services in Kanpur",
+    "Senior Citizen Care in Kanpur",
+    "Home Care Services for Elderly in Kanpur",
+    "Nursing Services at Home in Kanpur",
+    "Physiotherapy at Home in Kanpur",
+  ],
+});
 
 const TRUST_PILLARS = [
   {
@@ -49,6 +72,33 @@ const TRUST_PILLARS = [
     title: "Family Care Updates",
     description:
       "Timestamped check-in/check-out records and visit observations shared directly in your dashboard.",
+  },
+] as const;
+
+const CARE_GUIDE_LINKS = [
+  {
+    heading: "Home Nursing for Senior Citizens",
+    href: "/services/nursing-at-home",
+    summary:
+      "Post-hospitalization nursing care, vital signs tracking, wound dressing, and prescribed medication support in Kanpur homes.",
+  },
+  {
+    heading: "Physiotherapy at Home in Kanpur",
+    href: "/services/physiotherapy-at-home",
+    summary:
+      "Guided mobility sessions, joint stiffness relief, balance training, and post-surgical rehabilitation inside familiar surroundings.",
+  },
+  {
+    heading: "Pathology Sample Collection at Home",
+    href: "/services/pathology-sample-collection",
+    summary:
+      "Doorstep sample collection coordinated strictly through authorized partner diagnostic laboratories with digital report delivery.",
+  },
+  {
+    heading: "Compassionate Companionship for Elderly Parents",
+    href: "/services/elderly-companionship",
+    summary:
+      "Warm non-clinical company—conversations, walks, reading, recreational activities, and help staying connected with family.",
   },
 ] as const;
 
@@ -91,50 +141,49 @@ export default async function HomePage() {
     getLiveServiceAreas(),
   ]);
 
-  const organizationJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: BRAND.name,
-    url: publicEnv.siteUrl,
-    description: BRAND.heroSupporting,
-    areaServed: {
-      "@type": "City",
-      name: "Kanpur",
-      containedInPlace: { "@type": "State", name: "Uttar Pradesh" },
-    },
-    slogan: BRAND.tagline,
-  };
+  const jsonLdScripts = [
+    buildOrganizationJsonLd(),
+    buildLocalBusinessJsonLd(),
+    buildWebSiteJsonLd(),
+    buildFaqJsonLd(GENERAL_FAQS),
+  ];
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-      />
+      {jsonLdScripts.map((schema, idx) => (
+        <script
+          key={idx}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      ))}
 
-      {/* 1. HERO SECTION (Warm Ivory #F5F1E8 + Authentic Home Photography) */}
+      {/* 1. HERO SECTION */}
       <section className="bg-[#F5F1E8] border-b border-[#DDD7CA]">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6 space-y-5">
               <div className="flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#7A6336]">
                 <span className="h-px w-6 bg-[#B69A65]" aria-hidden="true" />
-                <span>Kanpur, India · Home Elder Care</span>
+                <span>Kanpur, Uttar Pradesh · {BRAND.tagline}</span>
               </div>
 
               <h1 className="font-heading text-[34px] sm:text-[42px] lg:text-[46px] font-semibold leading-[1.15] text-[#173D32]">
-                {BRAND.heroHeadline}
+                Trusted Elder Care Services in Kanpur
               </h1>
 
               <p className="text-[16px] text-[#565E59] leading-[1.65] max-w-xl">
+                <strong className="font-medium text-[#282D2A]">
+                  {BRAND.heroHeadline}
+                </strong>{" "}
                 {BRAND.heroSupporting}
               </p>
 
               <ul className="space-y-2.5 pt-1 text-[14px] text-[#282D2A]">
                 {[
-                  "Admin-verified nurses, physiotherapists, lab partners & companions",
-                  "Structured family updates & check-in accountability",
-                  "Coordinated inside your parent's Kanpur home (no doctor consults)",
+                  "Admin-verified home nurses, physiotherapists, lab partners & companions",
+                  "Structured family updates & timestamped visit accountability",
+                  "Coordinated in Kanpur homes (AGAPI does not offer doctor consults)",
                 ].map((point) => (
                   <li key={point} className="flex items-start gap-2.5">
                     <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded bg-[#DCE5DA] text-[#173D32]">
@@ -153,7 +202,7 @@ export default async function HomePage() {
                   </Link>
                 </Button>
                 <Button variant="outline" size="lg" asChild>
-                  <Link href="/how-it-works">How AGAPI Works</Link>
+                  <Link href="/elder-care-kanpur">Explore Care in Kanpur</Link>
                 </Button>
               </div>
             </div>
@@ -162,7 +211,7 @@ export default async function HomePage() {
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-[#DDD7CA] bg-[#DCE5DA]/40 agapi-card-shadow">
                 <Image
                   src="/images/hero-family-care.jpg"
-                  alt="Elderly Indian couple smiling warmly in their sunlit home living room with an attentive caregiver"
+                  alt="Elderly Indian couple smiling warmly in their Kanpur home living room with an attentive caregiver"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 600px"
@@ -180,7 +229,7 @@ export default async function HomePage() {
                   href="/services"
                   className="font-medium text-[#173D32] hover:underline"
                 >
-                  Explore services →
+                  Explore all services →
                 </Link>
               </div>
             </div>
@@ -188,9 +237,20 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 2. TRUST PILLARS (Pure White #FFFFFF) */}
+      {/* 2. TRUST PILLARS */}
       <section className="bg-[#FFFFFF] border-b border-[#DDD7CA] py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <h2 className="font-heading text-[22px] sm:text-[26px] font-semibold text-[#173D32]">
+              Why Families Across Kanpur Trust AGAPI
+            </h2>
+            <Link
+              href="/about"
+              className="text-[13px] font-medium text-[#173D32] hover:underline"
+            >
+              Read our mission →
+            </Link>
+          </div>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {TRUST_PILLARS.map((pillar) => {
               const Icon = pillar.icon;
@@ -203,9 +263,9 @@ export default async function HomePage() {
                     <Icon className="h-5 w-5" />
                   </div>
                   <div className="space-y-1">
-                    <h2 className="font-heading text-[15px] font-semibold text-[#173D32]">
+                    <h3 className="font-heading text-[15px] font-semibold text-[#173D32]">
                       {pillar.title}
-                    </h2>
+                    </h3>
                     <p className="text-[13px] text-[#565E59] leading-[1.55]">
                       {pillar.description}
                     </p>
@@ -217,15 +277,15 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 3. CORE SERVICES & FAMILY CARE CARDS (Warm Ivory #F5F1E8) */}
+      {/* 3. CORE SERVICES & FAMILY CARE CARDS */}
       <section className="bg-[#F5F1E8] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeader
               align="left"
-              eyebrow="Our Services"
-              title="Dependable Home Care Across Five Core Pillars"
-              description="Clear service boundaries, realistic pricing, and respectful care inside your parent's Kanpur home."
+              eyebrow="Our Services in Kanpur"
+              title="Premium Elder Care Services"
+              description="Clear clinical boundaries, upfront Kanpur INR pricing, and dependable senior citizen care inside your parent's home."
             />
             <Button variant="outline" size="md" asChild>
               <Link href="/services">View All Services</Link>
@@ -256,18 +316,37 @@ export default async function HomePage() {
                   <Link href="/contact">Speak With Our Team</Link>
                 </Button>
                 <Button variant="secondary" size="md" asChild>
-                  <Link href="/book">Request Care</Link>
+                  <Link href="/elder-care-kanpur">Kanpur Care Guide</Link>
                 </Button>
               </div>
             </div>
           </div>
+
+          {/* Dedicated Semantic H2 Summaries for Crawlers & Skimming Families */}
+          <div className="grid grid-cols-1 gap-5 pt-4 md:grid-cols-2">
+            {CARE_GUIDE_LINKS.map((item) => (
+              <div
+                key={item.href}
+                className="rounded-lg border border-[#DDD7CA] bg-[#FFFFFF] p-6 space-y-2"
+              >
+                <h2 className="font-heading text-[18px] font-semibold text-[#173D32]">
+                  <Link href={item.href} className="hover:underline">
+                    {item.heading}
+                  </Link>
+                </h2>
+                <p className="text-[14px] text-[#565E59] leading-[1.6]">
+                  {item.summary}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 4. INTERACTIVE FEATURE & PROCESS SHOWCASE (Dark Evergreen #102E26) */}
+      {/* 4. INTERACTIVE FEATURE & PROCESS SHOWCASE */}
       <PlatformHighlightsSlider />
 
-      {/* 5. HOW AGAPI WORKS (Soft Sage #DCE5DA/55) */}
+      {/* 5. HOW AGAPI WORKS */}
       <section className="bg-[#DCE5DA]/55 border-y border-[#C6D3C3] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
           <SectionHeader
@@ -296,7 +375,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 6. KANPUR PIN CHECKER (Warm Ivory #F5F1E8) */}
+      {/* 6. KANPUR PIN CHECKER */}
       <section className="bg-[#F5F1E8] py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <KanpurPinChecker areas={liveAreas} />
@@ -306,12 +385,12 @@ export default async function HomePage() {
       {/* 7. DEV-ONLY TESTIMONIALS (Strictly hidden in production) */}
       <SampleTestimonialsSection />
 
-      {/* 8. FAQS (Pure White #FFFFFF) */}
+      {/* 8. FAQS */}
       <section className="bg-[#FFFFFF] border-t border-[#DDD7CA] py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
           <SectionHeader
             eyebrow="Common Questions"
-            title="Clarity Before You Book"
+            title="Frequently Asked Questions About Elder Care in Kanpur"
             description="Straightforward answers about service scope, Kanpur coordination, and care partner verification."
           />
 
@@ -325,7 +404,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 9. CLOSING CTA BAND (Warm Ivory #F5F1E8) */}
+      {/* 9. CLOSING CTA BAND */}
       <section className="bg-[#F5F1E8] border-t border-[#DDD7CA] py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center space-y-5">
           <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#7A6336]">

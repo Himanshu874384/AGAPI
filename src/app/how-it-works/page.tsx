@@ -11,12 +11,14 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { SectionHeader } from "@/components/ui/section-header";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "How AGAPI Works",
+export const metadata: Metadata = buildPageMetadata({
+  title: "How AGAPI Coordinates Home Elder Care in Kanpur",
   description:
     "Learn how families book elder-care services in Kanpur, how AGAPI verifies and assigns care professionals, and how family care updates keep you informed.",
-};
+  path: "/how-it-works",
+});
 
 const STEPS = [
   {
@@ -57,10 +59,20 @@ const STEPS = [
 ] as const;
 
 export default function HowItWorksPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "How It Works", path: "/how-it-works" },
+  ]);
+
   return (
     <div className="bg-[#F5F1E8] py-14 sm:py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-10">
         <SectionHeader
+          as="h1"
           eyebrow="Transparent Coordination"
           title="How AGAPI Works for Your Family"
           description="Every step is built around clarity, human oversight, and dependable communication with your family."

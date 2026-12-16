@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { requireAdminSession } from "@/lib/auth/session";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Operations Command Center",
+  robots: { index: false, follow: false },
+};
 
 export default async function AdminLayout({
   children,

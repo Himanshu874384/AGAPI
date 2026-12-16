@@ -22,6 +22,7 @@ export function ServiceCard({ service }: { service: ServiceDefinition }) {
             src={service.imagePath}
             alt={service.imageAlt}
             fill
+            loading="lazy"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
           />
@@ -86,6 +87,7 @@ export function FamilyCareCard() {
             src="/images/hero-family-care.jpg"
             alt="Elderly Indian couple smiling with family caregiver in a sunlit home living room"
             fill
+            loading="lazy"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
           />

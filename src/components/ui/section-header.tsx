@@ -6,6 +6,7 @@ interface SectionHeaderProps {
   description?: string;
   align?: "left" | "center";
   light?: boolean;
+  as?: "h1" | "h2";
   className?: string;
 }
 
@@ -15,8 +16,10 @@ export function SectionHeader({
   description,
   align = "center",
   light = false,
+  as = "h2",
   className,
 }: SectionHeaderProps) {
+  const Heading = as;
   return (
     <div
       className={cn(
@@ -37,14 +40,16 @@ export function SectionHeader({
           <span>{eyebrow}</span>
         </div>
       )}
-      <h2
+      <Heading
         className={cn(
-          "font-heading text-[28px] sm:text-[34px] font-semibold leading-[1.2] tracking-tight",
+          as === "h1"
+            ? "font-heading text-[32px] sm:text-[40px] font-semibold leading-[1.15] tracking-tight"
+            : "font-heading text-[28px] sm:text-[34px] font-semibold leading-[1.2] tracking-tight",
           light ? "text-[#FFFFFF]" : "text-[#173D32]"
         )}
       >
         {title}
-      </h2>
+      </Heading>
       {description && (
         <p
           className={cn(

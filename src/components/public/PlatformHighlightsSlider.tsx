@@ -200,6 +200,7 @@ export function PlatformHighlightsSlider() {
                   src={slide.image}
                   alt={slide.imageAlt}
                   fill
+                  loading="lazy"
                   sizes="(max-width: 1024px) 100vw, 560px"
                   className="object-cover"
                 />

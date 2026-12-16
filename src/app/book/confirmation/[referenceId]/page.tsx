@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckCircle2, ArrowRight, ClipboardList } from "lucide-react";
@@ -9,6 +10,11 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { formatINR } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Booking Confirmation",
+  robots: { index: false, follow: false },
+};
 
 export default async function BookingConfirmationPage({
   params,

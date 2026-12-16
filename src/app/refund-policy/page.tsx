@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
 import { SectionHeader } from "@/components/ui/section-header";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Refund & Cancellation Policy",
   description: "Cancellation windows, rescheduling, and refund tracking on AGAPI.",
-};
+  path: "/refund-policy",
+});
 
 export default function RefundPolicyPage() {
   return (
     <div className="bg-[#F5F1E8] py-14 sm:py-16">
       <article className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 space-y-8">
         <SectionHeader
+          as="h1"
           align="left"
           eyebrow="Fair & Clear Policies"
           title="Refund & Cancellation Policy"

@@ -3,14 +3,17 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { BookingWizard } from "@/components/booking/BookingWizard";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getSessionContext } from "@/lib/auth/session";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Book a Service",
   description:
     "Request home nursing, physiotherapy, partner pathology sample collection, or elderly companionship in Kanpur.",
-};
+  path: "/book",
+  noIndex: true,
+});
 
 export default async function BookServicePage({
   searchParams,
@@ -87,6 +90,7 @@ export default async function BookServicePage({
     <div className="bg-[#F5F1E8] py-12 sm:py-16">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-10">
         <SectionHeader
+          as="h1"
           eyebrow="Kanpur Care Coordination"
           title="Request a Care Service"
           description="Share your parent's requirements and preferred schedule. Our Kanpur team confirms every booking manually before assigning a verified care professional."

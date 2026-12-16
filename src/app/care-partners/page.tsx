@@ -5,12 +5,14 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SectionHeader } from "@/components/ui/section-header";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Become a Care Partner",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Become a Care Partner in Kanpur",
   description:
     "Apply to join AGAPI in Kanpur as a nurse, physiotherapist, pathology collection partner, or elderly care companion.",
-};
+  path: "/care-partners",
+});
 
 const ROLES = [
   {
@@ -36,12 +38,22 @@ const ROLES = [
 ] as const;
 
 export default function CarePartnersPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Become a Care Partner", path: "/care-partners" },
+  ]);
+
   return (
     <div className="bg-[#F5F1E8] py-14 sm:py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="text-center space-y-5">
           <Badge variant="gold">Kanpur Care Network</Badge>
           <SectionHeader
+            as="h1"
             title="Partner With AGAPI to Deliver Dignified Elder Care"
             description="We welcome compassionate, qualified nurses, physiotherapists, authorized diagnostic partners, and care companions serving Kanpur families."
           />

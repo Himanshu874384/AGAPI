@@ -2,8 +2,23 @@
  * Centralized public environment helpers.
  * Never invent contact phone numbers, WhatsApp numbers, or production testimonials.
  */
+const RAW_SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://www.agapicare.in";
+
+/**
+ * Normalize apex https://agapicare.in -> https://www.agapicare.in so canonicals,
+ * Open Graph URLs, robots.txt, and sitemap.xml match the preferred www domain.
+ */
+function normalizeSiteUrl(url: string): string {
+  const cleaned = url.replace(/\/+$/, "");
+  if (cleaned === "https://agapicare.in" || cleaned === "http://agapicare.in") {
+    return "https://www.agapicare.in";
+  }
+  return cleaned;
+}
+
 export const publicEnv = {
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://agapicare.in",
+  siteUrl: normalizeSiteUrl(RAW_SITE_URL),
   isDevSampleEnabled:
     process.env.NODE_ENV !== "production" &&
     process.env.NEXT_PUBLIC_ENABLE_DEV_SAMPLE_CONTENT === "true",

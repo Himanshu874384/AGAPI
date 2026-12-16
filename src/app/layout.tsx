@@ -10,23 +10,42 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloatButton } from "@/components/public/WhatsAppFloatButton";
 import { BRAND } from "@/config/brand";
-import { publicEnv } from "@/lib/env";
+
+import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(publicEnv.siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: `${BRAND.name} — ${BRAND.tagline} | Elder Care in Kanpur`,
+    default: `${BRAND.name} | Trusted Elder Care Services in Kanpur`,
     template: `%s | ${BRAND.name}`,
   },
   description:
-    "Reliable, compassionate and professionally managed elder-care services in Kanpur, Uttar Pradesh — home nursing, physiotherapy, partner lab sample collection, and elderly companionship.",
+    "Looking for trusted elder care services in Kanpur? AGAPI coordinates home nursing, physiotherapy at home, partner pathology sample collection, and elderly companionship.",
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: publicEnv.siteUrl,
+    url: SITE_URL,
     siteName: BRAND.name,
     title: `${BRAND.name} — ${BRAND.tagline}`,
     description: BRAND.heroSupporting,
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 1200,
+        height: 900,
+        alt: "AGAPI Elder Care Services in Kanpur",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${BRAND.name} — ${BRAND.tagline}`,
+    description: BRAND.heroSupporting,
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

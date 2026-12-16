@@ -6,12 +6,21 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SectionHeader } from "@/components/ui/section-header";
 import { BRAND } from "@/config/brand";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Family Care Coordination",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Care Services for Elderly Parents in Kanpur",
   description:
-    "Manage separate care profiles, emergency contacts, Kanpur bookings, and post-visit family updates for both parents from anywhere.",
-};
+    "Manage separate care profiles, emergency contacts, Kanpur bookings, and post-visit family updates for both parents from anywhere in India or abroad.",
+  path: "/family-care",
+  image: "/images/service-companionship.jpg",
+  imageAlt: "Elderly Indian mother sharing tea and conversation on a sunlit verandah",
+  keywords: [
+    "Care Services for Elderly Parents",
+    "Elder Care Services in Kanpur",
+    "Remote Elder Care Kanpur",
+  ],
+});
 
 const FAMILY_PILLARS = [
   {
@@ -35,8 +44,17 @@ const FAMILY_PILLARS = [
 ] as const;
 
 export default function FamilyCarePage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Family Care", path: "/family-care" },
+  ]);
+
   return (
     <div className="bg-[#F5F1E8]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* Hero */}
       <section className="border-b border-[#DDD7CA] py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">

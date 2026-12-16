@@ -7,22 +7,33 @@ import { KanpurPinChecker } from "@/components/public/KanpurPinChecker";
 import { BRAND } from "@/config/brand";
 import { getLiveServiceAreas } from "@/lib/data/services";
 import { publicEnv } from "@/lib/env";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Contact & Customer Support",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Contact & Customer Support — Kanpur",
   description:
     "Reach the AGAPI elder-care coordination team in Kanpur for booking questions, cancellations, or family support.",
-};
+  path: "/contact",
+});
 
 export default async function ContactPage() {
   const liveAreas = await getLiveServiceAreas();
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Contact", path: "/contact" },
+  ]);
 
   return (
     <div className="bg-[#F5F1E8] py-14 sm:py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
         <SectionHeader
+          as="h1"
           eyebrow="Customer Support"
           title="We Are Here to Help Your Family"
           description="Have a question about services for your parents in Kanpur, an upcoming booking, or care coordination? Send us a message."

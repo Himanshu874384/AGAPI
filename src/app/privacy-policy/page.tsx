@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
 import { SectionHeader } from "@/components/ui/section-header";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
   description:
     "How AGAPI collects, protects, and minimizes personal and elder-care data.",
-};
+  path: "/privacy-policy",
+});
 
 export default function PrivacyPolicyPage() {
   return (
     <div className="bg-[#F5F1E8] py-14 sm:py-16">
       <article className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 space-y-8">
         <SectionHeader
+          as="h1"
           align="left"
           eyebrow="Trust & Data Protection"
           title="Privacy Policy"

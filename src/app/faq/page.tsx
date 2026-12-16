@@ -5,14 +5,20 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { FaqAccordion } from "@/components/public/FaqAccordion";
 import { GENERAL_FAQS } from "@/config/faqs";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildPageMetadata,
+} from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Frequently Asked Questions",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Frequently Asked Questions — Elder Care in Kanpur",
   description:
     "Answers to common questions about AGAPI's elder-care services in Kanpur, booking confirmation, care partner vetting, and remote family updates.",
-};
+  path: "/faq",
+});
 
 export default async function FaqPage() {
   let faqItems: { question: string; answer: string }[] = GENERAL_FAQS;
@@ -30,10 +36,26 @@ export default async function FaqPage() {
     // Fall back gracefully
   }
 
+  const jsonLdScripts = [
+    buildBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "FAQs", path: "/faq" },
+    ]),
+    buildFaqJsonLd(faqItems),
+  ];
+
   return (
     <div className="bg-[#F5F1E8] py-14 sm:py-16">
+      {jsonLdScripts.map((schema, idx) => (
+        <script
+          key={idx}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      ))}
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-10">
         <SectionHeader
+          as="h1"
           eyebrow="Help & Clarity"
           title="Frequently Asked Questions"
           description="Everything families ask before booking care for their parents in Kanpur."

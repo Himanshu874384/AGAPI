@@ -23,6 +23,7 @@ export const FOOTER_LINKS = {
     { label: "Elderly Companionship", href: "/services/elderly-companionship" },
   ],
   families: [
+    { label: "Elder Care in Kanpur", href: "/elder-care-kanpur" },
     { label: "Family Care Overview", href: "/family-care" },
     { label: "How It Works", href: "/how-it-works" },
     { label: "Book a Service", href: "/book" },

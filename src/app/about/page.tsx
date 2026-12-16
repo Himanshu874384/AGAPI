@@ -11,12 +11,19 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { SectionHeader } from "@/components/ui/section-header";
 import { BRAND } from "@/config/brand";
+import {
+  buildBreadcrumbJsonLd,
+  buildOrganizationJsonLd,
+  buildPageMetadata,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About AGAPI",
+export const metadata: Metadata = buildPageMetadata({
+  title: "About AGAPI — Elder Care Mission in Kanpur",
   description:
     "AGAPI was created with a simple belief: the people who cared for us throughout our lives deserve dependable care when they need it most.",
-};
+  path: "/about",
+  keywords: ["About AGAPI", "Elder Care Services in Kanpur"],
+});
 
 const COMMITMENTS = [
   {
@@ -37,8 +44,23 @@ const COMMITMENTS = [
 ] as const;
 
 export default function AboutPage() {
+  const jsonLdScripts = [
+    buildBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "About Us", path: "/about" },
+    ]),
+    buildOrganizationJsonLd(),
+  ];
+
   return (
     <div className="bg-[#F5F1E8]">
+      {jsonLdScripts.map((schema, idx) => (
+        <script
+          key={idx}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      ))}
       {/* Story Intro */}
       <section className="border-b border-[#DDD7CA] py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">

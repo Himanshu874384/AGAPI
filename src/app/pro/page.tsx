@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Briefcase, Clock, ShieldAlert } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -8,6 +9,11 @@ import { requireProfessionalSession } from "@/lib/auth/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Care Professional Portal",
+  robots: { index: false, follow: false },
+};
 
 export default async function ProDashboardOverviewPage() {
   const session = await requireProfessionalSession();
