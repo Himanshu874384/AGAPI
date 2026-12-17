@@ -12,9 +12,10 @@ import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Contact & Customer Support — Kanpur",
+  title: "Contact AGAPI Elder Care in Kanpur — Call or WhatsApp",
+  absoluteTitle: "Contact AGAPI Elder Care in Kanpur | +91 87438 42271",
   description:
-    "Reach the AGAPI elder-care coordination team in Kanpur for booking questions, cancellations, or family support.",
+    "Contact AGAPI's Kanpur elder-care coordination team by phone (+91 87438 42271), WhatsApp, or online inquiry for home nursing and senior support.",
   path: "/contact",
 });
 
@@ -59,10 +60,10 @@ export default async function ContactPage() {
                   <MapPin className="h-4 w-4 mt-1 text-[#173D32] shrink-0" />
                   <div>
                     <p className="font-semibold text-[#282D2A]">
-                      Initial Launch Region
+                      Business &amp; Service Area
                     </p>
                     <p>
-                      {BRAND.launchCity}, {BRAND.launchState},{" "}
+                      Agapi — {BRAND.launchCity}, {BRAND.launchState},{" "}
                       {BRAND.launchCountry}
                     </p>
                   </div>
@@ -91,7 +92,7 @@ export default async function ContactPage() {
                         Phone Support
                       </p>
                       <a
-                        href={`tel:${publicEnv.supportPhone}`}
+                        href={`tel:${publicEnv.supportPhone.replace(/[^\d+]/g, "")}`}
                         className="text-[#173D32] underline underline-offset-4 tabular-nums hover:text-[#102E26]"
                       >
                         {publicEnv.supportPhone}

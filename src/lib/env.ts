@@ -30,8 +30,8 @@ export const publicEnv = {
   isDevSampleEnabled:
     process.env.NODE_ENV !== "production" &&
     process.env.NEXT_PUBLIC_ENABLE_DEV_SAMPLE_CONTENT === "true",
-  supportPhone: process.env.NEXT_PUBLIC_SUPPORT_PHONE?.trim() || null,
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || null,
+  supportPhone: process.env.NEXT_PUBLIC_SUPPORT_PHONE?.trim() || "+91 87438 42271",
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || "918743842271",
   supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || null,
   isPaymentTestMode:
     process.env.NEXT_PUBLIC_PAYMENT_TEST_MODE !== "false" ||

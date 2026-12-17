@@ -31,24 +31,26 @@ interface ServiceDetailPageProps {
 
 const SERVICE_SEO_META: Record<
   string,
-  { title: string; h1: string; description: string; keywords: string[] }
+  { absoluteTitle: string; title: string; h1: string; description: string; keywords: string[] }
 > = {
   "nursing-at-home": {
+    absoluteTitle: "Home Nursing Services in Kanpur for Seniors | AGAPI",
     title: "Home Nursing Services in Kanpur",
-    h1: "Nursing Services at Home in Kanpur",
+    h1: "Home Nursing Services in Kanpur",
     description:
-      "Book verified home nursing services in Kanpur with AGAPI. Post-hospitalization nursing care, vitals monitoring, wound dressing, and prescribed medication support.",
+      "Book verified home nursing services in Kanpur with AGAPI. Skilled post-hospital care, vital checks, wound dressing, and prescribed medication support.",
     keywords: [
-      "Nursing Services at Home in Kanpur",
       "Home Nursing Services in Kanpur",
+      "Nursing Services at Home in Kanpur",
       "Elderly Caretaker in Kanpur",
     ],
   },
   "physiotherapy-at-home": {
+    absoluteTitle: "Physiotherapy at Home in Kanpur for Seniors | AGAPI",
     title: "Physiotherapy at Home in Kanpur",
-    h1: "Physiotherapy at Home in Kanpur for Seniors",
+    h1: "Physiotherapy at Home in Kanpur",
     description:
-      "Book qualified physiotherapy at home in Kanpur for senior citizens. Mobility improvement, joint stiffness care, balance training, and post-surgical rehabilitation.",
+      "Schedule physiotherapy at home in Kanpur for senior citizens. Personalized mobility training, joint pain relief, balance support, and post-surgery rehab.",
     keywords: [
       "Physiotherapy at Home in Kanpur",
       "Senior Citizen Physiotherapy Kanpur",
@@ -56,10 +58,11 @@ const SERVICE_SEO_META: Record<
     ],
   },
   "pathology-sample-collection": {
+    absoluteTitle: "Pathology Sample Collection at Home in Kanpur | AGAPI",
     title: "Pathology Sample Collection at Home in Kanpur",
     h1: "Pathology Sample Collection at Home in Kanpur",
     description:
-      "Schedule hygienic doorstep pathology sample collection in Kanpur through AGAPI's authorized partner diagnostic laboratories, with digital family report delivery.",
+      "Hygienic pathology sample collection at home in Kanpur via authorized partner labs. Convenient doorstep blood tests and timely digital senior reports.",
     keywords: [
       "Pathology Sample Collection at Home in Kanpur",
       "Home Blood Sample Collection Kanpur",
@@ -67,14 +70,15 @@ const SERVICE_SEO_META: Record<
     ],
   },
   "elderly-companionship": {
-    title: "Elderly Companionship Services in Kanpur",
-    h1: "Elderly Companionship & Non-Clinical Support in Kanpur",
+    absoluteTitle: "Elderly Caretaker & Companionship in Kanpur | AGAPI",
+    title: "Elderly Caretaker & Companionship in Kanpur",
+    h1: "Elderly Caretaker & Companionship in Kanpur",
     description:
-      "Compassionate elderly companionship services in Kanpur for senior citizens living alone—friendly conversation, accompanied walks, reading, and video-call help.",
+      "Trusted elderly caretaker and companionship services in Kanpur. Compassionate daily company, walks, conversation, reading, and non-clinical home help.",
     keywords: [
+      "Elderly Caretaker in Kanpur",
       "Companionship Services for Senior Citizens",
       "Elderly Companionship in Kanpur",
-      "Care Services for Elderly Parents",
     ],
   },
 };
@@ -89,6 +93,7 @@ export async function generateMetadata({
   const seo = SERVICE_SEO_META[slug];
   return buildPageMetadata({
     title: seo?.title ?? `${service.name} in Kanpur`,
+    absoluteTitle: seo?.absoluteTitle,
     description:
       seo?.description ??
       `${service.shortDescription} Coordinated in Kanpur, Uttar Pradesh by AGAPI.`,

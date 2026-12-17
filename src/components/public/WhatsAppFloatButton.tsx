@@ -13,9 +13,7 @@ export function WhatsAppFloatButton() {
   const digits = publicEnv.whatsappNumber.replace(/\D/g, "");
   if (!digits) return null;
 
-  const href = `https://wa.me/${digits}?text=${encodeURIComponent(
-    "Hello AGAPI Care Team, I would like assistance with elder-care services in Kanpur."
-  )}`;
+  const href = `https://wa.me/${digits}`;
 
   return (
     <a

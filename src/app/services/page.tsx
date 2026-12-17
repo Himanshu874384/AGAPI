@@ -14,9 +14,10 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Home Care Services for Elderly in Kanpur",
+  title: "Home Elder Care Services in Kanpur",
+  absoluteTitle: "Senior Home Care Services in Kanpur | AGAPI Catalog",
   description:
-    "Explore verified Home Nursing, Physiotherapy at Home, Pathology Sample Collection via authorized partner labs, Elderly Companionship, and Family Care in Kanpur.",
+    "Explore verified elder care services in Kanpur: home nursing, physiotherapy, authorized lab sample collection, elderly companionship, and family support.",
   path: "/services",
   keywords: [
     "Home Care Services for Elderly in Kanpur",
@@ -54,7 +55,7 @@ export default async function ServicesOverviewPage({
             as="h1"
             align="left"
             eyebrow="Services in Kanpur"
-            title="Coordinated Home Elder Care"
+            title="Home Elder Care Services in Kanpur"
             description="Every AGAPI service is clearly scoped, delivered by admin-verified care partners, and documented with family updates."
           />
 

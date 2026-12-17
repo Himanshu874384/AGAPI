@@ -26,8 +26,7 @@ export function Footer() {
             <div className="flex items-start gap-2 text-[12px] text-[#DCE5DA]/85 pt-1">
               <MapPin className="h-4 w-4 text-[#B69A65] shrink-0 mt-0.5" />
               <span className="tabular-nums">
-                Serving Kanpur, Uttar Pradesh ({sampleLocalities}, and nearby
-                areas).
+                Agapi · Service Area: Kanpur, Uttar Pradesh, India ({sampleLocalities}, and nearby areas).
               </span>
             </div>
           </div>
@@ -100,7 +99,7 @@ export function Footer() {
               )}
               {publicEnv.supportPhone && (
                 <a
-                  href={`tel:${publicEnv.supportPhone}`}
+                  href={`tel:${publicEnv.supportPhone.replace(/[^\d+]/g, "")}`}
                   className="flex items-center gap-2 hover:text-[#FFFFFF] transition-colors tabular-nums"
                 >
                   <Phone className="h-4 w-4 text-[#B69A65]" />

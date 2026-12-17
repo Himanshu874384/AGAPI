@@ -25,10 +25,10 @@ import { publicEnv } from "@/lib/env";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Elder Care Services in Kanpur",
-  absoluteTitle: "Elder Care Services in Kanpur | AGAPI — Home Nursing & Senior Care",
+  title: "Elder Care in Kanpur — Nursing & Senior Care | AGAPI",
+  absoluteTitle: "Elder Care in Kanpur — Nursing & Senior Care | AGAPI",
   description:
-    "Dependable elder care services in Kanpur for senior citizens and families living near or far. Book verified nursing at home, physiotherapy, lab collection, and companionship.",
+    "Dependable elder care services in Kanpur for parents and families living afar. Home nursing, physiotherapy, partner lab tests, and senior companionship.",
   path: "/elder-care-kanpur",
   keywords: [
     "Elder Care Services in Kanpur",
@@ -296,10 +296,23 @@ export default async function ElderCareKanpurPage() {
                 <p className="tabular-nums">
                   Phone:{" "}
                   <a
-                    href={`tel:${publicEnv.supportPhone}`}
+                    href={`tel:${publicEnv.supportPhone.replace(/[^\d+]/g, "")}`}
                     className="text-[#FFFFFF] underline"
                   >
                     {publicEnv.supportPhone}
+                  </a>
+                </p>
+              )}
+              {publicEnv.whatsappNumber && (
+                <p>
+                  WhatsApp:{" "}
+                  <a
+                    href={`https://wa.me/${publicEnv.whatsappNumber.replace(/\D/g, "")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#FFFFFF] underline"
+                  >
+                    Chat on WhatsApp (+91 87438 42271)
                   </a>
                 </p>
               )}

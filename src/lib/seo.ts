@@ -89,6 +89,7 @@ export function buildPageMetadata({
 }
 
 export function buildOrganizationJsonLd() {
+  const telephone = `+${publicEnv.supportPhone.replace(/\D/g, "").replace(/^91/, "91-")}`;
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -97,6 +98,7 @@ export function buildOrganizationJsonLd() {
     logo: `${SITE_URL}/images/agapi-logo.png`,
     slogan: BRAND.tagline,
     description: BRAND.heroSupporting,
+    telephone,
     areaServed: {
       "@type": "City",
       name: BRAND.launchCity,
@@ -110,22 +112,23 @@ export function buildOrganizationJsonLd() {
       },
     },
     ...(publicEnv.supportEmail ? { email: publicEnv.supportEmail } : {}),
-    ...(publicEnv.supportPhone ? { telephone: publicEnv.supportPhone } : {}),
   };
 }
 
 export function buildLocalBusinessJsonLd() {
+  const telephone = `+${publicEnv.supportPhone.replace(/\D/g, "").replace(/^91/, "91-")}`;
   return {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    name: BRAND.name,
+    name: "Agapi",
     url: `${SITE_URL}/`,
     image: `${SITE_URL}/images/hero-family-care.jpg`,
     logo: `${SITE_URL}/images/agapi-logo.png`,
     slogan: BRAND.tagline,
     description:
-      "Coordinated home elder-care platform in Kanpur offering Nursing at Home, Physiotherapy at Home, partner lab Pathology Sample Collection, and Elderly Companionship.",
+      "Coordinated home elder-care platform in Kanpur, Uttar Pradesh offering Nursing at Home, Physiotherapy at Home, partner lab Pathology Sample Collection, and Elderly Companionship.",
     priceRange: "₹₹",
+    telephone,
     address: {
       "@type": "PostalAddress",
       addressLocality: BRAND.launchCity,
@@ -134,14 +137,11 @@ export function buildLocalBusinessJsonLd() {
     },
     areaServed: {
       "@type": "City",
-      name: BRAND.launchCity,
-      containedInPlace: {
-        "@type": "State",
-        name: BRAND.launchState,
-      },
+      name: "Kanpur",
+      addressRegion: "UP",
+      addressCountry: "IN",
     },
     ...(publicEnv.supportEmail ? { email: publicEnv.supportEmail } : {}),
-    ...(publicEnv.supportPhone ? { telephone: publicEnv.supportPhone } : {}),
   };
 }
 

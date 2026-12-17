@@ -33,10 +33,10 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Trusted Elder Care Services in Kanpur",
-  absoluteTitle: "AGAPI | Trusted Elder Care Services in Kanpur",
+  title: "Elder Care Services in Kanpur",
+  absoluteTitle: "Elder Care Services in Kanpur | AGAPI Senior Citizen Care",
   description:
-    "Looking for trusted elder care services in Kanpur? AGAPI offers home nursing, physiotherapy at home, partner pathology sample collection, and compassionate elderly companionship.",
+    "Trusted elder care & senior citizen care services in Kanpur. AGAPI coordinates home nursing, physiotherapy, lab sample collection, and companionship.",
   path: "/",
   keywords: [
     "Elder Care Services in Kanpur",
@@ -169,7 +169,7 @@ export default async function HomePage() {
               </div>
 
               <h1 className="font-heading text-[34px] sm:text-[42px] lg:text-[46px] font-semibold leading-[1.15] text-[#173D32]">
-                Trusted Elder Care Services in Kanpur
+                Elder Care &amp; Senior Citizen Care Services in Kanpur
               </h1>
 
               <p className="text-[16px] text-[#565E59] leading-[1.65] max-w-xl">
