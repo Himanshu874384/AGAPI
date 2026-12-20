@@ -7,9 +7,14 @@ export const BRAND = {
   meaning: "Unconditional love",
   coreMessage:
     "Even when you cannot be physically present, your parents deserve dependable care.",
-  heroHeadline: "Because Your Parents Deserve the Best Care.",
+  heroHeadline: "Compassionate Elder Care, Wherever Life Takes You.",
   heroSupporting:
-    "Reliable, compassionate and professionally managed elder-care services for the people who have always cared for you.",
+    "AGAPI connects families with trusted elder-care professionals, helping them arrange dependable care, support, and companionship for their loved ones.",
+  availabilityTitle: "Where AGAPI Is Currently Available",
+  availabilitySupporting:
+    "AGAPI is building a trusted elder-care network across India. Our services are currently available in Kanpur, Uttar Pradesh, as we expand our network to serve more families.",
+  comingSoonMessage:
+    "Coming Soon – We're working towards bringing trusted elder care to more cities across India.",
   launchCity: "Kanpur",
   launchState: "Uttar Pradesh",
   launchCountry: "India",

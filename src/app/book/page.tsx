@@ -91,9 +91,9 @@ export default async function BookServicePage({
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-10">
         <SectionHeader
           as="h1"
-          eyebrow="Kanpur Care Coordination"
-          title="Request a Care Service"
-          description="Share your parent's requirements and preferred schedule. Our Kanpur team confirms every booking manually before assigning a verified care professional."
+          eyebrow="Care Coordination"
+          title="Book Elder Care Services"
+          description="First verify your parent's city or PIN code. Where operations are live (currently Kanpur, UP), you can submit a request and our team confirms manually before assigning a verified care professional."
         />
 
         <BookingWizard

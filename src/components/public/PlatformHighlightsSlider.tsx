@@ -16,7 +16,7 @@ const PLATFORM_SLIDES = [
       "Create individual elderly profiles with mobility notes, care preferences, saved Kanpur residential addresses, and mandatory local emergency contacts.",
     bullets: [
       "Separate booking timelines and notes per parent",
-      "Kanpur PIN code eligibility verified before request",
+      "City and PIN code eligibility verified before booking",
       "Explicit family coordination consent recorded",
     ],
     ctaHref: "/family-care",
@@ -66,22 +66,22 @@ const PLATFORM_SLIDES = [
   },
   {
     id: "kanpur",
-    tab: "Kanpur Coordination",
-    eyebrow: "Human-Led Launch",
+    tab: "City Availability",
+    eyebrow: "Expanding Across India",
     title: "Personal Slot Confirmation & Transparent INR Pricing",
     description:
-      "During our Kanpur launch, operations coordinators confirm every appointment manually before payment—supporting UPI, Cards, NetBanking, and transparent refunds.",
+      "We verify operational readiness in each city before opening bookings. Currently live across Kanpur, Uttar Pradesh—supporting UPI, Cards, NetBanking, and transparent refunds.",
     bullets: [
-      "14 active Kanpur PIN zones extensible across India",
+      "Currently serving Kanpur PIN zones — more Indian cities coming soon",
       "Live INR pricing tiers without hidden fees",
       "Dedicated support and cancellation tracking",
     ],
-    ctaHref: "/services",
-    ctaText: "Explore Kanpur Services",
+    ctaHref: "/elder-care/kanpur",
+    ctaText: "Explore Kanpur Coverage",
     image: "/images/service-companionship.jpg",
     imageAlt:
       "Elderly Indian mother sharing tea and conversation with a companion on a verandah",
-    caption: "Serving Civil Lines, Swaroop Nagar, Kalyanpur & across Kanpur",
+    caption: "Live operations in Kanpur, UP as we expand nationwide",
   },
 ] as const;
 

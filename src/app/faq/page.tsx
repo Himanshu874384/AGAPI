@@ -14,9 +14,10 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Frequently Asked Questions — Elder Care in Kanpur",
+  title: "Frequently Asked Questions | AGAPI Elder Care",
+  absoluteTitle: "Frequently Asked Questions | AGAPI Elder Care India",
   description:
-    "Answers to common questions about AGAPI's elder-care services in Kanpur, booking confirmation, care partner vetting, and remote family updates.",
+    "Answers to common questions about AGAPI's elder-care platform across India, active operations in Kanpur, booking confirmation, and care partner vetting.",
   path: "/faq",
 });
 
@@ -58,7 +59,7 @@ export default async function FaqPage() {
           as="h1"
           eyebrow="Help & Clarity"
           title="Frequently Asked Questions"
-          description="Everything families ask before booking care for their parents in Kanpur."
+          description="Everything families ask about AGAPI's elder-care platform, active availability in Kanpur, and care partner vetting."
         />
 
         <FaqAccordion items={faqItems} />

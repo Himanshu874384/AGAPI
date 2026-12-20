@@ -19,6 +19,11 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FieldLabel, Input, Textarea } from "@/components/ui/input";
+import { CityInterestForm } from "@/components/public/CityInterestForm";
+import {
+  COMMON_INDIAN_EXPANSION_CITIES,
+  evaluateServiceAvailability,
+} from "@/config/cities";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { formatINR } from "@/lib/utils";
 
@@ -92,6 +97,25 @@ export function BookingWizard({
   const router = useRouter();
   const defaultService =
     services.find((s) => s.slug === initialServiceSlug) ?? services[0];
+
+  const hasSavedActiveAddress = useMemo(
+    () =>
+      initialAddresses.some((addr) =>
+        serviceAreas.some((area) => area.pin_code === addr.pin_code)
+      ),
+    [initialAddresses, serviceAreas]
+  );
+
+  const [locationInput, setLocationInput] = useState(
+    hasSavedActiveAddress ? initialAddresses[0]?.city || "Kanpur" : ""
+  );
+  const [locationStatus, setLocationStatus] = useState<
+    "pending" | "eligible" | "unavailable"
+  >(hasSavedActiveAddress ? "eligible" : "pending");
+  const [checkedLocationLabel, setCheckedLocationLabel] = useState(
+    hasSavedActiveAddress ? "Kanpur, Uttar Pradesh" : ""
+  );
+  const [showWaitlistForm, setShowWaitlistForm] = useState(false);
 
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [selectedServiceId, setSelectedServiceId] = useState(
@@ -303,8 +327,160 @@ export function BookingWizard({
     }
   }
 
+  const liveSeedAreas = useMemo(
+    () =>
+      serviceAreas.map((a) => ({
+        city: "Kanpur",
+        state: "Uttar Pradesh",
+        localityName: a.locality_name,
+        pinCode: a.pin_code,
+        isActive: true,
+      })),
+    [serviceAreas]
+  );
+
+  function handleCheckLocation(inputOverride?: string) {
+    const raw = (inputOverride ?? locationInput).trim();
+    if (!raw) return;
+    setError(null);
+    setShowWaitlistForm(false);
+
+    const res = evaluateServiceAvailability(raw, liveSeedAreas);
+    if (res.available) {
+      setLocationStatus("eligible");
+      setCheckedLocationLabel(
+        res.matchedAreas && res.matchedAreas.length === 1
+          ? `${res.matchedCity?.city ?? "Kanpur"}, ${res.matchedCity?.state ?? "Uttar Pradesh"} (${res.matchedAreas[0].localityName} · ${res.matchedAreas[0].pinCode})`
+          : `${res.matchedCity?.city ?? "Kanpur"}, ${res.matchedCity?.state ?? "Uttar Pradesh"}`
+      );
+      if (/^\d{6}$/.test(raw) && !addrPin) {
+        setAddrPin(raw);
+      }
+    } else {
+      setLocationStatus("unavailable");
+      setCheckedLocationLabel(raw);
+    }
+  }
+
   return (
     <div className="space-y-6">
+      {/* Location Eligibility Gate */}
+      <Card className="bg-[#FFFFFF] border-[#DDD7CA]">
+        <CardContent className="p-5 sm:p-6 space-y-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="space-y-1">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7A6336]">
+                Step 0 · Service Availability Check
+              </p>
+              <h2 className="font-heading text-[18px] font-semibold text-[#173D32]">
+                Where does your elderly family member reside?
+              </h2>
+            </div>
+
+            {locationStatus === "eligible" && (
+              <div className="flex items-center gap-2">
+                <Badge variant="success">
+                  Serving: {checkedLocationLabel}
+                </Badge>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLocationStatus("pending");
+                    setShowWaitlistForm(false);
+                  }}
+                  className="text-[12px] font-medium text-[#173D32] underline cursor-pointer"
+                >
+                  Change city / PIN
+                </button>
+              </div>
+            )}
+          </div>
+
+          {locationStatus !== "eligible" && (
+            <div className="space-y-4">
+              <div className="flex flex-col gap-2.5 sm:flex-row">
+                <Input
+                  type="text"
+                  value={locationInput}
+                  onChange={(e) => setLocationInput(e.target.value)}
+                  placeholder="Enter city name (e.g., Kanpur, Lucknow, Delhi) or 6-digit PIN code"
+                  aria-label="Enter city or 6-digit PIN code"
+                  className="flex-1"
+                />
+                <Button
+                  type="button"
+                  variant="primary"
+                  size="lg"
+                  onClick={() => handleCheckLocation()}
+                >
+                  Check Availability
+                </Button>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 text-[12px]">
+                <span className="text-[#6E7671]">Quick select:</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLocationInput("Kanpur");
+                    handleCheckLocation("Kanpur");
+                  }}
+                  className="rounded-md border border-[#173D32]/30 bg-[#DCE5DA]/60 px-2.5 py-1 font-medium text-[#173D32] hover:bg-[#DCE5DA] cursor-pointer"
+                >
+                  Kanpur (Active)
+                </button>
+                {COMMON_INDIAN_EXPANSION_CITIES.slice(0, 4).map((city) => (
+                  <button
+                    key={city}
+                    type="button"
+                    onClick={() => {
+                      setLocationInput(city);
+                      handleCheckLocation(city);
+                    }}
+                    className="rounded-md border border-[#DDD7CA] bg-[#F5F1E8]/70 px-2.5 py-1 text-[#565E59] hover:text-[#173D32] cursor-pointer"
+                  >
+                    {city}
+                  </button>
+                ))}
+              </div>
+
+              {locationStatus === "unavailable" && (
+                <div className="rounded-lg border border-[#B69A65]/45 bg-[#F3EBDC]/60 p-5 space-y-4">
+                  <div className="space-y-1.5">
+                    <p className="font-heading text-[17px] font-semibold text-[#173D32]">
+                      Not yet operational in {checkedLocationLabel}
+                    </p>
+                    <p className="text-[14px] text-[#282D2A] leading-[1.6]">
+                      AGAPI is not operational in your city yet. We&apos;re
+                      working hard to bring trusted elder care closer to your
+                      family.
+                    </p>
+                  </div>
+
+                  {!showWaitlistForm ? (
+                    <Button
+                      type="button"
+                      variant="primary"
+                      size="md"
+                      onClick={() => setShowWaitlistForm(true)}
+                    >
+                      Express Interest in Future Availability
+                    </Button>
+                  ) : (
+                    <CityInterestForm
+                      requestedLocation={checkedLocationLabel}
+                      compact
+                    />
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      {locationStatus === "eligible" && (
+        <>
       {/* Stepper */}
       <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 rounded-lg bg-[#FFFFFF] p-1.5 border border-[#DDD7CA]">
         {[
@@ -982,6 +1158,8 @@ export function BookingWizard({
             </div>
           </CardContent>
         </Card>
+      )}
+        </>
       )}
     </div>
   );

@@ -18,12 +18,12 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "About AGAPI | Elder Care Services Mission in Kanpur",
-  absoluteTitle: "About AGAPI | Elder Care Services Mission in Kanpur",
+  title: "About AGAPI | Elder Care Platform for Indian Families",
+  absoluteTitle: "About AGAPI | Elder Care Platform for Indian Families",
   description:
-    "Learn AGAPI's mission for dependable elder care in Kanpur: verified nurses, physiotherapists, lab partners, companions, and regular family updates.",
+    "AGAPI is building a trusted elder-care platform across India starting in Kanpur, connecting families with verified nurses, physiotherapists, lab partners, and companions.",
   path: "/about",
-  keywords: ["About AGAPI", "Elder Care Services in Kanpur"],
+  keywords: ["About AGAPI", "Elder Care Platform India", "Senior Care India"],
 });
 
 const COMMITMENTS = [
@@ -35,12 +35,12 @@ const COMMITMENTS = [
   {
     icon: FamilyUpdateIcon,
     title: "Family Involvement First",
-    body: "Care supports the family rather than replacing it. Check-in records and structured post-visit updates keep adult children informed near or far.",
+    body: "Care supports the family rather than replacing it. Check-in records and structured post-visit updates keep adult children informed across India or abroad.",
   },
   {
     icon: KanpurPinIcon,
-    title: "Rooted in Kanpur Homes",
-    body: "Elder care belongs in the dignity of a familiar living room—never designed like a rushed clinical queue or generic portal.",
+    title: "Expanding Responsibly City by City",
+    body: "Starting operations in Kanpur, Uttar Pradesh, we are building dependable local care networks before opening each new Indian city.",
   },
 ] as const;
 
@@ -48,7 +48,7 @@ export default function AboutPage() {
   const jsonLdScripts = [
     buildBreadcrumbJsonLd([
       { name: "Home", path: "/" },
-      { name: "About Us", path: "/about" },
+      { name: "About AGAPI", path: "/about" },
     ]),
     buildOrganizationJsonLd(),
   ];
@@ -68,21 +68,26 @@ export default function AboutPage() {
           <div className="lg:col-span-6 space-y-5">
             <div className="flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#7A6336]">
               <span className="h-px w-6 bg-[#B69A65]" aria-hidden="true" />
-              <span>About {BRAND.name}</span>
+              <span>About {BRAND.name} · Across India</span>
             </div>
             <h1 className="font-heading text-[34px] sm:text-[42px] font-semibold text-[#173D32] leading-[1.15]">
-              {BRAND.tagline}
+              Building Dependable Elder Care Across India
             </h1>
             <blockquote className="border-l-2 border-[#B69A65] pl-4 text-[17px] text-[#282D2A] leading-[1.6] italic">
-              &ldquo;AGAPI was created with a simple belief: the people who
-              cared for us throughout our lives deserve dependable care when
-              they need it most.&rdquo;
+              &ldquo;AGAPI was built around a simple belief: the people who
+              cared for us deserve dependable care as they grow older.&rdquo;
             </blockquote>
             <p className="text-[15px] text-[#565E59] leading-[1.65]">
-              Launching in Kanpur, Uttar Pradesh, AGAPI coordinates home
-              nursing, physiotherapy, authorized partner lab sample collection,
-              and non-clinical companionship—helping families support their
-              parents with warmth and clarity.
+              We are building a trusted elder-care platform that connects
+              families with verified care professionals and dependable support
+              systems. Our vision is to make quality elder care more accessible,
+              transparent, and accountable across India.
+            </p>
+            <p className="text-[15px] text-[#565E59] leading-[1.65]">
+              Starting in Kanpur, Uttar Pradesh, we are building the foundation
+              for a wider network of compassionate care—helping families near
+              and far coordinate home nursing, physiotherapy, partner lab
+              collection, and elderly companionship with clarity.
             </p>
           </div>
 
@@ -107,7 +112,7 @@ export default function AboutPage() {
           <SectionHeader
             eyebrow="Our Commitment"
             title="Built Around Trust, Clarity, and Respect"
-            description="AGAPI focuses strictly on home elder-care coordination and does not offer doctor consultations or exaggerated promises."
+            description="AGAPI focuses strictly on home elder-care coordination and does not offer virtual or in-person doctor consultations."
           />
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -137,13 +142,13 @@ export default function AboutPage() {
       <section className="bg-[#102E26] text-[#F5F1E8] py-16">
         <div className="mx-auto max-w-3xl px-4 text-center space-y-5">
           <h2 className="font-heading text-[28px] sm:text-[36px] font-semibold text-[#FFFFFF]">
-            Explore How AGAPI Supports Families in Kanpur
+            Explore Our Services or Check City Availability
           </h2>
           <p className="text-[15px] text-[#DCE5DA]">
-            Review our core home-care services or connect with our coordination
-            team to discuss your family&apos;s needs.
+            Currently serving families in Kanpur, Uttar Pradesh, with more
+            Indian cities coming soon.
           </p>
-          <div className="flex flex-wrap justify-center gap-3 pt-1">
+          <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Button variant="accent" size="lg" asChild>
               <Link href="/services">
                 <span>Explore Services</span>
@@ -156,7 +161,7 @@ export default function AboutPage() {
               className="border-[#F5F1E8]/40 text-[#F5F1E8] hover:bg-[#173D32]"
               asChild
             >
-              <Link href="/contact">Contact AGAPI</Link>
+              <Link href="/elder-care/kanpur">Kanpur Service Details</Link>
             </Button>
           </div>
         </div>

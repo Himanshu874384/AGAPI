@@ -114,16 +114,19 @@ export function Header() {
 
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-6"
+            className="hidden lg:flex items-center gap-4 xl:gap-5"
           >
             {PRIMARY_NAV_ITEMS.map((item) => {
-              const isActive = pathname.startsWith(item.href);
+              const isActive =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(item.href);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "text-[14px] font-medium whitespace-nowrap transition-colors py-1",
+                    "text-[13px] xl:text-[14px] font-medium whitespace-nowrap transition-colors py-1",
                     isActive
                       ? "text-[#173D32] border-b-2 border-[#B69A65]"
                       : "text-[#565E59] hover:text-[#173D32]"
@@ -137,10 +140,10 @@ export function Header() {
         </div>
 
         {/* Right: Refined Search + Auth + Primary CTA */}
-        <div className="hidden lg:flex items-center gap-3 shrink-0">
+        <div className="hidden lg:flex items-center gap-2.5 shrink-0">
           <form
             onSubmit={handleSearch}
-            className="hidden xl:flex h-9 w-56 items-center rounded-md border border-[#DDD7CA] bg-[#F5F1E8]/60 px-2.5 focus-within:border-[#173D32] focus-within:bg-[#FFFFFF] transition-colors"
+            className="hidden 2xl:flex h-9 w-48 items-center rounded-md border border-[#DDD7CA] bg-[#F5F1E8]/60 px-2.5 focus-within:border-[#173D32] focus-within:bg-[#FFFFFF] transition-colors"
           >
             <Search className="h-3.5 w-3.5 text-[#6E7671] shrink-0" />
             <input
@@ -214,14 +217,17 @@ export function Header() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search nursing, physio, Kanpur PIN..."
+              placeholder="Search nursing, physio, care..."
               className="w-full bg-transparent px-2.5 text-[14px] text-[#282D2A] placeholder:text-[#6E7671] focus:outline-none"
             />
           </form>
 
           <nav aria-label="Mobile Navigation" className="flex flex-col space-y-1">
             {PRIMARY_NAV_ITEMS.map((item) => {
-              const isActive = pathname.startsWith(item.href);
+              const isActive =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(item.href);
               return (
                 <Link
                   key={item.href}

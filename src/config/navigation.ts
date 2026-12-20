@@ -4,12 +4,13 @@ export interface NavItem {
 }
 
 export const PRIMARY_NAV_ITEMS: NavItem[] = [
-  { label: "Services", href: "/services" },
-  { label: "Family Care", href: "/family-care" },
+  { label: "Home", href: "/" },
+  { label: "Our Services", href: "/services" },
   { label: "How It Works", href: "/how-it-works" },
-  { label: "About Us", href: "/about" },
-  { label: "Care Partners", href: "/care-partners" },
-  { label: "Contact", href: "/contact" },
+  { label: "Family Care", href: "/family-care" },
+  { label: "About AGAPI", href: "/about" },
+  { label: "Become a Care Partner", href: "/care-partners" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 export const FOOTER_LINKS = {
@@ -24,17 +25,17 @@ export const FOOTER_LINKS = {
   ],
   families: [
     { label: "Home", href: "/" },
-    { label: "Elder Care in Kanpur", href: "/elder-care-kanpur" },
+    { label: "Kanpur Service Availability", href: "/elder-care/kanpur" },
     { label: "Family Care Overview", href: "/family-care" },
     { label: "How It Works", href: "/how-it-works" },
-    { label: "Book a Service", href: "/book" },
+    { label: "Book Care", href: "/book" },
     { label: "Family Dashboard", href: "/dashboard" },
     { label: "FAQs", href: "/faq" },
   ],
   company: [
-    { label: "About Us", href: "/about" },
+    { label: "About AGAPI", href: "/about" },
     { label: "Become a Care Partner", href: "/care-partners" },
-    { label: "Contact & Support", href: "/contact" },
+    { label: "Contact Us", href: "/contact" },
     { label: "Privacy Policy", href: "/privacy-policy" },
     { label: "Terms & Conditions", href: "/terms" },
     { label: "Refund Policy", href: "/refund-policy" },

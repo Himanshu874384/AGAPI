@@ -10,7 +10,7 @@ import {
 } from "@/components/brand/AgapiIcons";
 import { PlatformHighlightsSlider } from "@/components/public/PlatformHighlightsSlider";
 import { FaqAccordion } from "@/components/public/FaqAccordion";
-import { KanpurPinChecker } from "@/components/public/KanpurPinChecker";
+import { ServiceAvailabilitySection } from "@/components/public/ServiceAvailabilitySection";
 import { SampleTestimonialsSection } from "@/components/public/SampleTestimonialsSection";
 import { FamilyCareCard, ServiceCard } from "@/components/public/ServiceCard";
 import { Button } from "@/components/ui/button";
@@ -33,18 +33,18 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Elder Care Services in Kanpur",
-  absoluteTitle: "Elder Care Services in Kanpur | AGAPI Senior Citizen Care",
+  title: "AGAPI | Trusted Elder Care Services in India",
+  absoluteTitle: "AGAPI | Trusted Elder Care Services in India",
   description:
-    "Trusted elder care & senior citizen care services in Kanpur. AGAPI coordinates home nursing, physiotherapy, lab sample collection, and companionship.",
+    "AGAPI is building a trusted elder-care platform in India, connecting families with professional nursing, physiotherapy, diagnostic collection, and companionship services.",
   path: "/",
   keywords: [
+    "Elder Care Services in India",
+    "Home Care for Elderly Parents India",
+    "Home Nursing Services India",
+    "Physiotherapy at Home for Seniors",
+    "Elderly Companionship Services India",
     "Elder Care Services in Kanpur",
-    "Elderly Care Services in Kanpur",
-    "Senior Citizen Care in Kanpur",
-    "Home Care Services for Elderly in Kanpur",
-    "Nursing Services at Home in Kanpur",
-    "Physiotherapy at Home in Kanpur",
   ],
 });
 
@@ -59,79 +59,79 @@ const TRUST_PILLARS = [
     icon: TransparentRupeeIcon,
     title: "Transparent INR Pricing",
     description:
-      "Clear Kanpur launch pricing tiers shown upfront—with zero hidden booking fees.",
+      "Clear pricing tiers displayed upfront with human slot confirmation—never hidden fees or surprise charges.",
   },
   {
     icon: KanpurPinIcon,
-    title: "Human Kanpur Coordination",
+    title: "City-Validated Coordination",
     description:
-      "Our local team reviews each booking personally to confirm timing and care expectations.",
+      "We only accept live bookings in cities where vetted teams operate (currently Kanpur, UP) as we expand across India.",
   },
   {
     icon: FamilyUpdateIcon,
     title: "Family Care Updates",
     description:
-      "Timestamped check-in/check-out records and visit observations shared directly in your dashboard.",
+      "Timestamped check-in/check-out records and structured visit summaries keep adult children informed from any city or abroad.",
   },
 ] as const;
 
 const CARE_GUIDE_LINKS = [
   {
-    heading: "Home Nursing for Senior Citizens",
+    heading: "Nursing at Home",
     href: "/services/nursing-at-home",
     summary:
-      "Post-hospitalization nursing care, vital signs tracking, wound dressing, and prescribed medication support in Kanpur homes.",
+      "Qualified home nursing support for post-hospitalization recovery, vital signs monitoring, wound care, and prescribed medication administration.",
   },
   {
-    heading: "Physiotherapy at Home in Kanpur",
+    heading: "Physiotherapy at Home",
     href: "/services/physiotherapy-at-home",
     summary:
-      "Guided mobility sessions, joint stiffness relief, balance training, and post-surgical rehabilitation inside familiar surroundings.",
+      "Structured one-on-one home physiotherapy sessions focused on mobility, joint comfort, balance, and gentle age-appropriate rehabilitation.",
   },
   {
-    heading: "Pathology Sample Collection at Home",
+    heading: "Pathology Sample Collection",
     href: "/services/pathology-sample-collection",
     summary:
-      "Doorstep sample collection coordinated strictly through authorized partner diagnostic laboratories with digital report delivery.",
+      "Calm, hygienic doorstep sample collection coordinated through authorized partner diagnostic laboratories with digital report notifications.",
   },
   {
-    heading: "Compassionate Companionship for Elderly Parents",
+    heading: "Elderly Companionship",
     href: "/services/elderly-companionship",
     summary:
-      "Warm non-clinical company—conversations, walks, reading, recreational activities, and help staying connected with family.",
+      "Thoughtful non-clinical companionship—warm conversations, daily walks, reading, recreational activities, and help with family video calls.",
   },
 ] as const;
 
 const HOW_IT_WORKS_STEPS = [
   {
     step: "01",
-    title: "Select the service",
+    title: "Check city availability",
     description:
-      "Choose Home Nursing, Physiotherapy, Partner Lab Collection, or Elderly Companionship.",
+      "Verify your parent's city or PIN code (currently active across Kanpur; more Indian cities launching soon).",
   },
   {
     step: "02",
-    title: "Share requirements",
+    title: "Select care service",
     description:
-      "Add your parent's profile, emergency contact, care instructions, and Kanpur address.",
+      "Choose Nursing at Home, Physiotherapy, Partner Lab Collection, or Elderly Companionship.",
   },
   {
     step: "03",
-    title: "Choose appointment",
+    title: "Share parent details",
     description:
-      "Select a preferred date and time window tailored to your parent's comfort.",
+      "Add your parent's profile, local emergency contact, care notes, and preferred appointment slot.",
   },
   {
     step: "04",
-    title: "AGAPI coordinates",
+    title: "Human coordination",
     description:
-      "Our Kanpur coordinator confirms availability and assigns an admin-approved professional.",
+      "Our local operations coordinator confirms scheduling and assigns an admin-approved care partner.",
   },
   {
     step: "05",
-    title: "Receive updates",
+    title: "Receive visit updates",
     description:
-      "Track attendance logs and post-visit summaries from anywhere in India or abroad.",
+      "Follow check-in/check-out records and post-visit summaries from anywhere in India or abroad.",
   },
 ] as const;
 
@@ -158,32 +158,29 @@ export default async function HomePage() {
         />
       ))}
 
-      {/* 1. HERO SECTION */}
+      {/* 1. HERO SECTION (India-Wide Positioning) */}
       <section className="bg-[#F5F1E8] border-b border-[#DDD7CA]">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6 space-y-5">
               <div className="flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#7A6336]">
                 <span className="h-px w-6 bg-[#B69A65]" aria-hidden="true" />
-                <span>Kanpur, Uttar Pradesh · {BRAND.tagline}</span>
+                <span>India-Wide Elder Care Platform · {BRAND.tagline}</span>
               </div>
 
               <h1 className="font-heading text-[34px] sm:text-[42px] lg:text-[46px] font-semibold leading-[1.15] text-[#173D32]">
-                Elder Care &amp; Senior Citizen Care Services in Kanpur
+                {BRAND.heroHeadline}
               </h1>
 
               <p className="text-[16px] text-[#565E59] leading-[1.65] max-w-xl">
-                <strong className="font-medium text-[#282D2A]">
-                  {BRAND.heroHeadline}
-                </strong>{" "}
                 {BRAND.heroSupporting}
               </p>
 
               <ul className="space-y-2.5 pt-1 text-[14px] text-[#282D2A]">
                 {[
-                  "Admin-verified home nurses, physiotherapists, lab partners & companions",
-                  "Structured family updates & timestamped visit accountability",
-                  "Coordinated in Kanpur homes (AGAPI does not offer doctor consults)",
+                  "Built for Indian families coordinating parents' care from any city or abroad",
+                  "Admin-verified nurses, physiotherapists, lab partners & companions",
+                  "Currently serving Kanpur, Uttar Pradesh — expanding across India",
                 ].map((point) => (
                   <li key={point} className="flex items-start gap-2.5">
                     <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded bg-[#DCE5DA] text-[#173D32]">
@@ -196,13 +193,13 @@ export default async function HomePage() {
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Button variant="primary" size="lg" asChild>
-                  <Link href="/book">
-                    <span>Book a Service</span>
+                  <Link href="/services">
+                    <span>Explore Our Services</span>
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </Button>
                 <Button variant="outline" size="lg" asChild>
-                  <Link href="/elder-care-kanpur">Explore Care in Kanpur</Link>
+                  <a href="#availability">Check Service Availability</a>
                 </Button>
               </div>
             </div>
@@ -211,7 +208,7 @@ export default async function HomePage() {
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-[#DDD7CA] bg-[#DCE5DA]/40 agapi-card-shadow">
                 <Image
                   src="/images/hero-family-care.jpg"
-                  alt="Elderly Indian couple smiling warmly in their Kanpur home living room with an attentive caregiver"
+                  alt="Elderly Indian parents smiling comfortably at home with a compassionate caregiver"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 600px"
@@ -222,14 +219,14 @@ export default async function HomePage() {
                 <span className="inline-flex items-center gap-1.5">
                   <MapPin className="h-3.5 w-3.5 text-[#173D32]" />
                   <span>
-                    Serving 14 Kanpur localities · {BRAND.tagline}
+                    Currently Serving: Kanpur, UP · Expanding across India
                   </span>
                 </span>
                 <Link
-                  href="/services"
+                  href="/elder-care/kanpur"
                   className="font-medium text-[#173D32] hover:underline"
                 >
-                  Explore all services →
+                  Kanpur guide →
                 </Link>
               </div>
             </div>
@@ -242,7 +239,7 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <h2 className="font-heading text-[22px] sm:text-[26px] font-semibold text-[#173D32]">
-              Why Families Across Kanpur Trust AGAPI
+              Why Families Across India Trust AGAPI
             </h2>
             <Link
               href="/about"
@@ -277,15 +274,18 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 3. CORE SERVICES & FAMILY CARE CARDS */}
+      {/* 3. DEDICATED SERVICE AVAILABILITY SECTION */}
+      <ServiceAvailabilitySection areas={liveAreas} />
+
+      {/* 4. CORE SERVICES & FAMILY CARE CARDS (Platform-Wide Categories) */}
       <section className="bg-[#F5F1E8] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeader
               align="left"
-              eyebrow="Our Services in Kanpur"
-              title="Premium Elder Care Services"
-              description="Clear clinical boundaries, upfront Kanpur INR pricing, and dependable senior citizen care inside your parent's home."
+              eyebrow="Core Care Categories"
+              title="Dependable Home Care Across Five Pillars"
+              description="Platform-wide service standards with transparent pricing, human oversight, and clear clinical boundaries—never offering doctor consultations."
             />
             <Button variant="outline" size="md" asChild>
               <Link href="/services">View All Services</Link>
@@ -306,9 +306,9 @@ export default async function HomePage() {
                   Not sure which care plan fits your parent&apos;s routine?
                 </h3>
                 <p className="text-[14px] text-[#282D2A] leading-[1.6]">
-                  Tell our Kanpur coordination team about your parent&apos;s
-                  mobility, recovery stage, or daily companionship needs. We
-                  will help structure the right visit schedule.
+                  Tell our coordination team about your parent&apos;s mobility,
+                  recovery stage, or daily companionship needs. We help
+                  families structure dependable support.
                 </p>
               </div>
               <div className="flex flex-wrap gap-2.5 pt-2">
@@ -316,13 +316,12 @@ export default async function HomePage() {
                   <Link href="/contact">Speak With Our Team</Link>
                 </Button>
                 <Button variant="secondary" size="md" asChild>
-                  <Link href="/elder-care-kanpur">Kanpur Care Guide</Link>
+                  <Link href="/book">Book Care</Link>
                 </Button>
               </div>
             </div>
           </div>
 
-          {/* Dedicated Semantic H2 Summaries for Crawlers & Skimming Families */}
           <div className="grid grid-cols-1 gap-5 pt-4 md:grid-cols-2">
             {CARE_GUIDE_LINKS.map((item) => (
               <div
@@ -343,16 +342,16 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 4. INTERACTIVE FEATURE & PROCESS SHOWCASE */}
+      {/* 5. INTERACTIVE FEATURE & PROCESS SHOWCASE */}
       <PlatformHighlightsSlider />
 
-      {/* 5. HOW AGAPI WORKS */}
+      {/* 6. HOW AGAPI WORKS */}
       <section className="bg-[#DCE5DA]/55 border-y border-[#C6D3C3] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
           <SectionHeader
             eyebrow="Clear Process"
             title="How AGAPI Coordinates Every Visit"
-            description="Five structured steps from your request to the update you receive after the visit."
+            description="Five structured steps built for transparency and remote family peace of mind."
           />
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
@@ -375,28 +374,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 6. KANPUR PIN CHECKER */}
-      <section className="bg-[#F5F1E8] py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-5">
-          <KanpurPinChecker areas={liveAreas} />
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between text-[13px] text-[#565E59] px-1">
-            <p>
-              Active Kanpur coverage:{" "}
-              <span className="text-[#282D2A] font-medium">
-                {liveAreas.map((a) => a.localityName).join(", ")}
-              </span>
-            </p>
-            <Link
-              href="/elder-care-kanpur"
-              className="font-medium text-[#173D32] hover:underline shrink-0"
-            >
-              View full Kanpur PIN directory →
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. DEV-ONLY TESTIMONIALS (Strictly hidden in production) */}
+      {/* 7. DEV-ONLY TESTIMONIALS */}
       <SampleTestimonialsSection />
 
       {/* 8. FAQS */}
@@ -404,8 +382,8 @@ export default async function HomePage() {
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
           <SectionHeader
             eyebrow="Common Questions"
-            title="Frequently Asked Questions About Elder Care in Kanpur"
-            description="Straightforward answers about service scope, Kanpur coordination, and care partner verification."
+            title="Frequently Asked Questions"
+            description="Clear answers on platform scope, city availability, care partner vetting, and remote family updates."
           />
 
           <FaqAccordion items={GENERAL_FAQS} />
@@ -428,13 +406,13 @@ export default async function HomePage() {
             Give Your Loved Ones the Care They Deserve.
           </h2>
           <p className="text-[16px] text-[#565E59] max-w-xl mx-auto">
-            Start a care request in minutes or speak with our Kanpur coordination
-            team to plan dependable support for your parents.
+            Check service availability in your parent&apos;s city, start a care
+            request, or speak directly with our family coordination team.
           </p>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Button variant="primary" size="lg" asChild>
               <Link href="/book">
-                <span>Book a Service</span>
+                <span>Book Care</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>

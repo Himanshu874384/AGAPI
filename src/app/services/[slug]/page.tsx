@@ -38,50 +38,51 @@ const SERVICE_SEO_META: Record<
   { absoluteTitle: string; title: string; h1: string; description: string; keywords: string[] }
 > = {
   "nursing-at-home": {
-    absoluteTitle: "Home Nursing Services in Kanpur for Seniors | AGAPI",
-    title: "Home Nursing Services in Kanpur",
-    h1: "Home Nursing Services in Kanpur",
+    absoluteTitle: "Nursing at Home | Senior Home Care in India | AGAPI",
+    title: "Nursing at Home",
+    h1: "Nursing at Home",
     description:
-      "Book verified home nursing services in Kanpur with AGAPI. Skilled post-hospital care, vital checks, wound dressing, and prescribed medication support.",
+      "Book verified nursing at home for elderly parents. Post-hospital care, vital checks, wound dressing, and prescribed medication support (currently serving Kanpur).",
     keywords: [
+      "Nursing at Home",
+      "Home Nursing Services India",
       "Home Nursing Services in Kanpur",
-      "Nursing Services at Home in Kanpur",
-      "Elderly Caretaker in Kanpur",
+      "Elderly Caretaker",
     ],
   },
   "physiotherapy-at-home": {
-    absoluteTitle: "Physiotherapy at Home in Kanpur for Seniors | AGAPI",
-    title: "Physiotherapy at Home in Kanpur",
-    h1: "Physiotherapy at Home in Kanpur",
+    absoluteTitle: "Physiotherapy at Home for Seniors in India | AGAPI",
+    title: "Physiotherapy at Home",
+    h1: "Physiotherapy at Home",
     description:
-      "Schedule physiotherapy at home in Kanpur for senior citizens. Personalized mobility training, joint pain relief, balance support, and post-surgery rehab.",
+      "Schedule qualified physiotherapy at home for senior citizens. Personalized mobility training, joint comfort, balance support, and rehab (active in Kanpur, UP).",
     keywords: [
+      "Physiotherapy at Home",
+      "Senior Citizen Physiotherapy India",
       "Physiotherapy at Home in Kanpur",
-      "Senior Citizen Physiotherapy Kanpur",
-      "Elder Care Services in Kanpur",
     ],
   },
   "pathology-sample-collection": {
-    absoluteTitle: "Pathology Sample Collection at Home in Kanpur | AGAPI",
-    title: "Pathology Sample Collection at Home in Kanpur",
-    h1: "Pathology Sample Collection at Home in Kanpur",
+    absoluteTitle: "Pathology Sample Collection at Home in India | AGAPI",
+    title: "Pathology Sample Collection at Home",
+    h1: "Pathology Sample Collection at Home",
     description:
-      "Hygienic pathology sample collection at home in Kanpur via authorized partner labs. Convenient doorstep blood tests and timely digital senior reports.",
+      "Hygienic pathology sample collection at home via authorized partner labs. Convenient doorstep senior blood tests and digital reports (active in Kanpur).",
     keywords: [
-      "Pathology Sample Collection at Home in Kanpur",
-      "Home Blood Sample Collection Kanpur",
-      "Elder Care Services in Kanpur",
+      "Pathology Sample Collection at Home",
+      "Home Blood Sample Collection",
+      "Diagnostic Sample Collection Kanpur",
     ],
   },
   "elderly-companionship": {
-    absoluteTitle: "Elderly Caretaker & Companionship in Kanpur | AGAPI",
-    title: "Elderly Caretaker & Companionship in Kanpur",
-    h1: "Elderly Caretaker & Companionship in Kanpur",
+    absoluteTitle: "Elderly Companionship & Caretaker Services | AGAPI",
+    title: "Elderly Companionship",
+    h1: "Elderly Companionship",
     description:
-      "Trusted elderly caretaker and companionship services in Kanpur. Compassionate daily company, walks, conversation, reading, and non-clinical home help.",
+      "Compassionate non-clinical companionship and caretaker support for elderly parents—daily walks, conversation, reading, and digital help (active in Kanpur).",
     keywords: [
-      "Elderly Caretaker in Kanpur",
-      "Companionship Services for Senior Citizens",
+      "Elderly Companionship Services",
+      "Elderly Caretaker India",
       "Elderly Companionship in Kanpur",
     ],
   },
@@ -265,7 +266,7 @@ export default async function ServiceDetailPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7 space-y-5">
             <h2 className="font-heading text-[24px] sm:text-[28px] font-semibold text-[#173D32]">
-              Duration Options &amp; Indicative Pricing (Kanpur)
+              Duration Options &amp; Indicative Pricing
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {service.indicativeTiers.map((tier) => (
@@ -324,23 +325,25 @@ export default async function ServiceDetailPage({
         </div>
       </section>
 
-      {/* Kanpur Neighbourhoods Covered */}
+      {/* Current Operational Availability */}
       <section className="bg-[#FFFFFF] border-b border-[#DDD7CA] py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-5">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 className="font-heading text-[22px] sm:text-[26px] font-semibold text-[#173D32]">
-                {service.name} Across Kanpur Neighbourhoods
+                Current Operational Availability: Kanpur, Uttar Pradesh
               </h2>
               <p className="text-[14px] text-[#565E59] mt-1">
-                Coordinated doorstep visits across active Kanpur Nagar PIN codes.
+                AGAPI is expanding across India and is currently live across these
+                Kanpur PIN codes. Families in other Indian cities can express
+                interest via our Book Care check.
               </p>
             </div>
             <Link
-              href="/elder-care-kanpur"
+              href="/elder-care/kanpur"
               className="text-[13px] font-medium text-[#173D32] hover:underline shrink-0"
             >
-              Check Kanpur PIN eligibility →
+              View Kanpur local details →
             </Link>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -363,7 +366,7 @@ export default async function ServiceDetailPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5 space-y-4">
             <h2 className="font-heading text-[24px] font-semibold text-[#173D32]">
-              How Booking Works in Kanpur
+              How Booking Works
             </h2>
             <ol className="space-y-3">
               {service.howItWorks.map((step, i) => (
@@ -405,14 +408,14 @@ export default async function ServiceDetailPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <h2 className="font-heading text-[22px] font-semibold text-[#173D32]">
-              Other Elder Care Services in Kanpur
+              Explore Other AGAPI Care Services
             </h2>
             <Link
-              href="/elder-care-kanpur"
+              href="/elder-care/kanpur"
               className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#173D32] hover:underline"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Kanpur Local Care Guide</span>
+              <span>View Current City: Kanpur</span>
             </Link>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">

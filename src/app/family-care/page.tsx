@@ -9,16 +9,17 @@ import { BRAND } from "@/config/brand";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Care Services for Elderly Parents in Kanpur",
+  title: "Family Care Coordination Across India | AGAPI",
+  absoluteTitle: "Family Care Coordination for Parents in India | AGAPI",
   description:
-    "Manage separate care profiles, emergency contacts, Kanpur bookings, and post-visit family updates for both parents from anywhere in India or abroad.",
+    "Manage separate care profiles, emergency contacts, bookings, and post-visit family updates for aging parents from anywhere in India or abroad.",
   path: "/family-care",
   image: "/images/service-companionship.jpg",
   imageAlt: "Elderly Indian mother sharing tea and conversation on a sunlit verandah",
   keywords: [
     "Care Services for Elderly Parents",
-    "Elder Care Services in Kanpur",
-    "Remote Elder Care Kanpur",
+    "Remote Elder Care India",
+    "Family Elder Care Platform",
   ],
 });
 
@@ -33,7 +34,7 @@ const FAMILY_PILLARS = [
     icon: ShieldCheck,
     title: "Verified Care Partner Visibility",
     description:
-      "Once our Kanpur operations coordinator confirms your booking and assigns an approved professional, you see their verified qualifications right inside your dashboard.",
+      "Once our local operations coordinator confirms your booking and assigns an approved professional, you see their verified qualifications right inside your dashboard.",
   },
   {
     icon: BellRing,
@@ -69,12 +70,13 @@ export default function FamilyCarePage() {
             <p className="text-[16px] text-[#565E59] leading-[1.65]">
               {BRAND.coreMessage} Whether you work in another Indian metro or
               live overseas, AGAPI gives you one dependable workspace to
-              coordinate care for your parents in Kanpur.
+              coordinate care for your parents (currently live in Kanpur, UP as
+              we expand across India).
             </p>
             <ul className="space-y-2.5 text-[14px] text-[#282D2A]">
               {[
                 "Book Nursing, Physiotherapy, Lab Collection, or Companionship",
-                "Manage saved Kanpur addresses with PIN code verification",
+                "Manage residential addresses with active city & PIN verification",
                 "Track payments, receipts, and post-visit care summaries",
               ].map((line) => (
                 <li key={line} className="flex items-center gap-2.5">
@@ -150,8 +152,8 @@ export default function FamilyCarePage() {
             Ready to Set Up Your Parents&apos; Care Profiles?
           </h2>
           <p className="text-[15px] text-[#DCE5DA] max-w-xl mx-auto">
-            Create your family account in under two minutes or submit a care
-            request directly for Kanpur.
+            Create your family account in under two minutes or check active
+            city availability before booking care.
           </p>
           <div className="flex flex-wrap justify-center gap-3 pt-1">
             <Button variant="accent" size="lg" asChild>

@@ -8,10 +8,10 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Become a Care Partner in Kanpur | AGAPI Care Network",
-  absoluteTitle: "Become a Care Partner in Kanpur | AGAPI Care Network",
+  title: "Become a Care Partner | AGAPI India Elder Care Network",
+  absoluteTitle: "Become a Care Partner | AGAPI India Elder Care Network",
   description:
-    "Apply to join AGAPI's verified elder-care network in Kanpur as a home nurse, physiotherapist, partner lab phlebotomist, or elderly companion today.",
+    "Apply to join AGAPI's verified elder-care network as a home nurse, physiotherapist, partner lab phlebotomist, or elderly companion. Currently onboarding in Kanpur.",
   path: "/care-partners",
 });
 
@@ -29,7 +29,7 @@ const ROLES = [
   {
     title: "Pathology Collection Partners",
     description:
-      "Partner with AGAPI through authorized diagnostic laboratories for hygienic doorstep sample collection in Kanpur.",
+      "Partner with AGAPI through authorized diagnostic laboratories for hygienic doorstep sample collection.",
   },
   {
     title: "Elderly Care Companions",
@@ -52,11 +52,11 @@ export default function CarePartnersPage() {
       />
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="text-center space-y-5">
-          <Badge variant="gold">Kanpur Care Network</Badge>
+          <Badge variant="gold">India Care Network · Launching in Kanpur</Badge>
           <SectionHeader
             as="h1"
             title="Partner With AGAPI to Deliver Dignified Elder Care"
-            description="We welcome compassionate, qualified nurses, physiotherapists, authorized diagnostic partners, and care companions serving Kanpur families."
+            description="We welcome compassionate, qualified nurses, physiotherapists, authorized diagnostic partners, and care companions as we grow across India—currently actively onboarding in Kanpur, UP."
           />
           <Button variant="primary" size="lg" asChild>
             <Link href="/pro/apply">

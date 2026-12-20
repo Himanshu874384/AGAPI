@@ -32,7 +32,7 @@ export function buildPageMetadata({
   description,
   path,
   image = DEFAULT_OG_IMAGE,
-  imageAlt = "AGAPI — Elder Care Services in Kanpur",
+  imageAlt = "AGAPI — Trusted Elder Care Platform in India",
   noIndex = false,
   keywords,
 }: BuildPageMetadataInput): Metadata {
@@ -94,23 +94,17 @@ export function buildOrganizationJsonLd() {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": `${SITE_URL}/#organization`,
-    name: BRAND.name,
+    name: "Agapi",
+    alternateName: BRAND.name,
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/images/agapi-logo.png`,
     slogan: BRAND.tagline,
-    description: BRAND.heroSupporting,
+    description:
+      "AGAPI is building a trusted elder-care platform across India connecting families with verified home nursing, physiotherapy, authorized diagnostic sample collection, and elderly companionship—currently operational in Kanpur, Uttar Pradesh.",
     telephone,
     areaServed: {
-      "@type": "City",
-      name: BRAND.launchCity,
-      containedInPlace: {
-        "@type": "State",
-        name: BRAND.launchState,
-        containedInPlace: {
-          "@type": "Country",
-          name: BRAND.launchCountry,
-        },
-      },
+      "@type": "Country",
+      name: BRAND.launchCountry,
     },
     ...(publicEnv.supportEmail ? { email: publicEnv.supportEmail } : {}),
   };
@@ -208,7 +202,7 @@ export function buildServiceJsonLd(
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": `${absoluteUrl(path)}#service`,
-    name: `${service.name} in Kanpur`,
+    name: service.name,
     serviceType: service.categoryLabel,
     description: service.shortDescription,
     url: absoluteUrl(path),

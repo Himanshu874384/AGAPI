@@ -14,9 +14,10 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "How AGAPI Coordinates Home Elder Care in Kanpur",
+  title: "How AGAPI Works | Home Elder Care Coordination",
+  absoluteTitle: "How AGAPI Works | Home Elder Care Coordination in India",
   description:
-    "Learn how families book elder-care services in Kanpur, how AGAPI verifies and assigns care professionals, and how family care updates keep you informed.",
+    "See how families verify city availability, request elder-care services, get matched with verified professionals, and receive structured visit updates.",
   path: "/how-it-works",
 });
 
@@ -24,23 +25,23 @@ const STEPS = [
   {
     number: "01",
     icon: ClipboardList,
-    title: "Select the service & share requirements",
+    title: "Check availability & share care requirements",
     detail:
-      "Choose Nursing at Home, Physiotherapy at Home, Pathology Sample Collection, or Elderly Companionship. Add your parent's profile, emergency contact, Kanpur PIN code, and any specific care notes or prescriptions.",
+      "Confirm whether your parent's city and PIN code are currently active (currently operational in Kanpur, UP). Choose Nursing at Home, Physiotherapy at Home, Pathology Sample Collection, or Elderly Companionship, and add your parent's profile and emergency contact.",
   },
   {
     number: "02",
     icon: CheckCircle2,
     title: "Request your preferred date & slot",
     detail:
-      "Select a morning, afternoon, or shift window that suits your parent's comfort. During our Kanpur launch, we review every request personally rather than assuming blind automated availability.",
+      "Select a morning, afternoon, or shift window that suits your parent's routine. Every request is reviewed personally by our operations team before confirmation.",
   },
   {
     number: "03",
     icon: UserCheck,
     title: "AGAPI operations confirms & assigns",
     detail:
-      "Our Kanpur coordinator verifies scope and assigns an admin-approved care professional whose qualifications match your request. You see their verified details inside your family dashboard.",
+      "Our local coordinator verifies scope and assigns an admin-approved care professional whose qualifications match your request. Verified partner details appear directly inside your family dashboard.",
   },
   {
     number: "04",
@@ -108,10 +109,10 @@ export default function HowItWorksPage() {
 
         <div className="rounded-lg bg-[#102E26] text-[#F5F1E8] p-8 sm:p-10 text-center space-y-4">
           <h2 className="font-heading text-[26px] sm:text-[32px] font-semibold text-[#FFFFFF]">
-            Ready to schedule support in Kanpur?
+            Ready to check availability or schedule care?
           </h2>
           <p className="text-[15px] text-[#DCE5DA] max-w-xl mx-auto">
-            Submit a booking request in a few guided steps, or explore our four
+            Verify city coverage in seconds or explore our four core elder-care
             services first.
           </p>
           <div className="flex flex-wrap justify-center gap-3 pt-1">

@@ -3,7 +3,7 @@ import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SectionHeader } from "@/components/ui/section-header";
 import { ContactForm } from "@/components/public/ContactForm";
-import { KanpurPinChecker } from "@/components/public/KanpurPinChecker";
+import { ServiceAvailabilitySection } from "@/components/public/ServiceAvailabilitySection";
 import { BRAND } from "@/config/brand";
 import { getLiveServiceAreas } from "@/lib/data/services";
 import { publicEnv } from "@/lib/env";
@@ -12,10 +12,10 @@ import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Contact AGAPI Elder Care in Kanpur — Call or WhatsApp",
-  absoluteTitle: "Contact AGAPI Elder Care in Kanpur | +91 87438 42271",
+  title: "Contact AGAPI Elder Care | +91 87438 42271",
+  absoluteTitle: "Contact AGAPI Elder Care | India Platform (+91 87438 42271)",
   description:
-    "Contact AGAPI's Kanpur elder-care coordination team by phone (+91 87438 42271), WhatsApp, or online inquiry for home nursing and senior support.",
+    "Contact AGAPI's elder-care team by phone (+91 87438 42271), WhatsApp, or online inquiry for booking support, city availability, and family assistance.",
   path: "/contact",
 });
 
@@ -23,21 +23,21 @@ export default async function ContactPage() {
   const liveAreas = await getLiveServiceAreas();
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
-    { name: "Contact", path: "/contact" },
+    { name: "Contact Us", path: "/contact" },
   ]);
 
   return (
-    <div className="bg-[#F5F1E8] py-14 sm:py-16">
+    <div className="bg-[#F5F1E8] pt-14 sm:pt-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12 pb-14">
         <SectionHeader
           as="h1"
           eyebrow="Customer Support"
           title="We Are Here to Help Your Family"
-          description="Have a question about services for your parents in Kanpur, an upcoming booking, or care coordination? Send us a message."
+          description="Have a question about AGAPI services, an upcoming booking, or bringing elder care to your city? Send us a message."
         />
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
@@ -60,10 +60,11 @@ export default async function ContactPage() {
                   <MapPin className="h-4 w-4 mt-1 text-[#173D32] shrink-0" />
                   <div>
                     <p className="font-semibold text-[#282D2A]">
-                      Business &amp; Service Area
+                      Platform Scope &amp; Operations
                     </p>
                     <p>
-                      Agapi — {BRAND.launchCity}, {BRAND.launchState},{" "}
+                      Agapi — Brand Presence: Across India | Currently Serving:{" "}
+                      {BRAND.launchCity}, {BRAND.launchState},{" "}
                       {BRAND.launchCountry}
                     </p>
                   </div>
@@ -140,8 +141,9 @@ export default async function ContactPage() {
           </div>
         </div>
 
-        <KanpurPinChecker areas={liveAreas} />
       </div>
+
+      <ServiceAvailabilitySection areas={liveAreas} />
     </div>
   );
 }

@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { AgapiLogo } from "@/components/brand/AgapiLogo";
-import { BRAND, KANPUR_INITIAL_AREAS } from "@/config/brand";
+import { BRAND } from "@/config/brand";
+import { OPERATIONAL_CITIES } from "@/config/cities";
 import { FOOTER_LINKS } from "@/config/navigation";
 import { publicEnv } from "@/lib/env";
 
 export function Footer() {
-  const sampleLocalities = KANPUR_INITIAL_AREAS.slice(0, 5)
-    .map((a) => `${a.localityName} (${a.pinCode})`)
+  const activeCityNames = OPERATIONAL_CITIES.filter((c) => c.status === "active")
+    .map((c) => `${c.city}, ${c.state}`)
     .join(" · ");
 
   return (
@@ -21,12 +22,19 @@ export function Footer() {
               {BRAND.tagline}
             </p>
             <p className="text-[14px] text-[#DCE5DA] leading-relaxed max-w-sm">
-              {BRAND.coreMessage}
+              AGAPI is building a trusted elder-care platform for families
+              across India. Currently serving {activeCityNames}.
             </p>
             <div className="flex items-start gap-2 text-[12px] text-[#DCE5DA]/85 pt-1">
               <MapPin className="h-4 w-4 text-[#B69A65] shrink-0 mt-0.5" />
-              <span className="tabular-nums">
-                Agapi · Service Area: Kanpur, Uttar Pradesh, India ({sampleLocalities}, and nearby areas).
+              <span>
+                Agapi · Brand Presence: India | Currently Serving:{" "}
+                <Link
+                  href="/elder-care/kanpur"
+                  className="underline hover:text-[#FFFFFF]"
+                >
+                  Kanpur, Uttar Pradesh
+                </Link>
               </span>
             </div>
           </div>

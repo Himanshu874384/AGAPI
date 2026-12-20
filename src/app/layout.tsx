@@ -16,11 +16,11 @@ import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Elder Care Services in Kanpur | AGAPI Senior Citizen Care",
+    default: "AGAPI | Trusted Elder Care Services in India",
     template: `%s | ${BRAND.name}`,
   },
   description:
-    "Trusted elder care & senior citizen care services in Kanpur. AGAPI coordinates home nursing, physiotherapy, lab sample collection, and companionship.",
+    "AGAPI is building a trusted elder-care platform in India, connecting families with professional nursing, physiotherapy, diagnostic collection, and companionship services.",
   robots: {
     index: true,
     follow: true,
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
         url: DEFAULT_OG_IMAGE,
         width: 1200,
         height: 900,
-        alt: "AGAPI Elder Care Services in Kanpur",
+        alt: "AGAPI — Trusted Elder Care Platform in India",
       },
     ],
   },

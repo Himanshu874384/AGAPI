@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: number;
   }[] = [
     { path: "/", changeFrequency: "weekly", priority: 1.0 },
-    { path: "/elder-care-kanpur", changeFrequency: "weekly", priority: 0.95 },
+    { path: "/elder-care/kanpur", changeFrequency: "weekly", priority: 0.95 },
     { path: "/services", changeFrequency: "weekly", priority: 0.9 },
     ...CORE_SERVICES.map((s) => ({
       path: `/services/${s.slug}`,

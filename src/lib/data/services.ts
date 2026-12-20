@@ -47,8 +47,8 @@ export async function getLiveServicesWithPricing(): Promise<ServiceDefinition[]>
           durationLabel: formatDurationLabel(p.duration_minutes),
           pricePaise: p.price_paise,
           note: p.is_indicative
-            ? "Indicative Kanpur launch pricing — confirmed upon review"
-            : "Current Kanpur pricing",
+            ? "Indicative pricing — confirmed upon review"
+            : "Verified service pricing",
         }));
 
       return {

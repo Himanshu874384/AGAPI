@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Info } from "lucide-react";
-import { KanpurPinChecker } from "@/components/public/KanpurPinChecker";
+import { ServiceAvailabilitySection } from "@/components/public/ServiceAvailabilitySection";
 import { ServicesCatalogClient } from "@/components/public/ServicesCatalogClient";
 import { Button } from "@/components/ui/button";
 import { SectionHeader } from "@/components/ui/section-header";
@@ -14,16 +14,17 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Home Elder Care Services in Kanpur",
-  absoluteTitle: "Senior Home Care Services in Kanpur | AGAPI Catalog",
+  title: "Home Elder Care Services | Nursing, Physio & Companionship",
+  absoluteTitle: "Elder Care Services | AGAPI — Home Nursing, Physio & More",
   description:
-    "Explore verified elder care services in Kanpur: home nursing, physiotherapy, authorized lab sample collection, elderly companionship, and family support.",
+    "Explore AGAPI's elder-care service categories: Nursing at Home, Physiotherapy at Home, Pathology Sample Collection via partner labs, and Elderly Companionship.",
   path: "/services",
   keywords: [
-    "Home Care Services for Elderly in Kanpur",
-    "Senior Citizen Care in Kanpur",
-    "Home Nursing Services in Kanpur",
-    "Physiotherapy at Home in Kanpur",
+    "Home Elder Care Services India",
+    "Nursing at Home",
+    "Physiotherapy at Home",
+    "Pathology Sample Collection at Home",
+    "Elderly Companionship",
   ],
 });
 
@@ -49,14 +50,14 @@ export default async function ServicesOverviewPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10 pb-14">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeader
             as="h1"
             align="left"
-            eyebrow="Services in Kanpur"
-            title="Home Elder Care Services in Kanpur"
-            description="Every AGAPI service is clearly scoped, delivered by admin-verified care partners, and documented with family updates."
+            eyebrow="Platform Services"
+            title="Coordinated Elder Care Services at Home"
+            description="Standardized care categories built for families across India—delivered by admin-verified professionals with structured family updates (currently operational in Kanpur, UP)."
           />
 
           <div className="inline-flex items-center gap-2.5 rounded-md border border-[#C6D3C3] bg-[#DCE5DA]/70 px-4 py-2.5 text-[13px] text-[#173D32] shrink-0">
@@ -68,17 +69,19 @@ export default async function ServicesOverviewPage({
         </div>
 
         <ServicesCatalogClient initialQuery={q ?? ""} services={liveServices} />
+      </div>
 
-        <KanpurPinChecker areas={liveAreas} />
+      <ServiceAvailabilitySection areas={liveAreas} />
 
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12">
         <div className="rounded-lg bg-[#102E26] text-[#F5F1E8] p-8 sm:p-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1.5 max-w-xl">
             <h2 className="font-heading text-[24px] sm:text-[28px] font-semibold text-[#FFFFFF]">
               Not sure which service fits your parent&apos;s routine?
             </h2>
             <p className="text-[14px] text-[#DCE5DA]">
-              Read our Kanpur Elder Care guide or share your requirements with
-              our coordination team to structure the right visit schedule.
+              Share your requirements with our team and check city readiness
+              or structure the right care schedule.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -91,8 +94,8 @@ export default async function ServicesOverviewPage({
               className="border-[#F5F1E8]/40 text-[#F5F1E8] hover:bg-[#173D32]"
               asChild
             >
-              <Link href="/elder-care-kanpur">
-                <span>Kanpur Care Guide</span>
+              <Link href="/elder-care/kanpur">
+                <span>Kanpur Service Details</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
