@@ -20,6 +20,7 @@ export function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [authState, setAuthState] = useState<AuthHeaderState>({
     isAuthenticated: false,
@@ -102,19 +103,20 @@ export function Header() {
     e.preventDefault();
     const q = searchQuery.trim();
     setMobileOpen(false);
+    setSearchOpen(false);
     router.push(q ? `/services?q=${encodeURIComponent(q)}` : "/services");
   }
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[#DDD7CA] bg-[#FFFFFF]/95 backdrop-blur-md">
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[72px] max-w-[1360px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
         {/* Left: Logo + Nav */}
-        <div className="flex items-center gap-7 min-w-0">
+        <div className="flex items-center gap-6 2xl:gap-8 shrink-0">
           <AgapiLogo size="md" />
 
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-4 xl:gap-5"
+            className="hidden xl:flex items-center gap-4 2xl:gap-6"
           >
             {PRIMARY_NAV_ITEMS.map((item) => {
               const isActive =
@@ -126,7 +128,7 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "text-[13px] xl:text-[14px] font-medium whitespace-nowrap transition-colors py-1",
+                    "text-[13px] 2xl:text-[14px] font-medium whitespace-nowrap transition-colors py-1",
                     isActive
                       ? "text-[#173D32] border-b-2 border-[#B69A65]"
                       : "text-[#565E59] hover:text-[#173D32]"
@@ -139,22 +141,27 @@ export function Header() {
           </nav>
         </div>
 
-        {/* Right: Refined Search + Auth + Primary CTA */}
-        <div className="hidden lg:flex items-center gap-2.5 shrink-0">
-          <form
-            onSubmit={handleSearch}
-            className="hidden 2xl:flex h-9 w-48 items-center rounded-md border border-[#DDD7CA] bg-[#F5F1E8]/60 px-2.5 focus-within:border-[#173D32] focus-within:bg-[#FFFFFF] transition-colors"
+        {/* Right: Compact Search Trigger + Auth + Primary CTA */}
+        <div className="hidden xl:flex items-center gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={() => setSearchOpen((prev) => !prev)}
+            aria-expanded={searchOpen}
+            aria-label="Search AGAPI services"
+            title="Search services"
+            className={cn(
+              "inline-flex h-9 w-9 items-center justify-center rounded-md border transition-colors cursor-pointer",
+              searchOpen
+                ? "border-[#173D32] bg-[#173D32] text-[#FFFFFF]"
+                : "border-[#DDD7CA] bg-[#F5F1E8]/60 text-[#173D32] hover:bg-[#DCE5DA]/60"
+            )}
           >
-            <Search className="h-3.5 w-3.5 text-[#6E7671] shrink-0" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search services..."
-              aria-label="Search AGAPI services"
-              className="w-full bg-transparent px-2 text-[13px] text-[#282D2A] placeholder:text-[#6E7671] focus:outline-none"
-            />
-          </form>
+            {searchOpen ? (
+              <X className="h-4 w-4" />
+            ) : (
+              <Search className="h-4 w-4" />
+            )}
+          </button>
 
           {authState.isAuthenticated ? (
             <>
@@ -168,7 +175,7 @@ export function Header() {
                 type="button"
                 onClick={handleSignOut}
                 title="Sign out"
-                className="inline-flex h-9 items-center gap-1 px-2 text-[13px] font-medium text-[#565E59] hover:text-[#173D32] cursor-pointer"
+                className="inline-flex h-9 items-center gap-1 px-2 text-[13px] font-medium text-[#565E59] hover:text-[#173D32] cursor-pointer whitespace-nowrap"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span>Sign out</span>
@@ -177,7 +184,7 @@ export function Header() {
           ) : (
             <Link
               href="/login"
-              className="px-2.5 text-[14px] font-medium text-[#282D2A] hover:text-[#173D32] whitespace-nowrap"
+              className="px-2.5 text-[13px] 2xl:text-[14px] font-medium text-[#282D2A] hover:text-[#173D32] whitespace-nowrap"
             >
               Sign in
             </Link>
@@ -188,8 +195,8 @@ export function Header() {
           </Button>
         </div>
 
-        {/* Mobile Menu Trigger */}
-        <div className="flex items-center gap-2 lg:hidden">
+        {/* Mobile / Tablet Menu Trigger */}
+        <div className="flex items-center gap-2 xl:hidden shrink-0">
           <Button variant="primary" size="sm" asChild>
             <Link href="/book">Book Care</Link>
           </Button>
@@ -205,9 +212,35 @@ export function Header() {
         </div>
       </div>
 
+      {/* Expandable Desktop Search Bar */}
+      {searchOpen && (
+        <div className="hidden xl:block border-t border-[#DDD7CA] bg-[#F5F1E8]/85 px-4 py-3 sm:px-6 lg:px-8">
+          <form
+            onSubmit={handleSearch}
+            className="mx-auto flex max-w-2xl items-center gap-2.5"
+          >
+            <div className="flex h-10 flex-1 items-center rounded-md border border-[#C9C1B2] bg-[#FFFFFF] px-3 focus-within:border-[#173D32]">
+              <Search className="h-4 w-4 text-[#6E7671] shrink-0" />
+              <input
+                type="text"
+                autoFocus
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search Home Nursing, Physiotherapy, Pathology, Companionship..."
+                aria-label="Search AGAPI elder care services"
+                className="w-full bg-transparent px-2.5 text-[14px] text-[#282D2A] placeholder:text-[#6E7671] focus:outline-none"
+              />
+            </div>
+            <Button type="submit" variant="primary" size="md">
+              Search
+            </Button>
+          </form>
+        </div>
+      )}
+
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="border-t border-[#DDD7CA] bg-[#FFFFFF] px-4 py-5 lg:hidden space-y-4">
+        <div className="border-t border-[#DDD7CA] bg-[#FFFFFF] px-4 py-5 xl:hidden space-y-4">
           <form
             onSubmit={handleSearch}
             className="flex h-10 w-full items-center rounded-md border border-[#C9C1B2] bg-[#F5F1E8]/50 px-3"
