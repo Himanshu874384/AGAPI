@@ -8,9 +8,10 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Become a Care Partner in Kanpur",
+  title: "Become a Care Partner in Kanpur | AGAPI Care Network",
+  absoluteTitle: "Become a Care Partner in Kanpur | AGAPI Care Network",
   description:
-    "Apply to join AGAPI in Kanpur as a nurse, physiotherapist, pathology collection partner, or elderly care companion.",
+    "Apply to join AGAPI's verified elder-care network in Kanpur as a home nurse, physiotherapist, partner lab phlebotomist, or elderly companion today.",
   path: "/care-partners",
 });
 

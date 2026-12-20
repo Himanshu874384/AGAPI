@@ -67,6 +67,16 @@ export const CORE_SERVICES: ServiceDefinition[] = [
           "Yes. Nurses administer medications or carry out clinical procedures only against a valid written prescription from your parent's treating doctor.",
       },
       {
+        question: "Which neighbourhoods in Kanpur does AGAPI serve for home nursing?",
+        answer:
+          "We coordinate home nursing visits across Civil Lines, Swaroop Nagar, Kakadeo, Kalyanpur, Kidwai Nagar, Govind Nagar, Shastri Nagar, Barra, Lal Bangla, Shyam Nagar, and Kanpur Cantt.",
+      },
+      {
+        question: "Can I book home nursing in Kanpur if I live in another city or abroad?",
+        answer:
+          "Yes. Working children in other cities or overseas can create a family account, submit the booking with their parent's local emergency contact, and read check-in/check-out records and nursing updates remotely.",
+      },
+      {
         question: "Does AGAPI provide a doctor visit along with home nursing?",
         answer:
           "No. AGAPI focuses exclusively on home care coordination (nursing, physiotherapy, partner lab sample collection, and companionship) and does not offer virtual or in-person doctor consultations.",
@@ -134,6 +144,16 @@ export const CORE_SERVICES: ServiceDefinition[] = [
           "Most sessions run between 45 and 60 minutes depending on your parent's stamina and the agreed exercise plan.",
       },
       {
+        question: "Do we need physiotherapy equipment at home before booking?",
+        answer:
+          "No special clinic machines are required for standard mobility, joint stiffness, or balance sessions. Your physiotherapist guides gentle exercises using safe household seating and any doctor-advised aids.",
+      },
+      {
+        question: "Which areas in Kanpur are covered for physiotherapy at home?",
+        answer:
+          "Our verified BPT and MPT physiotherapists cover Civil Lines, Swaroop Nagar, Tilak Nagar, Kakadeo, Kalyanpur, Kidwai Nagar, Govind Nagar, Indira Nagar, and surrounding Kanpur PIN codes.",
+      },
+      {
         question: "Can sessions be scheduled around family work hours?",
         answer:
           "Yes, you can choose preferred morning or afternoon slots during booking, and our Kanpur coordinator confirms the schedule.",
@@ -191,6 +211,16 @@ export const CORE_SERVICES: ServiceDefinition[] = [
         question: "Does AGAPI run its own pathology lab?",
         answer:
           "No. AGAPI coordinates doorstep collection and fulfills diagnostic testing through authorized partner laboratories.",
+      },
+      {
+        question: "Can early-morning fasting blood sample collection be scheduled in Kanpur?",
+        answer:
+          "Yes. You can select early-morning collection slots (starting 7:00 AM–10:00 AM) so senior citizens do not have to delay breakfast or wait in clinic queues.",
+      },
+      {
+        question: "How are lab reports shared with families living outside Kanpur?",
+        answer:
+          "Once the partner laboratory releases the digital report, families receive status visibility and updates directly in their AGAPI dashboard.",
       },
       {
         question: "Can I upload a prescription if I am ordering tests from another city?",
@@ -258,6 +288,16 @@ export const CORE_SERVICES: ServiceDefinition[] = [
         question: "How is Elderly Companionship different from Nursing at Home?",
         answer:
           "Companionship is strictly non-clinical—focused on conversation, walks, reading, outings, and everyday digital help. For vitals, wound care, or prescribed medication support, please book Nursing at Home.",
+      },
+      {
+        question: "Can we request a Hindi-speaking elderly caretaker or companion in Kanpur?",
+        answer:
+          "Yes. Mention your parent's preferred language, hobbies, and daily comfort notes during booking so our Kanpur coordinator matches a suitable screened companion.",
+      },
+      {
+        question: "Can companions accompany seniors to walks, markets, or non-clinical errands?",
+        answer:
+          "Yes, companions support morning or evening walks and family-approved local outings within Kanpur, while non-clinical support excludes clinical procedures.",
       },
       {
         question: "Will I know how my parent's visit went?",

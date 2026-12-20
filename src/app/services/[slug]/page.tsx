@@ -7,6 +7,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
+  MapPin,
   ShieldCheck,
 } from "lucide-react";
 import { FaqAccordion } from "@/components/public/FaqAccordion";
@@ -14,7 +15,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CORE_SERVICES, getServiceBySlug } from "@/config/services";
-import { getLiveServiceBySlug } from "@/lib/data/services";
+import {
+  getLiveServiceAreas,
+  getLiveServiceBySlug,
+} from "@/lib/data/services";
 import {
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
@@ -108,7 +112,10 @@ export default async function ServiceDetailPage({
   params,
 }: ServiceDetailPageProps) {
   const { slug } = await params;
-  const service = await getLiveServiceBySlug(slug);
+  const [service, liveAreas] = await Promise.all([
+    getLiveServiceBySlug(slug),
+    getLiveServiceAreas(),
+  ]);
 
   if (!service) {
     notFound();
@@ -294,12 +301,59 @@ export default async function ServiceDetailPage({
               </CardHeader>
               <CardContent className="space-y-4 text-[14px] text-[#565E59] leading-[1.6]">
                 <p>{service.qualificationsSummary}</p>
+                {service.benefits.length > 0 && (
+                  <ul className="space-y-2 border-t border-[#E8E3D9] pt-3">
+                    {service.benefits.map((benefit) => (
+                      <li
+                        key={benefit}
+                        className="flex items-start gap-2 text-[13px] text-[#282D2A]"
+                      >
+                        <Check className="h-4 w-4 text-[#173D32] shrink-0 mt-0.5" />
+                        <span>{benefit}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 <div className="rounded-md border border-[#B69A65]/40 bg-[#F3EBDC] p-3.5 flex items-start gap-2.5 text-[13px] text-[#6E5629]">
                   <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0" />
                   <span>{service.scopeDisclaimer}</span>
                 </div>
               </CardContent>
             </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Kanpur Neighbourhoods Covered */}
+      <section className="bg-[#FFFFFF] border-b border-[#DDD7CA] py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-5">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="font-heading text-[22px] sm:text-[26px] font-semibold text-[#173D32]">
+                {service.name} Across Kanpur Neighbourhoods
+              </h2>
+              <p className="text-[14px] text-[#565E59] mt-1">
+                Coordinated doorstep visits across active Kanpur Nagar PIN codes.
+              </p>
+            </div>
+            <Link
+              href="/elder-care-kanpur"
+              className="text-[13px] font-medium text-[#173D32] hover:underline shrink-0"
+            >
+              Check Kanpur PIN eligibility →
+            </Link>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {liveAreas.map((area) => (
+              <span
+                key={`${area.localityName}-${area.pinCode}`}
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#DDD7CA] bg-[#F5F1E8]/60 px-3 py-1.5 text-[13px] text-[#282D2A] tabular-nums"
+              >
+                <MapPin className="h-3.5 w-3.5 text-[#173D32]" />
+                <span>{area.localityName}</span>
+                <span className="text-[#6E7671]">({area.pinCode})</span>
+              </span>
+            ))}
           </div>
         </div>
       </section>

@@ -93,6 +93,7 @@ export function buildOrganizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
     name: BRAND.name,
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/images/agapi-logo.png`,
@@ -115,11 +116,12 @@ export function buildOrganizationJsonLd() {
   };
 }
 
-export function buildLocalBusinessJsonLd() {
+export function buildLocalBusinessJsonLd(services?: ServiceDefinition[]) {
   const telephone = `+${publicEnv.supportPhone.replace(/\D/g, "").replace(/^91/, "91-")}`;
   return {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
+    "@id": `${SITE_URL}/#localbusiness`,
     name: "Agapi",
     url: `${SITE_URL}/`,
     image: `${SITE_URL}/images/hero-family-care.jpg`,
@@ -141,6 +143,22 @@ export function buildLocalBusinessJsonLd() {
       addressRegion: "UP",
       addressCountry: "IN",
     },
+    ...(services && services.length > 0
+      ? {
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: "Elder Care Services in Kanpur",
+            itemListElement: services.map((s) => ({
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: `${s.name} in Kanpur`,
+                url: absoluteUrl(`/services/${s.slug}`),
+              },
+            })),
+          },
+        }
+      : {}),
     ...(publicEnv.supportEmail ? { email: publicEnv.supportEmail } : {}),
   };
 }
@@ -149,8 +167,10 @@ export function buildWebSiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
     name: BRAND.name,
     url: `${SITE_URL}/`,
+    publisher: { "@id": `${SITE_URL}/#organization` },
     potentialAction: {
       "@type": "SearchAction",
       target: `${SITE_URL}/services?q={search_term_string}`,
@@ -178,6 +198,7 @@ export function buildServiceJsonLd(
   service: ServiceDefinition,
   path: string
 ) {
+  const telephone = `+${publicEnv.supportPhone.replace(/\D/g, "").replace(/^91/, "91-")}`;
   const lowestPrice =
     service.indicativeTiers.length > 0
       ? Math.min(...service.indicativeTiers.map((t) => t.pricePaise)) / 100
@@ -186,24 +207,46 @@ export function buildServiceJsonLd(
   return {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": `${absoluteUrl(path)}#service`,
     name: `${service.name} in Kanpur`,
     serviceType: service.categoryLabel,
     description: service.shortDescription,
     url: absoluteUrl(path),
     image: `${SITE_URL}${service.imagePath}`,
     provider: {
-      "@type": "Organization",
-      name: BRAND.name,
-      url: SITE_URL,
+      "@type": "LocalBusiness",
+      name: "Agapi",
+      url: `${SITE_URL}/`,
+      telephone,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: BRAND.launchCity,
+        addressRegion: BRAND.launchState,
+        addressCountry: "IN",
+      },
     },
     areaServed: {
       "@type": "City",
-      name: BRAND.launchCity,
-      containedInPlace: {
-        "@type": "State",
-        name: BRAND.launchState,
-      },
+      name: "Kanpur",
+      addressRegion: "UP",
+      addressCountry: "IN",
     },
+    ...(service.indicativeTiers.length > 0
+      ? {
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: `${service.name} Options in Kanpur`,
+            itemListElement: service.indicativeTiers.map((tier) => ({
+              "@type": "Offer",
+              name: tier.tierName,
+              priceCurrency: "INR",
+              price: String(tier.pricePaise / 100),
+              availability: "https://schema.org/InStock",
+              url: absoluteUrl(`/book?service=${service.slug}`),
+            })),
+          },
+        }
+      : {}),
     ...(lowestPrice !== null
       ? {
           offers: {

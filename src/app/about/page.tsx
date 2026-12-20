@@ -18,9 +18,10 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "About AGAPI — Elder Care Mission in Kanpur",
+  title: "About AGAPI | Elder Care Services Mission in Kanpur",
+  absoluteTitle: "About AGAPI | Elder Care Services Mission in Kanpur",
   description:
-    "AGAPI was created with a simple belief: the people who cared for us throughout our lives deserve dependable care when they need it most.",
+    "Learn AGAPI's mission for dependable elder care in Kanpur: verified nurses, physiotherapists, lab partners, companions, and regular family updates.",
   path: "/about",
   keywords: ["About AGAPI", "Elder Care Services in Kanpur"],
 });

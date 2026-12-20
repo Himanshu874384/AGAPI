@@ -143,7 +143,7 @@ export default async function HomePage() {
 
   const jsonLdScripts = [
     buildOrganizationJsonLd(),
-    buildLocalBusinessJsonLd(),
+    buildLocalBusinessJsonLd(liveServices),
     buildWebSiteJsonLd(),
     buildFaqJsonLd(GENERAL_FAQS),
   ];
@@ -377,8 +377,22 @@ export default async function HomePage() {
 
       {/* 6. KANPUR PIN CHECKER */}
       <section className="bg-[#F5F1E8] py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-5">
           <KanpurPinChecker areas={liveAreas} />
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between text-[13px] text-[#565E59] px-1">
+            <p>
+              Active Kanpur coverage:{" "}
+              <span className="text-[#282D2A] font-medium">
+                {liveAreas.map((a) => a.localityName).join(", ")}
+              </span>
+            </p>
+            <Link
+              href="/elder-care-kanpur"
+              className="font-medium text-[#173D32] hover:underline shrink-0"
+            >
+              View full Kanpur PIN directory →
+            </Link>
+          </div>
         </div>
       </section>
 

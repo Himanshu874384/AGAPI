@@ -65,7 +65,7 @@ export default async function ElderCareKanpurPage() {
       { name: "Home", path: "/" },
       { name: "Elder Care in Kanpur", path: "/elder-care-kanpur" },
     ]),
-    buildLocalBusinessJsonLd(),
+    buildLocalBusinessJsonLd(liveServices),
     buildFaqJsonLd(GENERAL_FAQS),
   ];
 
