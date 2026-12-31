@@ -6,11 +6,9 @@ export interface NavItem {
 export const PRIMARY_NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Our Services", href: "/services" },
-  { label: "How It Works", href: "/how-it-works" },
-  { label: "Family Care", href: "/family-care" },
-  { label: "About AGAPI", href: "/about" },
-  { label: "Become a Care Partner", href: "/care-partners" },
-  { label: "Contact Us", href: "/contact" },
+  { label: "Membership Plans", href: "/membership" },
+  { label: "About Us", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const FOOTER_LINKS = {
@@ -25,6 +23,7 @@ export const FOOTER_LINKS = {
   ],
   families: [
     { label: "Home", href: "/" },
+    { label: "Membership Plans", href: "/membership" },
     { label: "Kanpur Service Availability", href: "/elder-care/kanpur" },
     { label: "Family Care Overview", href: "/family-care" },
     { label: "How It Works", href: "/how-it-works" },

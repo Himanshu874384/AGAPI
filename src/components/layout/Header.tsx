@@ -123,10 +123,14 @@ export function Header() {
                 item.href === "/"
                   ? pathname === "/"
                   : pathname.startsWith(item.href);
+              const href =
+                item.href === "/membership" && pathname === "/"
+                  ? "#membership-plans"
+                  : item.href;
               return (
                 <Link
                   key={item.href}
-                  href={item.href}
+                  href={href}
                   className={cn(
                     "text-[13px] 2xl:text-[14px] font-medium whitespace-nowrap transition-colors py-1",
                     isActive
@@ -261,10 +265,14 @@ export function Header() {
                 item.href === "/"
                   ? pathname === "/"
                   : pathname.startsWith(item.href);
+              const href =
+                item.href === "/membership" && pathname === "/"
+                  ? "#membership-plans"
+                  : item.href;
               return (
                 <Link
                   key={item.href}
-                  href={item.href}
+                  href={href}
                   onClick={() => setMobileOpen(false)}
                   className={cn(
                     "rounded-md px-3 py-2.5 text-[14px] font-medium transition-colors",

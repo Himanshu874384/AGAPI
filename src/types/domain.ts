@@ -81,3 +81,67 @@ export interface ServiceAreaSeed {
   pinCode: string;
   isActive: boolean;
 }
+
+export interface MembershipSettings {
+  id: string;
+  sectionEyebrow: string;
+  sectionHeading: string;
+  sectionSupportingText: string;
+  coordinatorCtaLabel: string;
+  purposeHeading: string;
+  companionshipExplanation: string;
+  nursingExplanation: string;
+  ninetyMinFaqQuestion: string;
+  ninetyMinFaqAnswer: string;
+}
+
+export interface MembershipPlan {
+  id: string;
+  slug: string;
+  name: string;
+  monthlyPricePaise: number;
+  billingPeriodLabel: string;
+  description: string;
+  badgeLabel: string | null;
+  isPopular: boolean;
+  ctaLabel: string;
+  companionshipSessionsCount: number;
+  companionshipSessionMinutes: number;
+  nursingVisitsCount: number;
+  nursingVisitMinutes: number;
+  nursingSupportSummary: string;
+  extendedShiftSummary: string;
+  coordinatorVisitsCount: number;
+  familyUpdatesSummary: string;
+  priorityBooking: boolean;
+  includedItems: string[];
+  isActive: boolean;
+  displayOrder: number;
+}
+
+export interface MembershipComparisonRow {
+  id: string;
+  rowKey: string;
+  featureLabel: string;
+  planValues: Record<string, string>;
+  isActive: boolean;
+  displayOrder: number;
+}
+
+export interface MembershipFaqItem {
+  id: string;
+  category: string;
+  serviceSlug: string | null;
+  question: string;
+  answer: string;
+  isPublished: boolean;
+  displayOrder: number;
+}
+
+export interface MembershipCatalogPayload {
+  settings: MembershipSettings;
+  plans: MembershipPlan[];
+  comparisonRows: MembershipComparisonRow[];
+  faqs: MembershipFaqItem[];
+  migrationPending: boolean;
+}

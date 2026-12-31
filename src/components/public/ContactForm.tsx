@@ -5,13 +5,17 @@ import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FieldLabel, Input, Textarea } from "@/components/ui/input";
 
-export function ContactForm() {
+export function ContactForm({ initialPlan }: { initialPlan?: string }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [topic, setTopic] = useState("general_query");
   const [bookingRef, setBookingRef] = useState("");
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState(
+    initialPlan
+      ? `I would like to enquire about the ${initialPlan} membership plan for my parent.`
+      : ""
+  );
   const [status, setStatus] = useState<
     "idle" | "submitting" | "submitted" | "error"
   >("idle");

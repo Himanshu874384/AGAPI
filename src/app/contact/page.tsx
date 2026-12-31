@@ -19,8 +19,15 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/contact",
 });
 
-export default async function ContactPage() {
-  const liveAreas = await getLiveServiceAreas();
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ plan?: string }>;
+}) {
+  const [{ plan }, liveAreas] = await Promise.all([
+    searchParams,
+    getLiveServiceAreas(),
+  ]);
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
     { name: "Contact Us", path: "/contact" },
@@ -46,7 +53,7 @@ export default async function ContactPage() {
               <CardTitle>Send a Support or Care Inquiry</CardTitle>
             </CardHeader>
             <CardContent>
-              <ContactForm />
+              <ContactForm initialPlan={plan} />
             </CardContent>
           </Card>
 
