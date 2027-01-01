@@ -9,34 +9,34 @@ export interface InsightItem {
 
 /**
  * Curated platform announcements and practical elder-care guides.
- * Uses only factual platform information (no fabricated dates or statistics).
+ * Links directly to published editorial guides in /blog.
  */
 export const HOME_INSIGHTS: InsightItem[] = [
   {
-    id: "kanpur-launch",
-    tag: "Platform Update",
-    title: "Now Operational in Kanpur — Building Across India",
+    id: "choose-caretaker",
+    tag: "Family Checklist",
+    title: "How to Choose the Right Elderly Caretaker",
     summary:
-      "AGAPI has launched home nursing, physiotherapy, partner lab collection, and elderly companionship across 14 Kanpur PIN zones as the foundation for wider expansion.",
-    href: "/elder-care/kanpur",
-    linkLabel: "Check Kanpur availability",
+      "What families should check—from credential review and language compatibility to emergency escalation and transparent visit logging.",
+    href: "/blog/how-to-choose-the-right-elderly-caretaker",
+    linkLabel: "Read caretaker checklist",
   },
   {
-    id: "visit-purpose",
-    tag: "Care Guide",
-    title: "Companionship vs. 90-Minute Nursing Visits",
+    id: "nursing-vs-caretaker",
+    tag: "Care Scope",
+    title: "Home Nursing vs. Elderly Caretaker: Key Differences",
     summary:
-      "Learn how non-clinical companionship supports daily emotional wellbeing and why scheduled 90-minute nursing sessions focus clinical care effectively.",
-    href: "/membership#purpose",
-    linkLabel: "Read visit breakdown",
+      "Understand when your parent needs a qualified ANM/GNM home nurse versus non-clinical daily assistance or companionship.",
+    href: "/blog/home-nursing-vs-elderly-caretaker",
+    linkLabel: "Compare care scopes",
   },
   {
-    id: "remote-coordination",
-    tag: "Family Guide",
-    title: "Coordinating Parents' Care From Another City",
+    id: "living-away",
+    tag: "Remote Families",
+    title: "How to Support Ageing Parents When Living Away",
     summary:
-      "How outstation and NRI families maintain separate parent profiles, verify Kanpur eligibility, and receive timestamped check-in and visit updates.",
-    href: "/family-care",
-    linkLabel: "Explore Family Care",
+      "Practical ways adult children in other cities or abroad can organize trusted routines, emergency contacts, and home care updates.",
+    href: "/blog/how-to-support-ageing-parents-living-away",
+    linkLabel: "Read remote care guide",
   },
 ];

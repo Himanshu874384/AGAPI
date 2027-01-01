@@ -1,9 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LayoutDashboard, LogOut, Menu, Search, X } from "lucide-react";
+import {
+  ChevronDown,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  Search,
+  X,
+} from "lucide-react";
 import { AgapiLogo } from "@/components/brand/AgapiLogo";
 import { Button } from "@/components/ui/button";
 import { PRIMARY_NAV_ITEMS } from "@/config/navigation";
@@ -16,10 +23,23 @@ interface AuthHeaderState {
   portalLabel: string;
 }
 
+const SERVICE_CHILD_PATHS = [
+  "/services",
+  "/elder-care",
+  "/elderly-caretaker",
+  "/home-nursing",
+  "/physiotherapy-at-home",
+  "/elderly-companionship",
+];
+
 export function Header() {
   const pathname = usePathname();
   const router = useRouter();
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [servicesMenuOpen, setServicesMenuOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [authState, setAuthState] = useState<AuthHeaderState>({
@@ -27,6 +47,34 @@ export function Header() {
     portalHref: "/dashboard",
     portalLabel: "Dashboard",
   });
+
+  useEffect(() => {
+    setServicesMenuOpen(false);
+    setMobileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    function handleOutsideClick(e: MouseEvent) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target as Node)
+      ) {
+        setServicesMenuOpen(false);
+      }
+    }
+    function handleEscape(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setServicesMenuOpen(false);
+        setSearchOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
 
   useEffect(() => {
     let mounted = true;
@@ -119,14 +167,89 @@ export function Header() {
             className="hidden xl:flex items-center gap-6 2xl:gap-7"
           >
             {PRIMARY_NAV_ITEMS.map((item) => {
+              const hasChildren = Boolean(item.children?.length);
+              const isServicesGroup =
+                item.href === "/services" &&
+                SERVICE_CHILD_PATHS.some((p) => pathname.startsWith(p));
               const isActive =
                 item.href === "/"
                   ? pathname === "/"
+                  : hasChildren
+                  ? isServicesGroup
                   : pathname.startsWith(item.href);
+
+              if (hasChildren && item.children) {
+                return (
+                  <div
+                    key={item.href}
+                    ref={dropdownRef}
+                    className="relative"
+                    onMouseEnter={() => setServicesMenuOpen(true)}
+                    onMouseLeave={() => setServicesMenuOpen(false)}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setServicesMenuOpen((prev) => !prev)}
+                      aria-expanded={servicesMenuOpen}
+                      aria-haspopup="true"
+                      className={cn(
+                        "inline-flex items-center gap-1 text-[13px] 2xl:text-[14px] font-medium whitespace-nowrap transition-colors py-1 cursor-pointer",
+                        isActive
+                          ? "text-[#173D32] border-b-2 border-[#B69A65]"
+                          : "text-[#565E59] hover:text-[#173D32]"
+                      )}
+                    >
+                      <span>{item.label}</span>
+                      <ChevronDown
+                        className={cn(
+                          "h-3.5 w-3.5 transition-transform duration-150",
+                          servicesMenuOpen && "rotate-180"
+                        )}
+                      />
+                    </button>
+
+                    {servicesMenuOpen && (
+                      <div className="absolute left-0 top-full pt-2 w-[320px] z-50">
+                        <div className="rounded-lg border border-[#DDD7CA] bg-[#FFFFFF] p-2 shadow-lg">
+                          <div className="grid grid-cols-1 gap-0.5">
+                            {item.children.map((sub) => {
+                              const subActive = pathname === sub.href;
+                              return (
+                                <Link
+                                  key={sub.href}
+                                  href={sub.href}
+                                  onClick={() => setServicesMenuOpen(false)}
+                                  className={cn(
+                                    "rounded-md px-3 py-2 transition-colors",
+                                    subActive
+                                      ? "bg-[#DCE5DA]/60 text-[#173D32]"
+                                      : "hover:bg-[#F5F1E8]"
+                                  )}
+                                >
+                                  <p className="text-[13px] font-semibold text-[#173D32]">
+                                    {sub.label}
+                                  </p>
+                                  {sub.description && (
+                                    <p className="text-[12px] text-[#565E59] leading-snug mt-0.5">
+                                      {sub.description}
+                                    </p>
+                                  )}
+                                </Link>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
               const href =
                 item.href === "/membership" && pathname === "/"
                   ? "#membership-plans"
                   : item.href;
+
               return (
                 <Link
                   key={item.href}
@@ -230,7 +353,7 @@ export function Header() {
                 autoFocus
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search Home Nursing, Physiotherapy, Pathology, Companionship..."
+                placeholder="Search Home Nursing, Caretaker, Physiotherapy, Companionship..."
                 aria-label="Search AGAPI elder care services"
                 className="w-full bg-transparent px-2.5 text-[14px] text-[#282D2A] placeholder:text-[#6E7671] focus:outline-none"
               />
@@ -244,7 +367,7 @@ export function Header() {
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="border-t border-[#DDD7CA] bg-[#FFFFFF] px-4 py-5 xl:hidden space-y-4">
+        <div className="border-t border-[#DDD7CA] bg-[#FFFFFF] px-4 py-5 xl:hidden space-y-4 max-h-[80vh] overflow-y-auto">
           <form
             onSubmit={handleSearch}
             className="flex h-10 w-full items-center rounded-md border border-[#C9C1B2] bg-[#F5F1E8]/50 px-3"
@@ -254,21 +377,69 @@ export function Header() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search nursing, physio, care..."
+              placeholder="Search nursing, caretaker, physio..."
               className="w-full bg-transparent px-2.5 text-[14px] text-[#282D2A] placeholder:text-[#6E7671] focus:outline-none"
             />
           </form>
 
           <nav aria-label="Mobile Navigation" className="flex flex-col space-y-1">
             {PRIMARY_NAV_ITEMS.map((item) => {
+              const hasChildren = Boolean(item.children?.length);
               const isActive =
                 item.href === "/"
                   ? pathname === "/"
                   : pathname.startsWith(item.href);
+
+              if (hasChildren && item.children) {
+                return (
+                  <div key={item.href} className="space-y-1">
+                    <button
+                      type="button"
+                      onClick={() => setMobileServicesOpen((prev) => !prev)}
+                      aria-expanded={mobileServicesOpen}
+                      className={cn(
+                        "flex w-full items-center justify-between rounded-md px-3 py-2.5 text-[14px] font-medium transition-colors",
+                        isActive
+                          ? "bg-[#DCE5DA]/60 text-[#173D32]"
+                          : "text-[#282D2A] hover:bg-[#F5F1E8]"
+                      )}
+                    >
+                      <span>{item.label}</span>
+                      <ChevronDown
+                        className={cn(
+                          "h-4 w-4 transition-transform",
+                          mobileServicesOpen && "rotate-180"
+                        )}
+                      />
+                    </button>
+                    {mobileServicesOpen && (
+                      <div className="ml-3 flex flex-col space-y-1 border-l border-[#DDD7CA] pl-3">
+                        {item.children.map((sub) => (
+                          <Link
+                            key={sub.href}
+                            href={sub.href}
+                            onClick={() => setMobileOpen(false)}
+                            className={cn(
+                              "rounded-md px-3 py-2 text-[13px] font-medium transition-colors",
+                              pathname === sub.href
+                                ? "bg-[#DCE5DA]/60 text-[#173D32]"
+                                : "text-[#565E59] hover:bg-[#F5F1E8] hover:text-[#173D32]"
+                            )}
+                          >
+                            {sub.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
               const href =
                 item.href === "/membership" && pathname === "/"
                   ? "#membership-plans"
                   : item.href;
+
               return (
                 <Link
                   key={item.href}

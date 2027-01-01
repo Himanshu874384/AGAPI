@@ -42,7 +42,7 @@ export function Footer() {
           {/* Services */}
           <div className="lg:col-span-3 space-y-4">
             <h3 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#B69A65]">
-              Our Services
+              Services &amp; Care Guides
             </h3>
             <ul className="space-y-2.5 text-[14px] text-[#DCE5DA]">
               {FOOTER_LINKS.services.map((link) => (

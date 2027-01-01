@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Check, MapPin } from "lucide-react";
+import { ArrowRight, Check, MapPin, ShieldCheck } from "lucide-react";
 import {
   FamilyUpdateIcon,
   KanpurPinIcon,
@@ -11,6 +11,7 @@ import {
 import { CustomerReviewsSection } from "@/components/public/CustomerReviewsSection";
 import { FaqAccordion } from "@/components/public/FaqAccordion";
 import { MembershipPlansShowcase } from "@/components/public/MembershipPlansShowcase";
+import { ServiceAvailabilitySection } from "@/components/public/ServiceAvailabilitySection";
 import { ServicesCarousel } from "@/components/public/ServicesCarousel";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -19,7 +20,7 @@ import { BRAND } from "@/config/brand";
 import { GENERAL_FAQS } from "@/config/faqs";
 import { HOME_INSIGHTS } from "@/config/insights";
 import { getLiveMembershipCatalog } from "@/lib/data/memberships";
-import { getLiveServicesWithPricing } from "@/lib/data/services";
+import { getLiveServiceAreas, getLiveServicesWithPricing } from "@/lib/data/services";
 import {
   buildFaqJsonLd,
   buildLocalBusinessJsonLd,
@@ -32,17 +33,19 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "AGAPI | Trusted Elder Care Services in India",
-  absoluteTitle: "AGAPI | Trusted Elder Care Services in India",
+  title: "Elder Care at Home | Trusted Elderly Care Services – Agapi",
+  absoluteTitle: "Elder Care at Home | Trusted Elderly Care Services – Agapi",
   description:
-    "AGAPI is building a trusted elder-care platform in India, connecting families with professional nursing, physiotherapy, diagnostic collection, and companionship services.",
+    "Trusted elder care at home in India. AGAPI connects families with verified home nurses, physiotherapists, pathology collection, and companionship—serving Kanpur.",
   path: "/",
   keywords: [
-    "Elder Care Services in India",
-    "Elder Care Membership Plans India",
-    "Home Nursing Services India",
-    "Elderly Companionship Services India",
-    "Elder Care Services in Kanpur",
+    "elder care at home",
+    "elderly care services in India",
+    "home nursing services",
+    "elderly caretaker at home",
+    "physiotherapy at home",
+    "elderly companionship services",
+    "elder care services in Kanpur",
   ],
 });
 
@@ -100,10 +103,34 @@ const FOUR_STEP_WORKFLOW = [
   },
 ] as const;
 
+const TRUST_AND_SAFETY_STANDARDS = [
+  {
+    title: "Admin-Controlled Partner Approval",
+    description:
+      "Applying to become an AGAPI Care Partner never grants automatic access. Administrators review IDs and professional qualifications before activation.",
+  },
+  {
+    title: "Check-In & Check-Out Accountability",
+    description:
+      "Assigned professionals record session arrival and completion logs so families near and far see verified visit timings.",
+  },
+  {
+    title: "Mandatory Emergency Contact & Consent",
+    description:
+      "Every parent profile records a local emergency contact alongside explicit digital family consent before care coordination begins.",
+  },
+  {
+    title: "Strict Clinical Boundaries",
+    description:
+      "Non-clinical companionship is kept separate from licensed nursing. AGAPI does not offer virtual or in-person doctor consultations.",
+  },
+] as const;
+
 export default async function HomePage() {
-  const [membershipCatalog, liveServices] = await Promise.all([
+  const [membershipCatalog, liveServices, liveAreas] = await Promise.all([
     getLiveMembershipCatalog(false),
     getLiveServicesWithPricing(),
+    getLiveServiceAreas(),
   ]);
 
   let faqItems = [...GENERAL_FAQS];
@@ -160,15 +187,14 @@ export default async function HomePage() {
                 <span>{BRAND.name} · {BRAND.tagline}</span>
               </div>
 
-              <h1 className="font-heading text-[32px] sm:text-[42px] lg:text-[46px] font-semibold leading-[1.14] text-[#173D32]">
-                Your Parents Deserve More Than Just Care. They Deserve Someone
-                Who Cares.
+              <h1 className="font-heading text-[34px] sm:text-[42px] lg:text-[48px] font-semibold leading-[1.13] text-[#173D32]">
+                Compassionate Elder Care, Wherever Home Is.
               </h1>
 
               <p className="text-[16px] text-[#565E59] leading-[1.65] max-w-xl">
-                AGAPI connects families across India with verified companions,
-                home nurses, physiotherapists, and diagnostic support—bringing
-                dependable care and family updates home.
+                Agapi makes quality elderly care more accessible through trusted
+                care professionals, personalised assistance and dependable support
+                for families. Currently serving families in Kanpur.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -191,7 +217,7 @@ export default async function HomePage() {
                 <span className="inline-flex items-center gap-1.5">
                   <MapPin className="h-4 w-4 text-[#173D32]" />
                   <span>
-                    Currently serving{" "}
+                    Operational city:{" "}
                     <Link
                       href="/elder-care/kanpur"
                       className="font-medium text-[#173D32] underline"
@@ -219,7 +245,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 2. SERVICES CAROUSEL */}
+      {/* 2. MAIN SERVICES */}
       <ServicesCarousel services={liveServices} />
 
       {/* 3. WHY CHOOSE AGAPI */}
@@ -254,17 +280,14 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 4. MEMBERSHIP PLANS */}
-      <MembershipPlansShowcase catalog={membershipCatalog} mode="homepage" />
-
-      {/* 5. HOW IT WORKS (4 Steps) */}
+      {/* 4. HOW AGAPI WORKS */}
       <section className="bg-[#DCE5DA]/50 border-b border-[#C6D3C3] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeader
               align="left"
               eyebrow="Simple Process"
-              title="How It Works"
+              title="How AGAPI Works"
               description="Four calm, guided steps from service selection to verified family updates."
             />
             <Link
@@ -295,39 +318,42 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 6. UPDATES & INSIGHTS */}
-      <section className="bg-[#F5F1E8] border-b border-[#DDD7CA] py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
-          <SectionHeader
-            eyebrow="Updates & Insights"
-            title="Guides & Platform Announcements"
-            description="Practical resources for families planning safe, respectful home care for aging parents."
-          />
+      {/* 5. MEMBERSHIP PLANS */}
+      <MembershipPlansShowcase catalog={membershipCatalog} mode="homepage" />
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {HOME_INSIGHTS.map((article) => (
-              <Card key={article.id} className="bg-[#FFFFFF]">
-                <CardContent className="p-6 flex h-full flex-col justify-between space-y-5">
-                  <div className="space-y-2.5">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7A6336]">
-                      {article.tag}
-                    </p>
-                    <h3 className="font-heading text-[18px] font-semibold text-[#173D32] leading-snug">
-                      <Link href={article.href} className="hover:underline">
-                        {article.title}
-                      </Link>
+      {/* 6. TRUST AND SAFETY */}
+      <section className="bg-[#F5F1E8] border-t border-[#DDD7CA] py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <SectionHeader
+              align="left"
+              eyebrow="Trust & Safety"
+              title="Built Around Accountability at Your Parent's Doorstep"
+              description="Clear screening protocols, explicit family consent, and transparent scope boundaries before every visit."
+            />
+            <Link
+              href="/elder-care"
+              className="text-[13px] font-semibold text-[#173D32] hover:underline shrink-0"
+            >
+              Explore elder care standards →
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            {TRUST_AND_SAFETY_STANDARDS.map((item) => (
+              <Card key={item.title} className="bg-[#FFFFFF]">
+                <CardContent className="p-6 flex items-start gap-4">
+                  <div className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#DCE5DA] text-[#173D32]">
+                    <ShieldCheck className="h-5 w-5" />
+                  </div>
+                  <div className="space-y-1.5">
+                    <h3 className="font-heading text-[16px] font-semibold text-[#173D32]">
+                      {item.title}
                     </h3>
-                    <p className="text-[14px] text-[#565E59] leading-[1.6]">
-                      {article.summary}
+                    <p className="text-[13px] text-[#565E59] leading-[1.6]">
+                      {item.description}
                     </p>
                   </div>
-                  <Link
-                    href={article.href}
-                    className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#173D32] hover:underline"
-                  >
-                    <span>{article.linkLabel}</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
                 </CardContent>
               </Card>
             ))}
@@ -335,8 +361,14 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 7. FAQS */}
-      <section className="bg-[#FFFFFF] py-16">
+      {/* 7. CURRENT SERVICE AVAILABILITY */}
+      <ServiceAvailabilitySection areas={liveAreas} />
+
+      {/* 8. GENUINE TESTIMONIALS (Verified Supabase reviews only) */}
+      <CustomerReviewsSection />
+
+      {/* 9. FAQS & CARE GUIDES */}
+      <section className="bg-[#FFFFFF] border-t border-[#DDD7CA] py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
           <SectionHeader
             eyebrow="Common Questions"
@@ -354,8 +386,84 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 8. CUSTOMER REVIEWS (Genuine reviews only) */}
-      <CustomerReviewsSection />
+      {/* Elder Care Guides & Resources */}
+      <section className="bg-[#F5F1E8] border-t border-[#DDD7CA] py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <SectionHeader
+              align="left"
+              eyebrow="Updates & Guides"
+              title="Practical Elder Care Resources for Families"
+              description="Clear guidance for choosing home care, understanding clinical boundaries, and supporting parents from afar."
+            />
+            <Link
+              href="/blog"
+              className="text-[13px] font-semibold text-[#173D32] hover:underline shrink-0"
+            >
+              Browse all care articles →
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {HOME_INSIGHTS.map((article) => (
+              <Card key={article.id} className="bg-[#FFFFFF]">
+                <CardContent className="p-6 flex h-full flex-col justify-between space-y-4">
+                  <div className="space-y-2">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7A6336]">
+                      {article.tag}
+                    </p>
+                    <h3 className="font-heading text-[17px] font-semibold text-[#173D32] leading-snug">
+                      <Link href={article.href} className="hover:underline">
+                        {article.title}
+                      </Link>
+                    </h3>
+                    <p className="text-[13px] text-[#565E59] leading-[1.6]">
+                      {article.summary}
+                    </p>
+                  </div>
+                  <Link
+                    href={article.href}
+                    className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#173D32] hover:underline"
+                  >
+                    <span>{article.linkLabel}</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 10. FINAL BOOKING CTA */}
+      <section className="bg-[#173D32] py-16 text-[#F5F1E8]">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center space-y-5">
+          <h2 className="font-heading text-[28px] sm:text-[36px] font-semibold text-[#FFFFFF] leading-tight">
+            Give Your Loved Ones the Care They Deserve.
+          </h2>
+          <p className="text-[15px] sm:text-[16px] text-[#DCE5DA] max-w-2xl mx-auto leading-[1.65]">
+            Whether you need scheduled nursing support, gentle home
+            physiotherapy, or dependable elderly companionship, our coordination
+            team is ready to help your family.
+          </p>
+          <div className="flex flex-wrap justify-center gap-3 pt-2">
+            <Button variant="accent" size="lg" asChild>
+              <Link href="/book">
+                <span>Book a Service</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Button>
+            <Button
+              variant="outline"
+              size="lg"
+              className="border-[#F5F1E8]/40 bg-transparent text-[#FFFFFF] hover:bg-[#102E26]"
+              asChild
+            >
+              <Link href="/contact">Talk to AGAPI</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

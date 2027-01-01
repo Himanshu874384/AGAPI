@@ -271,3 +271,35 @@ export function buildFaqJsonLd(
     })),
   };
 }
+
+export function buildArticleJsonLd(article: {
+  title: string;
+  description: string;
+  path: string;
+  image: string;
+  publishedAt: string;
+  updatedAt?: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.description,
+    url: absoluteUrl(article.path),
+    image: `${SITE_URL}${article.image}`,
+    datePublished: article.publishedAt,
+    dateModified: article.updatedAt ?? article.publishedAt,
+    author: {
+      "@type": "Organization",
+      name: "AGAPI Care Editorial Team",
+      url: `${SITE_URL}/about`,
+    },
+    publisher: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": absoluteUrl(article.path),
+    },
+  };
+}
