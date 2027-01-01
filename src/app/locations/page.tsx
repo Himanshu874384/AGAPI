@@ -91,14 +91,14 @@ export default async function LocationsHubPage() {
 
                     <div className="flex flex-wrap gap-3 pt-1">
                       <Button variant="primary" size="md" asChild>
-                        <Link href="/locations/kanpur">
-                          <span>View Kanpur PIN Zones</span>
+                        <Link href="/elder-care/kanpur">
+                          <span>View Kanpur Services &amp; PIN Zones</span>
                           <ArrowRight className="h-4 w-4" />
                         </Link>
                       </Button>
                       <Button variant="outline" size="md" asChild>
-                        <Link href="/elder-care/kanpur">
-                          Kanpur Care Guide
+                        <Link href="/book">
+                          Book Care in {city.city}
                         </Link>
                       </Button>
                     </div>

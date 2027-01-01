@@ -62,7 +62,7 @@ export default async function FaqPage() {
           description="Everything families ask about AGAPI's elder-care platform, active availability in Kanpur, and care partner vetting."
         />
 
-        <FaqAccordion items={faqItems} />
+        <FaqAccordion items={faqItems} headingAs="h2" />
 
         <div className="text-center pt-4 space-y-3">
           <p className="text-[14px] text-[#565E59]">

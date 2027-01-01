@@ -21,7 +21,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/membership", changeFrequency: "weekly", priority: 0.95 },
     { path: "/elder-care/kanpur", changeFrequency: "weekly", priority: 0.95 },
     { path: "/locations", changeFrequency: "weekly", priority: 0.85 },
-    { path: "/locations/kanpur", changeFrequency: "weekly", priority: 0.85 },
     { path: "/services", changeFrequency: "weekly", priority: 0.9 },
     ...CORE_SERVICES.map((s) => ({
       path: `/services/${s.slug}`,

@@ -95,7 +95,7 @@ export default function FamilyCarePage() {
                 </Link>
               </Button>
               <Button variant="outline" size="lg" asChild>
-                <Link href="/dashboard">Open Family Dashboard</Link>
+                <Link href="/book">Book Elder Care Service</Link>
               </Button>
             </div>
           </div>

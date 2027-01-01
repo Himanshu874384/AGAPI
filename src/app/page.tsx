@@ -36,7 +36,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Elder Care at Home | Trusted Elderly Care Services – Agapi",
   absoluteTitle: "Elder Care at Home | Trusted Elderly Care Services – Agapi",
   description:
-    "Trusted elder care at home in India. AGAPI connects families with verified home nurses, physiotherapists, pathology collection, and companionship—serving Kanpur.",
+    "Trusted elder care at home in India. AGAPI connects families with verified home nurses, physiotherapists, lab collection & companionship—serving Kanpur.",
   path: "/",
   keywords: [
     "elder care at home",

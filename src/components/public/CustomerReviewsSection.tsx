@@ -111,6 +111,7 @@ export async function CustomerReviewsSection() {
           </div>
           <Link
             href="/dashboard"
+            rel="nofollow"
             className="text-[13px] font-medium text-[#173D32] hover:underline shrink-0"
           >
             Family Dashboard →

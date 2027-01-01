@@ -14,10 +14,10 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Home Elder Care Services | Nursing, Physio & Companionship",
+  title: "Elder Care Services | AGAPI — Home Nursing, Physio & More",
   absoluteTitle: "Elder Care Services | AGAPI — Home Nursing, Physio & More",
   description:
-    "Explore AGAPI's elder-care service categories: Nursing at Home, Physiotherapy at Home, Pathology Sample Collection via partner labs, and Elderly Companionship.",
+    "Browse AGAPI's home elder-care services: Nursing at Home, Physiotherapy, Partner Pathology Sample Collection & Elderly Companionship. Serving Kanpur.",
   path: "/services",
   keywords: [
     "Home Elder Care Services India",

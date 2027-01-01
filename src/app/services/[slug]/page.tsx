@@ -38,53 +38,71 @@ const SERVICE_SEO_META: Record<
   { absoluteTitle: string; title: string; h1: string; description: string; keywords: string[] }
 > = {
   "nursing-at-home": {
-    absoluteTitle: "Nursing at Home | Senior Home Care in India | AGAPI",
-    title: "Nursing at Home",
-    h1: "Nursing at Home",
+    absoluteTitle: "Nursing at Home Pricing & Booking in Kanpur | AGAPI",
+    title: "Nursing at Home in Kanpur",
+    h1: "Nursing at Home — Pricing & Booking",
     description:
-      "Book verified nursing at home for elderly parents. Post-hospital care, vital checks, wound dressing, and prescribed medication support (currently serving Kanpur).",
+      "View home nursing visit & 12-hour shift pricing in Kanpur. Post-hospital nursing support, vitals & wound dressing by verified ANM/GNM nurses.",
     keywords: [
-      "Nursing at Home",
-      "Home Nursing Services India",
-      "Home Nursing Services in Kanpur",
-      "Elderly Caretaker",
+      "home nursing services in Kanpur",
+      "nurse at home in Kanpur charges",
+      "nursing shift pricing Kanpur",
     ],
   },
   "physiotherapy-at-home": {
-    absoluteTitle: "Physiotherapy at Home for Seniors in India | AGAPI",
-    title: "Physiotherapy at Home",
-    h1: "Physiotherapy at Home",
+    absoluteTitle: "Physiotherapy at Home Cost & Sessions in Kanpur | AGAPI",
+    title: "Physiotherapy at Home in Kanpur",
+    h1: "Physiotherapy at Home — Sessions & Pricing",
     description:
-      "Schedule qualified physiotherapy at home for senior citizens. Personalized mobility training, joint comfort, balance support, and rehab (active in Kanpur, UP).",
+      "View single session & 5-session home physiotherapy pricing in Kanpur for seniors. BPT/MPT mobility, balance & post-surgery rehab at home.",
     keywords: [
-      "Physiotherapy at Home",
-      "Senior Citizen Physiotherapy India",
-      "Physiotherapy at Home in Kanpur",
+      "physiotherapy at home in Kanpur",
+      "home physiotherapist charges Kanpur",
+      "senior physiotherapy sessions Kanpur",
     ],
   },
   "pathology-sample-collection": {
-    absoluteTitle: "Pathology Sample Collection at Home in India | AGAPI",
+    absoluteTitle: "Pathology Sample Collection at Home in Kanpur | AGAPI",
     title: "Pathology Sample Collection at Home",
     h1: "Pathology Sample Collection at Home",
     description:
-      "Hygienic pathology sample collection at home via authorized partner labs. Convenient doorstep senior blood tests and digital reports (active in Kanpur).",
+      "Schedule hygienic doorstep blood & pathology sample collection in Kanpur through authorized partner diagnostic laboratories with digital reports.",
     keywords: [
-      "Pathology Sample Collection at Home",
-      "Home Blood Sample Collection",
-      "Diagnostic Sample Collection Kanpur",
+      "pathology sample collection at home",
+      "pathology home sample collection in Kanpur",
+      "home blood test elderly Kanpur",
     ],
   },
   "elderly-companionship": {
-    absoluteTitle: "Elderly Companionship & Caretaker Services | AGAPI",
-    title: "Elderly Companionship",
-    h1: "Elderly Companionship",
+    absoluteTitle: "Elderly Companionship Pricing & Visits in Kanpur | AGAPI",
+    title: "Elderly Companionship in Kanpur",
+    h1: "Elderly Companionship — Sessions & Pricing",
     description:
-      "Compassionate non-clinical companionship and caretaker support for elderly parents—daily walks, conversation, reading, and digital help (active in Kanpur).",
+      "View single & recurring elderly companionship session pricing in Kanpur. Respectful walks, reading, conversation & video call support at home.",
     keywords: [
-      "Elderly Companionship Services",
-      "Elderly Caretaker India",
-      "Elderly Companionship in Kanpur",
+      "elderly companionship in Kanpur",
+      "elderly companion session cost",
+      "companionship visits for parents Kanpur",
     ],
+  },
+};
+
+const SERVICE_GUIDE_LINKS: Record<string, { label: string; href: string }> = {
+  "nursing-at-home": {
+    label: "Read our complete Home Nursing Care Guide",
+    href: "/home-nursing",
+  },
+  "physiotherapy-at-home": {
+    label: "Read our complete Home Physiotherapy Guide",
+    href: "/physiotherapy-at-home",
+  },
+  "elderly-companionship": {
+    label: "Read our complete Elderly Companionship Guide",
+    href: "/elderly-companionship",
+  },
+  "pathology-sample-collection": {
+    label: "Explore our Elder Care at Home overview",
+    href: "/elder-care",
   },
 };
 
@@ -196,6 +214,18 @@ export default async function ServiceDetailPage({
                   <Link href="/contact">Questions? Contact Us</Link>
                 </Button>
               </div>
+              {SERVICE_GUIDE_LINKS[service.slug] && (
+                <p className="text-[13px] text-[#565E59]">
+                  Comparing options for parents across India?{" "}
+                  <Link
+                    href={SERVICE_GUIDE_LINKS[service.slug].href}
+                    className="font-medium text-[#173D32] underline hover:text-[#102E26]"
+                  >
+                    {SERVICE_GUIDE_LINKS[service.slug].label}
+                  </Link>
+                  .
+                </p>
+              )}
             </div>
 
             <div className="lg:col-span-6">

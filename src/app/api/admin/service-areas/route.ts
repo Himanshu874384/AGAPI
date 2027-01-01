@@ -60,6 +60,8 @@ export async function POST(request: Request) {
 
   revalidatePath("/");
   revalidatePath("/services");
+  revalidatePath("/elder-care/kanpur");
+  revalidatePath("/locations");
   revalidatePath("/contact");
   revalidatePath("/book");
 
@@ -92,6 +94,8 @@ export async function PATCH(request: Request) {
 
   revalidatePath("/");
   revalidatePath("/services");
+  revalidatePath("/elder-care/kanpur");
+  revalidatePath("/locations");
   revalidatePath("/contact");
   revalidatePath("/book");
 

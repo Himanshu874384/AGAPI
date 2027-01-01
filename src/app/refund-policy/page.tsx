@@ -3,8 +3,9 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Refund & Cancellation Policy",
-  description: "Cancellation windows, rescheduling, and refund tracking on AGAPI.",
+  title: "Refund & Cancellation Policy | Bookings",
+  description:
+    "Understand cancellation windows, rescheduling options, pre-confirmation full refunds, and transparent payment history tracking on AGAPI.",
   path: "/refund-policy",
 });
 

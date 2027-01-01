@@ -18,39 +18,37 @@ import {
   buildFaqJsonLd,
   SITE_URL,
 } from "@/lib/seo";
-import { publicEnv } from "@/lib/env";
 
 interface CareGuideLandingPageProps {
   guide: CareGuideDefinition;
 }
 
 export function CareGuideLandingPage({ guide }: CareGuideLandingPageProps) {
-  const telephone = `+${publicEnv.supportPhone
-    .replace(/\D/g, "")
-    .replace(/^91/, "91-")}`;
-
-  const serviceJsonLd = {
+  const webPageJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Service",
-    "@id": `${absoluteUrl(guide.path)}#service`,
+    "@type": "WebPage",
+    "@id": `${absoluteUrl(guide.path)}#webpage`,
     name: guide.h1,
     description: guide.metaDescription,
     url: absoluteUrl(guide.path),
-    image: `${SITE_URL}${guide.imagePath}`,
-    provider: {
-      "@type": "Organization",
-      name: "Agapi",
-      url: `${SITE_URL}/`,
-      telephone,
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}${guide.imagePath}`,
     },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "Kanpur",
-        addressRegion: "UP",
-        addressCountry: "IN",
+    about: {
+      "@type": "Service",
+      name: guide.eyebrow,
+      areaServed: {
+        "@type": "Country",
+        name: "India",
       },
-    ],
+      provider: {
+        "@id": `${SITE_URL}/#organization`,
+      },
+    },
+    publisher: {
+      "@id": `${SITE_URL}/#organization`,
+    },
   };
 
   const jsonLdScripts = [
@@ -59,7 +57,7 @@ export function CareGuideLandingPage({ guide }: CareGuideLandingPageProps) {
       { name: "Services", path: "/services" },
       { name: guide.eyebrow, path: guide.path },
     ]),
-    serviceJsonLd,
+    webPageJsonLd,
     buildFaqJsonLd(guide.faqs),
   ];
 

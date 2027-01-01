@@ -26,10 +26,10 @@ import { publicEnv } from "@/lib/env";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Elder Care Services in Kanpur | AGAPI Operational City",
-  absoluteTitle: "Elder Care Services in Kanpur | AGAPI — Nursing & Senior Care",
+  title: "Elder Care Services in Kanpur | AGAPI Senior Care",
+  absoluteTitle: "Elder Care Services in Kanpur | AGAPI Senior Care",
   description:
-    "AGAPI's currently operational launch city: Elder Care Services in Kanpur including Nursing at Home, Physiotherapy at Home, Partner Pathology & Elderly Companionship.",
+    "Book verified elder care in Kanpur: Nursing at Home, Physiotherapy, Partner Pathology Sample Collection & Elderly Companionship across 14 PIN zones.",
   path: "/elder-care/kanpur",
   keywords: [
     "Elder Care Services in Kanpur",

@@ -3,8 +3,9 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Terms & Conditions",
-  description: "Terms governing elder-care coordination on AGAPI (agapicare.in).",
+  title: "Terms & Conditions for Home Elder Care",
+  description:
+    "Review the service scope, booking confirmation terms, clinical boundaries, and platform governance governing home elder-care coordination on AGAPI.",
   path: "/terms",
 });
 

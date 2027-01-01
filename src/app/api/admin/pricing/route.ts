@@ -44,6 +44,7 @@ export async function PATCH(request: Request) {
   revalidatePath("/");
   revalidatePath("/services");
   revalidatePath("/services/[slug]", "page");
+  revalidatePath("/elder-care/kanpur");
   revalidatePath("/book");
   revalidatePath("/admin/services");
 

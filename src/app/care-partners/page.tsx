@@ -11,7 +11,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Become a Care Partner | AGAPI India Elder Care Network",
   absoluteTitle: "Become a Care Partner | AGAPI India Elder Care Network",
   description:
-    "Apply to join AGAPI's verified elder-care network as a home nurse, physiotherapist, partner lab phlebotomist, or elderly companion. Currently onboarding in Kanpur.",
+    "Join AGAPI's verified elder-care network as a home nurse, physiotherapist, lab phlebotomist, or elderly companion. Currently onboarding in Kanpur, UP.",
   path: "/care-partners",
 });
 

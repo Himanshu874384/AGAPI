@@ -24,7 +24,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Elder Care Membership Plans | AGAPI Companion & Assisted Care",
   absoluteTitle: "Elder Care Membership Plans | AGAPI Monthly Senior Care",
   description:
-    "Compare AGAPI's monthly elder-care memberships (Companion ₹4,999, Assisted Care ₹8,499, Complete Care ₹13,499) with companionship, nursing visits, and family updates.",
+    "Compare monthly elder-care plans: Companion ₹4,999, Assisted Care ₹8,499, Complete Care ₹13,499—with companionship, nursing visits & coordinator updates.",
   path: "/membership",
   keywords: [
     "Elder Care Membership Plans India",

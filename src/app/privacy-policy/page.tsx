@@ -3,9 +3,9 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Privacy Policy",
+  title: "Privacy Policy & Family Data Protection",
   description:
-    "How AGAPI collects, protects, and minimizes personal and elder-care data.",
+    "How AGAPI collects, safeguards, and minimizes personal, contact, and elder-care coordination data with strict family consent and access controls.",
   path: "/privacy-policy",
 });
 

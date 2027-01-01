@@ -26,9 +26,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "how-to-choose-the-right-elderly-caretaker",
     category: "Caretaker Hiring Guide",
     readTime: "6 min read",
-    publishedAt: "2026-12-20",
+    publishedAt: "2027-01-01",
     title: "How to Choose the Right Elderly Caretaker",
-    seoTitle: "How to Choose the Right Elderly Caretaker for Parents | Agapi",
+    seoTitle: "How to Choose the Right Elderly Caretaker | Agapi",
     metaDescription:
       "A practical checklist for families in India choosing a verified elderly caretaker: screening steps, clinical vs non-clinical clarity, and accountability.",
     keywords: [
@@ -89,9 +89,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "what-does-an-elderly-caregiver-do-at-home",
     category: "Care Roles Explained",
     readTime: "5 min read",
-    publishedAt: "2026-12-20",
+    publishedAt: "2027-01-01",
     title: "What Does an Elderly Caregiver Do at Home?",
-    seoTitle: "What Does an Elderly Caregiver Do at Home? | Agapi Guide",
+    seoTitle: "What Does an Elderly Caregiver Do at Home? | Agapi",
     metaDescription:
       "Understand the day-to-day responsibilities of an elderly caregiver or companion at home—and what stays strictly within clinical nursing scope.",
     keywords: [
@@ -144,9 +144,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "signs-your-parents-may-need-professional-elder-care",
     category: "Family Assessment",
     readTime: "6 min read",
-    publishedAt: "2026-12-21",
+    publishedAt: "2027-01-01",
     title: "Signs Your Parents May Need Professional Elder Care",
-    seoTitle: "Signs Your Parents May Need Elder Care at Home | Agapi",
+    seoTitle: "Signs Your Parents Need Elder Care at Home | Agapi",
     metaDescription:
       "Recognize subtle physical, medication, and emotional cues that indicate ageing parents could benefit from structured elder care support at home.",
     keywords: [
@@ -200,9 +200,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "home-nursing-vs-elderly-caretaker",
     category: "Care Comparison",
     readTime: "5 min read",
-    publishedAt: "2026-12-21",
+    publishedAt: "2027-01-01",
     title: "Home Nursing vs Elderly Caretaker",
-    seoTitle: "Home Nursing vs Elderly Caretaker at Home: Comparison | Agapi",
+    seoTitle: "Home Nursing vs Elderly Caretaker in India | Agapi",
     metaDescription:
       "Compare home nursing vs elderly caretaker and companion support in India—qualifications, tasks covered, prescriptions, and how to choose right.",
     keywords: [
@@ -254,9 +254,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "how-to-support-ageing-parents-living-away",
     category: "Outstation & NRI Families",
     readTime: "6 min read",
-    publishedAt: "2026-12-22",
+    publishedAt: "2027-01-01",
     title: "How to Support Ageing Parents When Living Away",
-    seoTitle: "How to Care for Ageing Parents When Living Away in India | Agapi",
+    seoTitle: "Care for Ageing Parents When Living Away | Agapi",
     metaDescription:
       "A step-by-step system for adult children living in other cities or abroad to coordinate elder care, emergency contacts, and home updates in India.",
     keywords: [
@@ -303,9 +303,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "how-to-make-your-home-safer-for-elderly-parents",
     category: "Home Safety Checklist",
     readTime: "6 min read",
-    publishedAt: "2026-12-22",
+    publishedAt: "2027-01-01",
     title: "How to Make Your Home Safer for Elderly Parents",
-    seoTitle: "How to Make Your Home Safer for Elderly Parents India | Agapi",
+    seoTitle: "Home Safety Checklist for Elderly Parents | Agapi",
     metaDescription:
       "Practical room-by-room senior home safety adjustments in India—lighting, bathroom grip, clutter-free pathways, and fall-prevention physiotherapy.",
     keywords: [

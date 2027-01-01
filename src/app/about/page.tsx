@@ -22,7 +22,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "About AGAPI | Elder Care Platform for Indian Families",
   absoluteTitle: "About AGAPI | Elder Care Platform for Indian Families",
   description:
-    "AGAPI is building a trusted elder-care platform across India starting in Kanpur, connecting families with verified nurses, physiotherapists, lab partners, and companions.",
+    "AGAPI is building a trusted elder-care platform in India starting in Kanpur—connecting families with verified nurses, physiotherapists & companions.",
   path: "/about",
   keywords: ["About AGAPI", "Elder Care Platform India", "Senior Care India"],
 });

@@ -13,7 +13,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Elder Care Guides & Family Resources | AGAPI Blog",
   absoluteTitle: "Elder Care Blog & Practical Family Care Guides | AGAPI India",
   description:
-    "Read practical guides on choosing an elderly caretaker, comparing home nursing vs companions, supporting ageing parents remotely, and senior home safety in India.",
+    "Read practical guides on choosing an elderly caretaker, comparing home nursing vs companions, remote parent care, and senior home safety in India.",
   path: "/blog",
   keywords: [
     "elder care guides India",
