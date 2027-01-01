@@ -8,7 +8,7 @@ export const PRIMARY_NAV_ITEMS: NavItem[] = [
   { label: "Our Services", href: "/services" },
   { label: "Membership Plans", href: "/membership" },
   { label: "About Us", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 export const FOOTER_LINKS = {
@@ -24,19 +24,18 @@ export const FOOTER_LINKS = {
   families: [
     { label: "Home", href: "/" },
     { label: "Membership Plans", href: "/membership" },
-    { label: "Kanpur Service Availability", href: "/elder-care/kanpur" },
-    { label: "Family Care Overview", href: "/family-care" },
+    { label: "Kanpur Availability", href: "/elder-care/kanpur" },
+    { label: "Family Care Coordination", href: "/family-care" },
     { label: "How It Works", href: "/how-it-works" },
-    { label: "Book Care", href: "/book" },
-    { label: "Family Dashboard", href: "/dashboard" },
+    { label: "Book a Service", href: "/book" },
     { label: "FAQs", href: "/faq" },
   ],
   company: [
-    { label: "About AGAPI", href: "/about" },
+    { label: "About Us", href: "/about" },
     { label: "Become a Care Partner", href: "/care-partners" },
     { label: "Contact Us", href: "/contact" },
     { label: "Privacy Policy", href: "/privacy-policy" },
     { label: "Terms & Conditions", href: "/terms" },
-    { label: "Refund Policy", href: "/refund-policy" },
+    { label: "Cancellation & Refund Policy", href: "/refund-policy" },
   ],
 } as const;

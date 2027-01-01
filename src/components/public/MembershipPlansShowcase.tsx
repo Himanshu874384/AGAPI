@@ -207,8 +207,24 @@ export function MembershipPlansShowcase({
             </div>
           </div>
 
-          {/* PART B: COMPACT COMPARISON TABLE */}
-          {comparisonRows.length > 0 && (
+          {mode === "homepage" && (
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1 text-[13px] text-[#565E59]">
+              <p>
+                Every plan separates non-clinical companionship from qualified
+                nursing support within clear scope guidelines.
+              </p>
+              <Link
+                href="/membership"
+                className="font-semibold text-[#173D32] hover:underline shrink-0 inline-flex items-center gap-1"
+              >
+                <span>Compare plans &amp; view full details</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          )}
+
+          {/* PART B: COMPACT COMPARISON TABLE (Full page /membership) */}
+          {mode === "fullpage" && comparisonRows.length > 0 && (
             <div className="space-y-4 pt-2">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
@@ -220,14 +236,6 @@ export function MembershipPlansShowcase({
                     side by side.
                   </p>
                 </div>
-                {mode === "homepage" && (
-                  <Link
-                    href="/membership"
-                    className="text-[13px] font-medium text-[#173D32] hover:underline shrink-0"
-                  >
-                    Open full membership guide →
-                  </Link>
-                )}
               </div>
 
               <div className="overflow-x-auto rounded-lg border border-[#DDD7CA] bg-[#FFFFFF] agapi-card-shadow">
@@ -297,8 +305,12 @@ export function MembershipPlansShowcase({
         </div>
       </section>
 
-      {/* PART C: EVERY VISIT HAS A PURPOSE + 90-MINUTE NURSING FAQ */}
-      <section className="bg-[#F5F1E8] border-b border-[#DDD7CA] py-16">
+      {/* PART C: EVERY VISIT HAS A PURPOSE + 90-MINUTE NURSING FAQ (Dedicated /membership page) */}
+      {mode === "fullpage" && (
+      <section
+        id="purpose"
+        className="bg-[#F5F1E8] border-b border-[#DDD7CA] py-16 scroll-mt-24"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-2xl space-y-2.5">
             <div className="flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#7A6336]">
@@ -379,6 +391,7 @@ export function MembershipPlansShowcase({
           </div>
         </div>
       </section>
+      )}
     </div>
   );
 }

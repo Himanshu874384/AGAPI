@@ -7,6 +7,7 @@ import {
   KanpurPinIcon,
   VerifiedShieldIcon,
 } from "@/components/brand/AgapiIcons";
+import { PlatformHighlightsSlider } from "@/components/public/PlatformHighlightsSlider";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { SectionHeader } from "@/components/ui/section-header";
@@ -29,18 +30,18 @@ export const metadata: Metadata = buildPageMetadata({
 const COMMITMENTS = [
   {
     icon: VerifiedShieldIcon,
-    title: "Verified Service Standards",
-    body: "Every care professional on AGAPI passes through administrator credential review before assignment—never auto-approved.",
+    title: "Our Mission",
+    body: "Connect families across India with admin-verified care professionals, transparent scheduling, and structured updates so parents never feel left without dependable support.",
   },
   {
     icon: FamilyUpdateIcon,
-    title: "Family Involvement First",
-    body: "Care supports the family rather than replacing it. Check-in records and structured post-visit updates keep adult children informed across India or abroad.",
+    title: "Our Care Philosophy",
+    body: "Elder care belongs in the dignity of home. We keep clinical nursing and non-clinical companionship clearly defined, supporting the family rather than replacing it.",
   },
   {
     icon: KanpurPinIcon,
-    title: "Expanding Responsibly City by City",
-    body: "Starting operations in Kanpur, Uttar Pradesh, we are building dependable local care networks before opening each new Indian city.",
+    title: "Our National Vision",
+    body: "Starting operations in Kanpur, Uttar Pradesh, we verify every local care partner before assignment and expand responsibly city by city across India.",
   },
 ] as const;
 
@@ -137,6 +138,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* Platform Accountability Showcase */}
+      <PlatformHighlightsSlider />
 
       {/* Dark Evergreen Invitation */}
       <section className="bg-[#102E26] text-[#F5F1E8] py-16">

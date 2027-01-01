@@ -213,6 +213,93 @@ export default async function MembershipPage() {
         </div>
       </section>
 
+      {/* Eligibility, Limitations & Terms */}
+      <section className="bg-[#DCE5DA]/45 border-b border-[#C6D3C3] py-16">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-8">
+          <SectionHeader
+            eyebrow="Eligibility & Terms"
+            title="Clear Scope, Limitations &amp; Plan Flexibility"
+            description="Transparent rules so your family always knows how monthly visits, nursing support, and cancellations work."
+          />
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <Card className="bg-[#FFFFFF]">
+              <CardContent className="p-6 space-y-3 text-[14px] text-[#565E59] leading-[1.6]">
+                <h3 className="font-heading text-[18px] font-semibold text-[#173D32]">
+                  Geographic Eligibility &amp; Scheduling
+                </h3>
+                <p>
+                  Monthly AGAPI memberships are currently active for senior
+                  households residing within serviceable PIN codes in{" "}
+                  <Link
+                    href="/elder-care/kanpur"
+                    className="text-[#173D32] font-medium underline"
+                  >
+                    Kanpur, Uttar Pradesh
+                  </Link>
+                  . Preferred visit windows are confirmed manually by your
+                  dedicated care coordinator.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-[#FFFFFF]">
+              <CardContent className="p-6 space-y-3 text-[14px] text-[#565E59] leading-[1.6]">
+                <h3 className="font-heading text-[18px] font-semibold text-[#173D32]">
+                  Clinical Boundaries &amp; Longer Shifts
+                </h3>
+                <p>
+                  Nursing procedures depend on clinical assessment, valid
+                  written prescriptions where required, and nursing scope of
+                  practice. Elders requiring continuous 24/7 bedside monitoring
+                  need extended shift arrangements rather than 90-minute visits.
+                  AGAPI does not offer doctor consultations.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-[#FFFFFF]">
+              <CardContent className="p-6 space-y-3 text-[14px] text-[#565E59] leading-[1.6]">
+                <h3 className="font-heading text-[18px] font-semibold text-[#173D32]">
+                  Plan Switching &amp; Visit Rollover Policy
+                </h3>
+                <p>
+                  Your family can adjust or upgrade membership tiers before each
+                  monthly cycle as your parent&apos;s recovery evolves. Included
+                  monthly visits are scheduled within the active cycle with
+                  advance coordinator rescheduling.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-[#FFFFFF]">
+              <CardContent className="p-6 space-y-3 text-[14px] text-[#565E59] leading-[1.6]">
+                <h3 className="font-heading text-[18px] font-semibold text-[#173D32]">
+                  Cancellations &amp; Platform Policies
+                </h3>
+                <p>
+                  Review our{" "}
+                  <Link
+                    href="/refund-policy"
+                    className="text-[#173D32] font-medium underline"
+                  >
+                    Cancellation &amp; Refund Policy
+                  </Link>{" "}
+                  and{" "}
+                  <Link
+                    href="/terms"
+                    className="text-[#173D32] font-medium underline"
+                  >
+                    Terms &amp; Conditions
+                  </Link>{" "}
+                  anytime, or speak directly with our coordinator before enrolling.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
       {/* Membership FAQs */}
       <section className="bg-[#F5F1E8] border-b border-[#DDD7CA] py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">

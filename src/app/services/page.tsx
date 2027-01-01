@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Info } from "lucide-react";
+import { CheckCircle2, Info, ArrowRight } from "lucide-react";
 import { ServiceAvailabilitySection } from "@/components/public/ServiceAvailabilitySection";
 import { ServicesCatalogClient } from "@/components/public/ServicesCatalogClient";
 import { Button } from "@/components/ui/button";
@@ -69,6 +69,46 @@ export default async function ServicesOverviewPage({
         </div>
 
         <ServicesCatalogClient initialQuery={q ?? ""} services={liveServices} />
+
+        {/* Care Process & Scope Clarity */}
+        <div className="rounded-lg border border-[#DDD7CA] bg-[#FFFFFF] p-6 sm:p-8 grid grid-cols-1 gap-6 lg:grid-cols-2 agapi-card-shadow">
+          <div className="space-y-2.5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7A6336]">
+              How Booking &amp; Delivery Works
+            </p>
+            <h2 className="font-heading text-[22px] font-semibold text-[#173D32]">
+              Structured Care Coordination From Request to Visit Update
+            </h2>
+            <p className="text-[14px] text-[#565E59] leading-[1.6]">
+              Every booking request begins with city and PIN eligibility
+              verification, followed by personal coordinator review before an
+              admin-verified care professional is assigned to your parent&apos;s
+              home.
+            </p>
+            <div className="pt-1">
+              <Link
+                href="/how-it-works"
+                className="text-[13px] font-semibold text-[#173D32] hover:underline"
+              >
+                Read step-by-step coordination flow →
+              </Link>
+            </div>
+          </div>
+
+          <ul className="space-y-2.5 text-[14px] text-[#282D2A] self-center">
+            {[
+              "Nursing Care: vitals, wound dressing & prescribed medication support",
+              "Physiotherapy: mobility, joint stiffness & age-appropriate rehab",
+              "Pathology Collection: fulfilled via authorized partner labs only",
+              "Companionship: strictly non-clinical conversation, walks & daily help",
+            ].map((line) => (
+              <li key={line} className="flex items-start gap-2.5">
+                <CheckCircle2 className="h-4 w-4 text-[#173D32] shrink-0 mt-1" />
+                <span>{line}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       <ServiceAvailabilitySection areas={liveAreas} />

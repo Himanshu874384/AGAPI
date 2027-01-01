@@ -116,7 +116,7 @@ export function Header() {
 
           <nav
             aria-label="Primary Navigation"
-            className="hidden xl:flex items-center gap-4 2xl:gap-6"
+            className="hidden xl:flex items-center gap-6 2xl:gap-7"
           >
             {PRIMARY_NAV_ITEMS.map((item) => {
               const isActive =
@@ -195,14 +195,14 @@ export function Header() {
           )}
 
           <Button variant="primary" size="md" asChild>
-            <Link href="/book">Book Care</Link>
+            <Link href="/book">Book a Service</Link>
           </Button>
         </div>
 
         {/* Mobile / Tablet Menu Trigger */}
         <div className="flex items-center gap-2 xl:hidden shrink-0">
           <Button variant="primary" size="sm" asChild>
-            <Link href="/book">Book Care</Link>
+            <Link href="/book">Book a Service</Link>
           </Button>
           <button
             type="button"
